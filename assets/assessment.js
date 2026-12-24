@@ -29,9 +29,9 @@
       support: "ContextBoundary",
       why: "Your issue is about ownership, freshness, accountability, and the context AI systems depend on.",
       docs: [
-        ["ContextOps FRAMEWORK.md", "https://github.com/kannanokannan/ContextOps/blob/main/FRAMEWORK.md"],
-        ["ContextOps DOCUMENT_MAP.md", "https://github.com/kannanokannan/ContextOps/blob/main/DOCUMENT_MAP.md"],
-        ["ContextOps self-assessment agent", "https://github.com/kannanokannan/ContextOps/blob/main/agent-instructions/README.md"]
+        ["ContextOps FRAMEWORK.md", "https://github.com/context-stack-org/ContextOps/blob/main/FRAMEWORK.md"],
+        ["ContextOps DOCUMENT_MAP.md", "https://github.com/context-stack-org/ContextOps/blob/main/DOCUMENT_MAP.md"],
+        ["ContextOps self-assessment agent", "https://github.com/context-stack-org/ContextOps/blob/main/agent-instructions/README.md"]
       ]
     },
     egress: {
@@ -39,9 +39,9 @@
       support: "ContextOps",
       why: "Your issue is about where AI-processed data, capabilities, and tool calls are allowed to cross.",
       docs: [
-        ["ContextBoundary FRAMEWORK.md", "https://github.com/kannanokannan/ContextBoundary/blob/main/FRAMEWORK.md"],
-        ["ContextBoundary RATIONALE.md", "https://github.com/kannanokannan/ContextBoundary/blob/main/RATIONALE.md"],
-        ["GDPR audit profile", "https://github.com/kannanokannan/ContextBoundary/blob/main/gdpr.md"]
+        ["ContextBoundary FRAMEWORK.md", "https://github.com/context-stack-org/ContextBoundary/blob/main/FRAMEWORK.md"],
+        ["ContextBoundary RATIONALE.md", "https://github.com/context-stack-org/ContextBoundary/blob/main/RATIONALE.md"],
+        ["GDPR audit profile", "https://github.com/context-stack-org/ContextBoundary/blob/main/gdpr.md"]
       ]
     },
     runtime: {
@@ -49,9 +49,9 @@
       support: "ContextBoundary",
       why: "Your issue is about where governed AI should run and what execution boundary applies.",
       docs: [
-        ["Sthala SPEC.md", "https://github.com/kannanokannan/Sthala/blob/main/SPEC.md"],
-        ["Sthala AGENTS.md", "https://github.com/kannanokannan/Sthala/blob/main/AGENTS.md"],
-        ["ContextBoundary vendor tier matrix", "https://github.com/kannanokannan/ContextBoundary/blob/main/vendor-tier-matrix.md"]
+        ["Sthala SPEC.md", "https://github.com/context-stack-org/Sthala/blob/main/SPEC.md"],
+        ["Sthala AGENTS.md", "https://github.com/context-stack-org/Sthala/blob/main/AGENTS.md"],
+        ["ContextBoundary vendor tier matrix", "https://github.com/context-stack-org/ContextBoundary/blob/main/vendor-tier-matrix.md"]
       ]
     },
     delivery: {
@@ -59,9 +59,9 @@
       support: "Griha",
       why: "Your issue is about turning governed AI principles into usable workflows and operating routines. Start with the ContextOps delivery-model overlays; Griha is a worked example of governed capabilities composed into a running system, not something to adopt.",
       docs: [
-        ["ContextOps delivery model overlays", "https://github.com/kannanokannan/ContextOps/blob/main/FRAMEWORK.md"],
-        ["Griha README.md (worked example)", "https://github.com/kannanokannan/Griha"],
-        ["Context Stack decisions", "https://github.com/kannanokannan/context-stack/blob/main/DECISIONS.md"]
+        ["ContextOps delivery model overlays", "https://github.com/context-stack-org/ContextOps/blob/main/FRAMEWORK.md"],
+        ["Griha README.md (worked example)", "https://github.com/context-stack-org/Griha"],
+        ["Context Stack decisions", "https://github.com/context-stack-org/context-stack/blob/main/DECISIONS.md"]
       ]
     },
     unsure: {
@@ -69,9 +69,9 @@
       support: "ContextBoundary",
       why: "Start with the organizational assessment, then route data movement and runtime questions to ContextBoundary and Sthala.",
       docs: [
-        ["ContextOps self-assessment agent", "https://github.com/kannanokannan/ContextOps/blob/main/agent-instructions/README.md"],
-        ["ContextOps FRAMEWORK.md", "https://github.com/kannanokannan/ContextOps/blob/main/FRAMEWORK.md"],
-        ["Context Stack glossary", "https://github.com/kannanokannan/context-stack/blob/main/GLOSSARY.md"]
+        ["ContextOps self-assessment agent", "https://github.com/context-stack-org/ContextOps/blob/main/agent-instructions/README.md"],
+        ["ContextOps FRAMEWORK.md", "https://github.com/context-stack-org/ContextOps/blob/main/FRAMEWORK.md"],
+        ["Context Stack glossary", "https://github.com/context-stack-org/context-stack/blob/main/GLOSSARY.md"]
       ]
     }
   };

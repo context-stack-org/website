@@ -1,4 +1,4 @@
-# kannanokannan.github.io
+# website
 
 Static source for **[context-stack.org](https://context-stack.org/)**, the public front door for the Context Stack projects.
 
@@ -34,7 +34,7 @@ Changes to any of the three surfaces must keep all five wordings byte-identical.
 
 ## The projects this site describes
 
-[ContextOps](https://github.com/kannanokannan/ContextOps) · [ContextBoundary](https://github.com/kannanokannan/ContextBoundary) · [contextboundary-gw](https://github.com/kannanokannan/contextboundary-gw) · [Sthala](https://github.com/kannanokannan/Sthala) · [Griha](https://github.com/kannanokannan/Griha) · [context-stack](https://github.com/kannanokannan/context-stack) · [context-stack-mcp](https://github.com/kannanokannan/context-stack-mcp)
+[ContextOps](https://github.com/context-stack-org/ContextOps) · [ContextBoundary](https://github.com/context-stack-org/ContextBoundary) · [contextboundary-gw](https://github.com/context-stack-org/contextboundary-gw) · [Sthala](https://github.com/context-stack-org/Sthala) · [Griha](https://github.com/context-stack-org/Griha) · [context-stack](https://github.com/context-stack-org/context-stack) · [context-stack-mcp](https://github.com/context-stack-org/context-stack-mcp)
 
 ## Changelog
 
