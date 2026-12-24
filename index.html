@@ -227,160 +227,7 @@
         </div>
     </div>
     <p class="editorial-column">Probabilistic intelligence must operate inside deterministic governance boundaries.</p>
-    <details class="editorial-detail">
-      <summary>Explore the framework and the action flow</summary>
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Framework layers</p>
-        <h2>The specification, and what applies it.</h2>
-      </div>
-      <p class="section-lede">ContextOps and ContextBoundary are the specification layer. contextboundary-gw, Sthala and Griha are reference implementations that apply it. The two specifications stay separate on purpose: context ownership and data movement should not be collapsed into one control model.</p>
-    </div>
-    <ul class="stack-list">
-      <li>
-        <a href="https://github.com/context-stack-org/ContextOps" target="_blank" rel="noopener">ContextOps</a>
-        <span class="summary">How does an organization govern its AI context?</span>
-        <p class="details">Ownership, lifecycle, freshness, roles, maturity, named practices, and context accountability.</p>
-      </li>
-      <li>
-        <a href="https://github.com/context-stack-org/ContextBoundary" target="_blank" rel="noopener">ContextBoundary</a>
-        <span class="summary">Where is data allowed to go?</span>
-        <p class="details">Egress Tier controls, vendor zones, jurisdictional profiles, approval paths, and audit boundaries.</p>
-      </li>
-      <li>
-        <a href="https://github.com/context-stack-org/Sthala" target="_blank" rel="noopener">Sthala</a>
-        <span class="summary">Where does the AI actually run?</span>
-        <p class="details">Reference implementation. Governed AI runtime placement under ContextBoundary, with deterministic execution constraints and approved egress boundaries. The repository profiles airgapped commodity hardware; the placement questions apply at any scale.</p>
-      </li>
-      <li>
-        <a href="https://github.com/context-stack-org/Griha" target="_blank" rel="noopener">Griha</a>
-        <span class="summary">How do governed AI capabilities become a running system?</span>
-        <p class="details">Reference implementation. Worked example of governed AI capabilities composed into a running system, with executable policy behind it.</p>
-      </li>
-    </ul>
-    <p class="section-lede">ContextBoundary's reference gateway is an AARM-aligned strict-determinism profile — all Core requirements (R1–R6) implemented and CI-verified; independent conformance review not yet undertaken. It is verifiable from a clean clone, not a hosted service; <a href="/ai-governance-framework.html#standards-alignment">read the standards alignment</a>.</p>
-  </section>
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Trust boundary</p>
-        <h2>Models propose. Systems authorize.</h2>
-      </div>
-      <p class="section-lede">Prompt injection, unsafe automation, context contamination, and authority confusion are boundary problems. Better prompts help; deterministic boundaries decide.</p>
-    </div>
-    <div class="boundary">
-      <div class="boundary-card bad">
-        <h3>Ungoverned AI flow</h3>
-        <ul class="boundary-list">
-          <li>User prompt</li>
-          <li>LLM interpretation shares the trust boundary</li>
-          <li>Tool, API, or system action follows model output</li>
-          <li>Review and audit are reconstructed later</li>
-        </ul>
-      </div>
-      <div class="boundary-divider" role="separator" aria-label="Boundary from probabilistic interpretation to deterministic authorization">
-        <span>probabilistic</span>
-        <strong>deterministic boundary</strong>
-        <span>deterministic</span>
-      </div>
-      <div class="boundary-card good">
-        <h3>Context Stack flow</h3>
-        <ul class="boundary-list">
-          <li>Model interprets and proposes</li>
-          <li>Context and egress policy are checked</li>
-          <li>Deterministic systems authorize execution</li>
-          <li>Human review and logs remain explicit</li>
-        </ul>
-      </div>
-    </div>
-    <p class="text-muted">The same boundary, traced through a single action.</p>
-    <div class="action-flow" role="group" aria-label="What one action does, end to end">
-      <div class="flow-step flow-model">
-        <p class="flow-label">1 &middot; The agent proposes</p>
-        <p class="flow-body">Invoke a tool, read a source, send something outward. Interpretation happens here, and stops here.</p>
-      </div>
-      <div class="flow-arrow" aria-hidden="true"><span>crosses the boundary</span></div>
-      <div class="flow-step flow-gate">
-        <p class="flow-label">2 &middot; Compiled policy decides</p>
-        <p class="flow-body">Deterministic code, with no model in the path. The same policy and the same action produce the same answer on any machine.</p>
-      </div>
-      <div class="flow-arrow" aria-hidden="true"><span>one of two outcomes</span></div>
-      <div class="flow-outcomes">
-        <div class="flow-step flow-allow">
-          <p class="flow-label">3a &middot; Authorized</p>
-          <p class="flow-body">The action runs, under the tier and the owner the policy named.</p>
-        </div>
-        <div class="flow-step flow-hold">
-          <p class="flow-label">3b &middot; Held or denied</p>
-          <p class="flow-body">Nothing runs. Where the rule requires it, a named accountable role must approve first.</p>
-        </div>
-      </div>
-      <div class="flow-seal">
-        <p class="flow-label">Either way &mdash; a sealed receipt</p>
-        <p class="flow-body">Tamper-evident and bound to a hash of the exact policy that decided, so a reviewer can establish which rules were in force. Checkable by someone who was not there.</p>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="how-teams-use-it">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">How teams use it</p>
-        <h2>Assess, map, apply, operate.</h2>
-      </div>
-      <p class="section-lede">Context Stack is meant to sit before and during delivery. It gives teams a governance map before they choose tools or automate workflows.</p>
-    </div>
-    <div class="grid-4">
-      <div class="panel">
-        <span class="tag">1</span>
-        <h3>Assess</h3>
-        <p>Find weak ownership, stale context, unclear egress rules, missing runtime policy, or approval gaps.</p>
-      </div>
-      <div class="panel">
-        <span class="tag">2</span>
-        <h3>Map</h3>
-        <p>Route the issue to ContextOps, ContextBoundary, or Sthala; use Griha as a worked example of governed AI capabilities composed into a running system.</p>
-      </div>
-      <div class="panel">
-        <span class="tag">3</span>
-        <h3>Apply</h3>
-        <p>Turn the selected layer into delivery questions, control points, decision records, and review gates.</p>
-      </div>
-      <div class="panel">
-        <span class="tag">4</span>
-        <h3>Operate</h3>
-        <p>Use MCP to bring the framework into AI-assisted work while enforcement remains in deterministic systems.</p>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Delivery modes</p>
-        <h2>The framework works across AMS, waterfall, agile, and platform work.</h2>
-      </div>
-      <p class="section-lede">Different delivery modes lose context in different ways. Context Stack gives each mode a governance path without pretending they operate the same way.</p>
-    </div>
-    <div class="grid-4">
-      <div class="panel">
-        <h3>AMS / Run</h3>
-        <p>Context decays after handover. Ownership disappears, runbooks drift, and operations rebuild from fragments.</p>
-      </div>
-      <div class="panel">
-        <h3>Waterfall / Project</h3>
-        <p>Context freezes too early. Requirements and design decisions can be stale before go-live.</p>
-      </div>
-      <div class="panel">
-        <h3>Agile / Product</h3>
-        <p>Context changes every sprint. Decisions live in ceremonies, tickets, chats, and people.</p>
-      </div>
-      <div class="panel">
-        <h3>Platform / Engineering</h3>
-        <p>Framework decisions must become policy checks, egress controls, runtime boundaries, and audit evidence.</p>
-      </div>
-    </div>
-  </section>
-    </details>
+    <p><a class="editorial-explore" href="/ai-governance-framework#explore-framework">Explore the framework →</a></p>
   </section>
 
   <section class="editorial-dark" id="try-it">
@@ -391,7 +238,7 @@
           <h2>Don't take it on trust.</h2>
           <p class="editorial-lede">Clone the reference gateway and run the conformance suite against a live local gateway. No account, no signup, no vendor.</p>
           <pre class="editorial-command"><code>npm run test:conformance</code></pre>
-          <a class="editorial-button primary" href="https://github.com/context-stack-org/contextboundary-gw">Open the reference gateway</a>
+          <a class="editorial-button primary" href="/ai-governance-framework#run-the-proof">Open the proof instructions</a>
         </div>
         <div class="editorial-routes">
           <a href="#assessment"><strong>Three-question assessment →</strong><span>Find the part of the framework relevant to your problem.</span></a>
@@ -399,11 +246,11 @@
           <a href="/error-ledger"><strong>Read the error ledger →</strong><span>See the errors, who caught them and the checks they produced.</span></a>
         </div>
       </div>
-  <section class="section" id="assessment">
+  <div class="section editorial-assessment" id="assessment" aria-labelledby="assessment-heading">
     <div class="section-head">
       <div>
         <p class="eyebrow">Guided entry point</p>
-        <h2>Start with a three-question assessment.</h2>
+        <h3 id="assessment-heading">Start with a three-question assessment.</h3>
       </div>
       <p class="section-lede">No login, no tracking, no stored answers. The wizard routes the problem to the right part of the framework and gives you a prompt you can use through MCP or any AI assistant.</p>
     </div>
@@ -435,7 +282,7 @@
         <span aria-hidden="true">&rarr;</span>
         <a href="#stack">Route</a>
         <span aria-hidden="true">&rarr;</span>
-        <a href="#how-teams-use-it">Apply</a>
+        <a href="/ai-governance-framework#how-teams-use-it">Apply</a>
         <span aria-hidden="true">&rarr;</span>
         <a href="/mcp/">Operate</a>
       </p>
@@ -511,50 +358,7 @@
         </div>
       </aside>
     </div>
-  </section>
-      <details class="editorial-detail">
-        <summary>Proof details and MCP guidance</summary>
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Reference gateway</p>
-        <h2>Run the proof from a clean clone.</h2>
-      </div>
-      <p class="section-lede">Don't take it on trust. The reference gateway is open source. Clone it, install, set two throwaway environment variables, and run the conformance suite against a live local gateway — about ten minutes.</p>
-    </div>
-    <div class="panel">
-      <p>At v2.0.0 the suite has 60 scenarios, zero expected-fail, and a green CI gate. Runtime enforcement uses deterministic code and compiled policy (OPA/WASM), never a model, and every audited gateway decision emits a sealed, tamper-evident Ed25519 receipt bound to a hash of the policy that produced it.</p>
-      <p>Two limits worth stating plainly. The gateway governs what passes through it: an agent that does not speak MCP, a direct API call that bypasses it, and side channels are outside its control — it is a control point, not a network perimeter. And determinism is a runtime property: policy authoring, capability registration and intent-envelope issuance sit upstream of the enforcement path, not inside it.</p>
-      <p>Apache-2.0, open source, no account, no signup. AARM-aligned strict-determinism profile — all Core requirements (R1–R6) implemented and CI-verified; independent conformance review not yet undertaken.</p>
-      <p><a href="https://github.com/context-stack-org/contextboundary-gw" target="_blank" rel="noopener">Read the reference gateway</a></p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">MCP access</p>
-        <h2>The framework can enter the workflow.</h2>
-      </div>
-      <p class="section-lede">MCP is not the framework. MCP is the access path that lets AI assistants consult the framework during delivery, assessment, and architecture review.</p>
-    </div>
-    <div class="grid-2">
-      <div class="panel panel-strong">
-        <h3>Use MCP for</h3>
-        <ul>
-          <li>Routing a problem to the right stack layer.</li>
-          <li>Running a first-pass governance assessment.</li>
-          <li>Finding the right source documents.</li>
-          <li>Creating delivery questions before implementation starts.</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>Endpoint</h3>
-        <p><code>https://mcp.context-stack.org/mcp</code></p>
-        <p style="margin-top:1rem"><a class="button" href="/mcp/">Open MCP guide</a></p>
-      </div>
-    </div>
-  </section>
-      </details>
+  </div>
     </div>
   </section>
 
@@ -577,36 +381,6 @@
           <li>No independent conformance review has been undertaken.</li>
           <li>Griha is a reference implementation, not a product.</li>
       </ul>
-      <details class="editorial-detail">
-        <summary>Scope and implementation limits</summary>
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">What this is not</p>
-        <h2>Clear boundaries keep the framework honest.</h2>
-      </div>
-      <p class="section-lede">Context Stack defines governance language, assessment paths, and architectural boundaries. It does not claim to replace implementation controls.</p>
-    </div>
-    <div class="grid-4">
-      <div class="panel">
-        <h3>Not a compliance certificate</h3>
-        <p>It helps structure evidence and decisions, but it does not certify an organization by itself.</p>
-      </div>
-      <div class="panel">
-        <h3>Not an enforcement engine</h3>
-        <p>Gateways, IAM, policy engines, egress controls, approvals, and runtimes enforce the rules.</p>
-      </div>
-      <div class="panel">
-        <h3>Not a prompt library</h3>
-        <p>Prompting is useful, but authority belongs in deterministic controls and explicit governance paths.</p>
-      </div>
-      <div class="panel">
-        <h3>Not vendor-bound</h3>
-        <p>The stack is designed to sit alongside existing cloud, on-premise, hybrid, and edge choices.</p>
-      </div>
-    </div>
-  </section>
-      </details>
     </section>
     <aside class="stack-updates" aria-label="Stack updates">
 
@@ -722,50 +496,6 @@
     </aside>
   </div>
 
-  <div class="editorial-wrap editorial-resource">
-    <details class="editorial-detail">
-      <summary>Framework resources and documentation</summary>
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Resources</p>
-        <h2>Use the framework as text, code, or machine-readable context.</h2>
-      </div>
-      <p class="section-lede">People can read the framework and repository map. AI assistants can use llms.txt or the MCP endpoint to route questions into the right source.</p>
-    </div>
-    <div class="grid-3">
-      <div class="panel">
-        <h3>AI governance framework</h3>
-        <p><a href="/ai-governance-framework.html">Read the guide</a></p>
-      </div>
-      <div class="panel">
-        <h3>Repositories</h3>
-        <p><a href="/repositories.html">Open the repo map</a></p>
-      </div>
-      <div class="panel">
-        <h3>Consulting</h3>
-        <p><a href="/consulting.html">Open the practitioner kit</a></p>
-      </div>
-      <div class="panel">
-        <h3>Concepts</h3>
-        <p><a href="/ai-governance.html">Read the governance reference</a></p>
-      </div>
-      <div class="panel">
-        <h3>Maintainer</h3>
-        <p><a href="/maintainer.html">Read who maintains Context Stack</a></p>
-      </div>
-      <div class="panel">
-        <h3>LLM discovery</h3>
-        <p><a href="/llms.txt">Open llms.txt</a></p>
-      </div>
-      <div class="panel">
-        <h3>GitHub</h3>
-        <p><a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">Open context-stack</a></p>
-      </div>
-    </div>
-  </section>
-    </details>
-  </div>
 </main>
 
 <footer class="site-footer">
