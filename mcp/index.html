@@ -18,10 +18,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
+<body class="editorial editorial-subpage">
 <header class="site-header">
   <a class="brand" href="/" aria-label="Context Stack home"><span class="brand-mark"></span>Context Stack</a>
   <nav class="site-nav" aria-label="Primary">
@@ -37,11 +37,13 @@
   </nav>
 </header>
 
-<main class="page-narrow">
+<main class="page-narrow editorial-page">
+  <div class="editorial-page-intro">
   <p class="eyebrow">Framework access</p>
   <h1 class="page-title">Use Context Stack through MCP</h1>
   <p class="lead">MCP is not the framework. MCP is the access path that lets AI assistants consult the framework during delivery, assessment, and architecture review.</p>
   <p class="text-muted">Use it when an assistant is helping with requirements, AMS handover, sprint planning, platform design, architecture review, or an AI governance assessment. The assistant can ask which layer applies before work proceeds.</p>
+  </div>
 
   <section class="section">
     <div class="grid-2">
@@ -110,7 +112,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section editorial-gate-section">
     <div class="section-head">
       <div>
         <p class="eyebrow">Endpoint</p>
@@ -145,7 +147,7 @@
       <div class="panel">
         <h3>Endpoint</h3>
         <p><code>https://mcp.context-stack.org/mcp</code></p>
-        <p style="margin-top:1rem"><a class="button" href="/mcp/">Open MCP guide</a></p>
+        <p class="editorial-panel-action"><a class="button" href="/mcp/">Open MCP guide</a></p>
       </div>
     </div>
   </section>
