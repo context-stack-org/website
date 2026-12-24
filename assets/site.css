@@ -1659,3 +1659,16 @@ pre {
 @media (max-width: 760px) {
   .editorial-page .editorial-boundary-pair { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Assessment project links remain distinct from their surrounding labels. */
+.editorial #assessment .assessment-repo-link {
+  color: var(--knowledge);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  overflow-wrap: anywhere;
+}
+.editorial #assessment .assessment-repo-link:hover { color: var(--knowledge-hover); }
+.editorial #assessment .assessment-repo-link:focus-visible {
+  outline: 3px solid var(--knowledge);
+  outline-offset: 3px;
+}

@@ -76,6 +76,30 @@
     }
   };
 
+  const projectRepositories = {
+    ContextOps: "https://github.com/context-stack-org/ContextOps",
+    ContextBoundary: "https://github.com/context-stack-org/ContextBoundary",
+    Sthala: "https://github.com/context-stack-org/Sthala",
+    Griha: "https://github.com/context-stack-org/Griha",
+    "contextboundary-gw": "https://github.com/context-stack-org/contextboundary-gw"
+  };
+
+  function projectLink(project) {
+    const link = document.createElement("a");
+    link.className = "assessment-repo-link";
+    link.href = projectRepositories[project];
+    link.textContent = project;
+    return link;
+  }
+
+  function resultItem(label, value) {
+    const item = document.createElement("li");
+    const heading = document.createElement("strong");
+    heading.textContent = label + ":";
+    item.append(heading, " ", value);
+    return item;
+  }
+
   function selectChoice(button) {
     const group = button.dataset.group;
     const value = button.dataset.value;
@@ -106,9 +130,13 @@
     if (!title || !text || !meta || !docs || !prompt || !progress) return;
 
     progress.textContent = `${completion} / 3 answered`;
-    title.textContent = route.primary;
+    title.replaceChildren(projectLink(route.primary));
     text.textContent = route.why;
-    meta.innerHTML = `<li><strong>Supporting layer:</strong> ${route.support}</li><li><strong>Delivery mode:</strong> ${delivery}</li><li><strong>Need:</strong> ${need}</li>`;
+    meta.replaceChildren(
+      resultItem("Supporting layer", projectLink(route.support)),
+      resultItem("Delivery mode", delivery),
+      resultItem("Need", need)
+    );
 
     docs.innerHTML = route.docs
       .map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${label}</a></li>`)
@@ -171,9 +199,7 @@
 
     routeList.innerHTML = "";
     [["Primary layer", route.primary], ["Supporting layer", route.support]].forEach(([label, value]) => {
-      const item = document.createElement("li");
-      item.textContent = `${label}: ${value}`;
-      routeList.appendChild(item);
+      routeList.appendChild(resultItem(label, projectLink(value)));
     });
     explanation.textContent = body.explanation;
     caveats.innerHTML = "";
