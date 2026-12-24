@@ -1629,3 +1629,33 @@ pre {
   .editorial-page .boundary { grid-template-columns: minmax(0, 1fr); }
   .editorial-page-intro::after { inset-inline-start: 42%; }
 }
+
+/* Review: reuse the home claim ceiling and distinguish the policy side. */
+.editorial-page .editorial-ceiling {
+  margin-top: clamp(1.55rem, 4vw, 2.85rem);
+  padding: clamp(1rem, 2.6vw, 1.55rem);
+}
+.editorial-page .editorial-ceiling .editorial-label {
+  font: 900 1.02rem/1.3 var(--editorial-dots);
+  letter-spacing: .095em;
+}
+.editorial .editorial-ceiling li { font-family: var(--editorial-sans); }
+.editorial-page .editorial-boundary-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  border: 0;
+  background: transparent;
+}
+.editorial-page .editorial-boundary-pair .boundary-list li { font-family: var(--editorial-sans); }
+.editorial-page .editorial-boundary-tint,
+.editorial-page .boundary-card.bad.editorial-boundary-tint {
+  background: var(--gate-tint);
+  border-color: var(--gate-border);
+}
+.editorial-page .editorial-boundary-tint h2,
+.editorial-page .boundary-card.bad.editorial-boundary-tint h3 { color: var(--gate-text); }
+.editorial .deterministic-check { max-width: none; }
+.editorial .deterministic-check span { white-space: nowrap; }
+@media (max-width: 760px) {
+  .editorial-page .editorial-boundary-pair { grid-template-columns: minmax(0, 1fr); }
+}
