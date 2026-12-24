@@ -2,7 +2,9 @@
 
 > Open-source AI governance framework for placing probabilistic intelligence inside deterministic governance boundaries.
 
-dateModified: 2026-10-05
+dateModified: 2026-12-24
+
+Context Stack's canonical home is github.com/context-stack-org (since 24 Dec 2026). Earlier copies at github.com/kannanokannan are frozen at 5 Dec 2026 and no longer maintained.
 
 The project is about governed AI systems: context ownership, deployment-agnostic egress boundaries, runtime placement, governed delivery, and application-level composition. The canonical website is https://context-stack.org/.
 
