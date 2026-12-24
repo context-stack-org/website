@@ -1,183 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maintainer | Context Stack</title>
-<meta name="description" content="Context Stack is built and maintained by Kannan Balasubramanian, an enterprise IT delivery practitioner with 24 years in application management, migration and production support.">
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<meta name="author" content="Context Stack Project">
-<meta name="keywords" content="Context Stack maintainer, AI governance practitioner, enterprise application management, service delivery, AI governance framework author">
-<link rel="canonical" href="https://context-stack.org/maintainer.html">
-<link rel="sitemap" type="application/xml" href="/sitemap.xml">
-<link rel="alternate" type="text/plain" title="LLM discovery" href="/llms.txt">
-<meta property="og:title" content="Maintainer | Context Stack">
-<meta property="og:description" content="Who builds Context Stack, and the delivery background the framework comes out of.">
-<meta property="og:image" content="https://context-stack.org/hero.png">
-<meta property="og:url" content="https://context-stack.org/maintainer.html">
-<meta property="og:type" content="profile">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kannan Balasubramanian | Maintainer, Context Stack</title>
+<meta name="description" content="Kannan Balasubramanian: service delivery leader and AI governance architect in Chennai. 15+ years running live enterprise services, with AI in everyday operations. Maintainer of Context Stack.">
+<link rel="canonical" href="https://context-stack.org/maintainer">
+<meta property="og:title" content="Kannan Balasubramanian | Maintainer, Context Stack">
+<meta property="og:description" content="Service delivery leader and AI governance architect. 15+ years running live services for global enterprises.">
+<meta property="og:url" content="https://context-stack.org/maintainer">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "url": "https://context-stack.org/maintainer.html",
-  "inLanguage": "en",
-  "mainEntity": {
-    "@type": "Person",
-    "@id": "https://context-stack.org/#maintainer",
-    "name": "Kannan Balasubramanian",
-    "jobTitle": "Maintainer, Context Stack",
-    "description": "Enterprise IT delivery practitioner with 24 years in application management services, platform migration and production support across telecommunications, manufacturing, chemicals, pharmaceuticals and insurance.",
-    "url": "https://context-stack.org/maintainer.html",
-    "sameAs": [
-      "https://github.com/context-stack-org",
-      "https://www.linkedin.com/in/kannanokannan/"
-    ],
-    "knowsAbout": [
-      "AI governance",
-      "deterministic policy enforcement",
-      "application management services",
-      "enterprise platform migration",
-      "production support and service level management"
-    ]
-  }
-}
+{"@context":"https://schema.org","@type":"Person","name":"Kannan Balasubramanian","jobTitle":"Service Delivery Leader and AI Governance Architect","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"url":"https://context-stack.org/maintainer","sameAs":["https://www.linkedin.com/in/kannanokannan/","https://github.com/kannan-o-kannan","https://github.com/context-stack-org"]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<style>
+  :root{
+    --ink:#1d1b3a; --muted:#5a5878; --paper:#fffaf2;
+    --mango:#ffb627; --coral:#ff5d73; --berry:#c2357b; --jade:#12b39a; --indigo:#5b4bdb; --sky:#2f9bff; --lime:#9bd83a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background-color:var(--paper);
+    /* kolam-style dot grid */
+    background-image:radial-gradient(circle, rgba(91,75,219,.13) 1.6px, transparent 1.8px);
+    background-size:26px 26px}
+  a{color:var(--indigo)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:15px}
+  .topbar a{text-decoration:none;color:var(--muted);font-weight:600} .topbar a:hover{color:var(--berry)}
+  .brand{color:var(--ink)!important}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-radius:30px;padding:56px 48px 50px;margin:6px 0 30px;color:var(--ink);
+    background:linear-gradient(135deg,#fff6e6 0%,#fdf0f4 55%,#f1f0ff 100%);border:1px solid #f0e4d4}
+  .hero::after{content:"";position:absolute;left:48px;right:48px;bottom:0;height:5px;border-radius:5px 5px 0 0;
+    background:linear-gradient(90deg,var(--mango),var(--coral),var(--indigo),var(--jade))}
+  .hero > *{position:relative}
+  .kicker{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--berry)}
+  h1{font-size:clamp(38px,6.4vw,64px);line-height:1.02;margin:18px 0 12px;letter-spacing:-.025em}
+  .role{font-size:clamp(19px,2.5vw,25px);font-weight:700;margin:0 0 18px}
+  .role mark{background:linear-gradient(transparent 60%, rgba(255,182,39,.45) 60%);color:var(--ink);padding:0 4px}
+  .lede{max-width:700px;margin:0 0 24px;color:#3b3960}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .chip{background:#fff;border:1px solid #ece2d4;padding:6px 13px;border-radius:999px;font-size:14px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:13px 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid #e3d8c8}
+
+  /* ---------- section heads ---------- */
+  h2{font-size:30px;margin:60px 0 8px;letter-spacing:-.015em}
+  h2 .swash{background:linear-gradient(transparent 62%, var(--c) 62%);padding:0 6px}
+  .sub{color:var(--muted);margin:0 0 24px}
+
+  /* ---------- stat tiles ---------- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:22px}
+  .stat{border-radius:22px;padding:24px 22px;color:#fff;background:var(--c);box-shadow:0 10px 0 rgba(29,27,58,.12);transition:transform .2s}
+  .stat:nth-child(odd){transform:rotate(-1.2deg)} .stat:nth-child(even){transform:rotate(1deg)}
+  .stat:hover{transform:rotate(0) translateY(-4px)}
+  .stat b{display:block;font-size:34px;line-height:1.05;margin-bottom:8px;letter-spacing:-.02em}
+  .stat span{font-size:15px;opacity:.95}
+
+  /* ---------- AI callout ---------- */
+  .callout{position:relative;border-radius:26px;padding:32px 34px;background:#fff;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--jade)}
+  .callout p{margin:0 0 12px;max-width:820px}
+  .callout .big{font-size:22px;font-weight:800;line-height:1.3}
+  .callout .big span{color:var(--jade)}
+
+  /* ---------- career river ---------- */
+  .river{display:flex;border-radius:18px;overflow:hidden;margin:6px 0 26px;box-shadow:0 6px 18px rgba(29,27,58,.1)}
+  .river div{padding:14px 14px 12px;color:#fff;font-size:13.5px;line-height:1.3;flex:1}
+  .river b{display:block;font-size:15px}
+
+  /* ---------- theme cards ---------- */
+  .themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+  .theme{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(29,27,58,.08)}
+  .theme header{padding:20px 24px 16px;color:#fff;background:linear-gradient(120deg,var(--c),var(--c2))}
+  .theme header .ico{font-size:26px;line-height:1}
+  .theme h3{margin:6px 0 0;font-size:20px}
+  .theme ul{margin:0;padding:16px 24px 20px 42px} .theme li{margin:6px 0}
+  .theme .where{display:block;font-size:13px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.05em}
+
+  /* ---------- projects ---------- */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .proj{background:#fff;border-radius:24px;padding:24px 26px;border-left:10px solid var(--c);box-shadow:0 8px 24px rgba(29,27,58,.08)}
+  .proj h3{margin:0 0 4px;font-size:21px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:4px 11px;border-radius:999px;margin-bottom:10px;color:#fff;background:var(--c)}
+  .proj ul{margin:8px 0 0;padding-left:20px} .proj li{margin:4px 0}
+  .meta{color:var(--muted);font-size:14.5px;margin:0 0 6px}
+
+  /* ---------- skills ---------- */
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{padding:8px 14px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink);background:color-mix(in srgb, var(--c) 22%, #fff);border:2px solid var(--c)}
+
+  .twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .box{background:#fff;border-radius:22px;padding:22px 26px;box-shadow:0 8px 24px rgba(29,27,58,.08)}
+  .box h3{margin:0 0 8px;font-size:18px;color:var(--c)}
+  .box ul{margin:0;padding-left:20px} .box li{margin:4px 0}
+
+  /* ---------- family ---------- */
+  .family{margin:70px 0 24px;border-radius:30px;padding:34px 26px;text-align:center;color:#fff;
+    background:linear-gradient(90deg,var(--indigo),var(--berry),var(--coral),var(--mango))}
+  .family p{margin:0;font-size:19px}
+  .who{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .who span{background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+  footer{color:var(--muted);font-size:14px;padding:6px 0 40px;text-align:center}
+  @media (max-width:640px){.hero{padding:44px 24px}.river{flex-direction:column}.stat{transform:none!important}}
+</style>
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="/" aria-label="Context Stack home"><span class="brand-mark"></span>Context Stack</a>
-  <nav class="site-nav" aria-label="Primary">
-    <a href="/#framework">Framework</a>
-    <a href="/ai-governance-framework.html">Guide</a>
-    <a href="/#assessment">Assessment</a>
-    <a href="/#stack">Stack</a>
-    <a href="/mcp/">MCP</a>
-    <a href="/repositories.html">Repositories</a>
-    <a href="/consulting.html">Consulting</a>
-    <a href="/error-ledger.html">Error ledger</a>
-    <a class="nav-emphasis" href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
-  </nav>
+<div class="wrap">
+
+<nav class="topbar">
+  <a class="brand" href="/">Context Stack</a>
+  <span><a href="#work">What I do</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/kannanokannan/" rel="noopener">LinkedIn</a></span>
+</nav>
+
+<header class="hero">
+  <span class="kicker">Maintainer · Context Stack</span>
+  <h1>Kannan Balasubramanian</h1>
+  <p class="role"><mark>Service delivery leader</mark> &amp; <mark>AI governance architect</mark></p>
+  <p class="lede">I run live enterprise services against contractual SLAs, and I bring AI and automation into everyday operations (reporting, ticket quality, shift-left analysis, continual improvement) with human review and audit trails built in. 15+ years with global clients in pharma, insurance, telecom, manufacturing and banking.</p>
+  <div class="chips">
+    <span class="chip">📍 Chennai · open to Chennai / Bengaluru</span>
+    <span class="chip">🇩🇪 Worked on-site in Germany</span>
+    <span class="chip">Tamil · English</span>
+    <span class="chip">📷 @archer_ztudios</span>
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="https://www.linkedin.com/in/kannanokannan/" rel="noopener">Connect on LinkedIn</a>
+    <a class="btn ghost" href="/">Explore Context Stack →</a>
+  </div>
 </header>
 
-<main class="page-narrow">
-  <p class="eyebrow">Maintainer</p>
-  <h1 class="page-title">Kannan Balasubramanian</h1>
-  <p class="lead">Context Stack is built and maintained by one person. This page says who, and what the framework comes out of.</p>
-  <div class="doctrine">Twenty-four years of being accountable for whether enterprise systems actually work — under contract, with penalties, when they are broken or brand new.</div>
+<h2><span class="swash" style="--c:#ffd27a">In numbers</span></h2>
+<div class="stats">
+  <div class="stat" style="--c:var(--coral)"><b>19</b><span>contractual SLAs governed with penalty tracking</span></div>
+  <div class="stat" style="--c:var(--jade)"><b>98–99%</b><span>SLA attainment in steady state</span></div>
+  <div class="stat" style="--c:var(--indigo)"><b>6 months</b><span>to set up a service and its management office from zero, with no major escalations</span></div>
+  <div class="stat" style="--c:#e8930c"><b>6 h → &lt;30 min</b><span>report preparation, with a tool I built on the Claude API</span></div>
+  <div class="stat" style="--c:var(--sky)"><b>18,000+</b><span>databases migrated to SharePoint / Office 365, no data loss</span></div>
+  <div class="stat" style="--c:var(--berry)"><b>&gt;98%</b><span>platform SLA, 4 years running, for an 85k+ employee enterprise</span></div>
+</div>
 
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Background</p>
-        <h2>Delivery, not commentary.</h2>
-      </div>
-      <p class="section-lede">The framework is written from the operations side of enterprise IT — the side that is accountable when a system fails at three in the morning, and that has to explain why.</p>
-    </div>
-    <div class="grid-3">
-      <div class="panel">
-        <h3>Application management</h3>
-        <p>Runs application management portfolios for global pharmaceutical, insurance and manufacturing clients. Most recently a portfolio governed by nineteen separate contractual service levels, each carrying its own penalty exposure, delivered by a team of more than forty people across three regions.</p>
-      </div>
-      <div class="panel">
-        <h3>Production support</h3>
-        <p>Held a forty-server enterprise collaboration platform serving over 85,000 employees above its service level for four consecutive years. Rebuilt incident and major-incident discipline on two distressed accounts and returned both to stable service.</p>
-      </div>
-      <div class="panel">
-        <h3>Building a function from zero</h3>
-        <p>Designed and stood up a service management office from a blank page — no inherited team, structure or reporting — fully operational within six months, with no major client escalation during transition.</p>
-      </div>
-      <div class="panel">
-        <h3>Large-scale migration</h3>
-        <p>Technical architect on the migration of more than 18,000 legacy collaboration databases to a modern platform with zero data loss, delivered on site in Germany over roughly two years for a global chemicals manufacturer.</p>
-      </div>
-      <div class="panel">
-        <h3>Cloud and infrastructure</h3>
-        <p>Led an IT service management platform from on-premises to a multi-region high-availability AWS architecture, with automated provisioning, backup and disaster recovery designed in rather than added afterwards.</p>
-      </div>
-      <div class="panel">
-        <h3>Regulated environments</h3>
-        <p>Architecture review and compliance work spanning GDPR and China's Cybersecurity Law, disaster-recovery testing, and data-centre exit planning for clients in life sciences, insurance and manufacturing.</p>
-      </div>
-    </div>
-  </section>
+<h2><span class="swash" style="--c:#a8ecdf">How I work with AI</span></h2>
+<div class="callout">
+  <p class="big">AI proposes. <span>People decide.</span> Everything leaves a trail.</p>
+  <p>The same rule runs through my day job and through Context Stack: every AI output gets human review, every gate is written down, and every mistake is logged.</p>
+  <p>Context Stack is designed and governed by me and built with AI assistance under explicit rules: one model plans, another executes, and I approve every outward step. When something goes wrong, it goes into a public <a href="/error-ledger">error ledger</a>: what failed, who caught it, and which gate now prevents it.</p>
+</div>
 
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">AI in practice</p>
-        <h2>Built, not commissioned.</h2>
-      </div>
-      <p class="section-lede">The AI work started as an operational problem he owned, not as a strategy exercise.</p>
-    </div>
-    <ul class="boundary-list">
-      <li>A generative-AI analytics engine that turns raw service-management data into executive reporting. A six-hour fortnightly process now takes under thirty minutes. In live production use.</li>
-      <li>A delivery analytics application — hotspot visualisation, automated service-level alerting, trend reporting — conceived at an internal hackathon and then actually deployed into a live engagement, replacing a manual weekly process.</li>
-      <li>Both were built hands-on by the person accountable for the process they replaced. That distinction is the reason they are listed here.</li>
+<h2 id="work"><span class="swash" style="--c:#cfc7ff">What I do</span></h2>
+<p class="sub">15+ years, told by what I did rather than where. Clients and employers stay unnamed.</p>
+
+<div class="river" aria-label="Career path">
+  <div style="background:var(--sky)"><b>2002–2010</b>Intranet &amp; knowledge platforms, incl. a global investment bank</div>
+  <div style="background:var(--jade)"><b>2010–2017</b>Global IT services giants · India &amp; Germany</div>
+  <div style="background:#e8930c"><b>2017–2021</b>A German consultancy · a cloud consultancy</div>
+  <div style="background:var(--berry)"><b>2021–today</b>A global IT services giant · service delivery &amp; architecture</div>
+</div>
+
+<div class="themes">
+  <section class="theme" style="--c:var(--coral);--c2:#ff9a5a">
+    <header><span class="ico">🛡️</span><h3>Running live services</h3></header>
+    <ul>
+      <li><span class="where">Global pharma</span>End-to-end AMS and production support for a largely SAP portfolio, including finance; 19 SLAs at 98–99%.</li>
+      <li><span class="where">Global insurer</span>Took over unstable support, put incident and major-incident management in place, restored reliability; ran DR tests and data-centre exit planning.</li>
+      <li><span class="where">Global telecom equipment maker</span>L2/L3 support for a 40-server platform serving 85k+ employees; SLA above 98% for 4 years.</li>
     </ul>
   </section>
 
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Why this project</p>
-        <h2>The same job, on a substrate nobody governs yet.</h2>
-      </div>
-      <p class="section-lede">Context Stack is not a change of field. It is the discipline of contractual accountability applied to systems that currently have none.</p>
-    </div>
-    <p>Enterprise delivery has spent decades building the machinery of accountability: service levels with teeth, incident discipline, change control, audit trails, evidence that survives a review. Agentic AI is being deployed into those same estates with almost none of it — and with a common assumption that the model can be asked to police itself.</p>
-    <p>Context Stack takes the opposite position. Runtime enforcement lives outside the model. Policy is compiled, decisions are reproducible, and every audited decision is bound to a hash of the policy that produced it. The framework is an attempt to give AI actions the same evidentiary standard that enterprise change management has required for twenty years.</p>
-    <p>The project is also built the way it argues systems should be built. Work is split across separate seats with enforced separation of duties: one specifies but never commits, one implements and is instructed that where the specification and the source disagree the source wins, and a single human ratifies anything irreversible. The governing protocol is in version control. Amendments record what is given up, not only what is gained. Every specification error is numbered, with what caught it, in a <a href="/error-ledger.html">published error ledger</a> — <a href="/ai-governance.html#standards-constraints">the same standard of evidence</a> the framework asks of anyone else.</p>
+  <section class="theme" style="--c:var(--indigo);--c2:#9b6bff">
+    <header><span class="ico">🧱</span><h3>Building from zero</h3></header>
+    <ul>
+      <li><span class="where">Global pharma</span>Set up an application service and its Service Management Office (structure, metrics, tooling, reporting), live in 6 months.</li>
+      <li><span class="where">Asian telecom operator</span>Moved application support from Singapore to Chennai and stood up production support.</li>
+      <li><span class="where">US specialty-chemicals company</span>Rebuilt collaboration on SharePoint Online after a corporate spin-off.</li>
+    </ul>
   </section>
 
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Contact</p>
-        <h2>Where to find the work.</h2>
-      </div>
-      <p class="section-lede">Every claim this site makes about the framework and its reference gateway is checkable by cloning the repositories and running the suite. The delivery work described above is prior enterprise practice, not Context Stack deployments — the suite does not speak to it.</p>
-    </div>
-    <div class="grid-3">
-      <div class="panel">
-        <h3>GitHub</h3>
-        <p><a href="https://github.com/context-stack-org" target="_blank" rel="noopener">github.com/context-stack-org</a></p>
-      </div>
-      <div class="panel">
-        <h3>LinkedIn</h3>
-        <p><a href="https://www.linkedin.com/in/kannanokannan/" target="_blank" rel="noopener">Professional profile</a></p>
-      </div>
-      <div class="panel">
-        <h3>Security reports</h3>
-        <p>Use private vulnerability reporting on the relevant repository's Security tab.</p>
-      </div>
-    </div>
+  <section class="theme" style="--c:var(--jade);--c2:#3fd6a7">
+    <header><span class="ico">🤖</span><h3>AI in everyday operations</h3></header>
+    <ul>
+      <li>A Claude API reporting tool turning ServiceNow exports into dashboards: about 6 hours down to under 30 minutes.</li>
+      <li>A governed ticket quality audit with Microsoft 365 Copilot: fixed control specs, evidence capture, human validation.</li>
+      <li>Ticket-nature analysis that finds misclassification, shift-left candidates and enhancement leakage.</li>
+      <li>SOW penalty terms turned into an operational reporting tool.</li>
+    </ul>
   </section>
-</main>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="/#framework">Framework</a>
-      <a href="/ai-governance-framework.html">Guide</a>
-      <a href="/use-case-ams-ticket-agent.html">AMS use case</a>
-      <a href="/#assessment">Assessment</a>
-      <a href="/mcp/">MCP</a>
-      <a href="/repositories.html">Repositories</a>
-      <a href="/consulting.html">Consulting</a>
-      <a href="/ai-governance.html">Concepts</a>
-      <a href="/maintainer.html">Maintainer</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
-    </nav>
+  <section class="theme" style="--c:#e8930c;--c2:var(--mango)">
+    <header><span class="ico">🚚</span><h3>Big migrations</h3></header>
+    <ul>
+      <li><span class="where">One of the world's largest chemical companies</span>18,000+ Lotus Notes databases to SharePoint / Office 365, no data loss.</li>
+      <li><span class="where">An IT software vendor</span>ITSM platform from on-premise to multi-region AWS, with DR and failover.</li>
+      <li><span class="where">A European industrial group</span>Project documentation moved to Confluence with full traceability.</li>
+    </ul>
+  </section>
+
+  <section class="theme" style="--c:var(--sky);--c2:#62d2ff">
+    <header><span class="ico">🗺️</span><h3>Architecture &amp; roadmaps</h3></header>
+    <ul>
+      <li><span class="where">Global life-sciences company</span>Current-state assessment, solution design and target architecture.</li>
+      <li><span class="where">European engine maker</span>IT roadmaps for China operations, aligned to China's Cybersecurity Law and GDPR.</li>
+      <li><span class="where">Global food company</span>Repository structure and CI/CD pipelines for Agile delivery.</li>
+    </ul>
+  </section>
+
+  <section class="theme" style="--c:#0e8fa8;--c2:#4cc9d6">
+    <header><span class="ico">💬</span><h3>Collaboration platforms</h3></header>
+    <ul>
+      <li>Years as a solution architect on SharePoint, from WSS 2.0 to SharePoint Online: intranets, knowledge platforms, farm architecture and governance.</li>
+      <li>Collaboration tools are where I started, and I'm still passionate about how people work together on them.</li>
+    </ul>
+  </section>
+
+  <section class="theme" style="--c:var(--berry);--c2:var(--coral)">
+    <header><span class="ico">📚</span><h3>Making teams better</h3></header>
+    <ul>
+      <li>Scenario-based ITIL induction and role-based operations handbooks, including GxP and SOx expectations.</li>
+      <li>Daily, monthly and quarterly service reviews built from operational evidence.</li>
+      <li>Scrum delivery and multi-site transitions without disrupting service.</li>
+    </ul>
+  </section>
+</div>
+
+<h2 id="projects"><span class="swash" style="--c:#ffc2cc">Projects</span></h2>
+<div class="projects">
+  <div class="proj" style="--c:var(--coral)">
+    <span class="tag">Working build · demo</span>
+    <h3>OpsLens AI</h3>
+    <p class="meta">Operations intelligence for application support · architect and team lead</p>
+    <ul>
+      <li>Five GPT-4o modules over ServiceNow exports: SLA watch, ticket quality audit, RCA &amp; CAPA coach, shift handover, daily ops recap.</li>
+      <li>500 tickets across 18 towers in about 25 seconds; 54 breached and 139 at-risk tickets flagged.</li>
+      <li>Ran on USD 80–113 of a USD 200 Azure budget, with human review on every output.</li>
+    </ul>
   </div>
-</footer>
+  <div class="proj" style="--c:var(--jade)">
+    <span class="tag">Open source · personal</span>
+    <h3>Context Stack</h3>
+    <p class="meta">AI governance frameworks · author and maintainer</p>
+    <ul>
+      <li>ContextOps: governance for the context AI systems run on.</li>
+      <li>ContextBoundary: data-egress and action governance, with a reference gateway and conformance suite.</li>
+      <li>Sthala and Griha: reference implementations.</li>
+      <li>Aligned conceptually with ITIL 4, TOGAF, COBIT, NIST AI RMF, ISO/IEC 42001 and EU AI Act themes.</li>
+    </ul>
+    <p style="margin:12px 0 0"><a href="https://github.com/context-stack-org" rel="noopener">github.com/context-stack-org</a></p>
+  </div>
+  <div class="proj" style="--c:var(--indigo)">
+    <span class="tag">Concept · high-level design</span>
+    <h3>SMO Next</h3>
+    <p class="meta">AI-assisted service management intelligence over ServiceNow</p>
+    <p style="margin:8px 0 0">A closed loop from operational signals to recommendations, owner validation, owned actions and measured outcomes. Implementation and value validation are still open.</p>
+  </div>
+</div>
+
+<h2><span class="swash" style="--c:#c9f08a">Skills</span></h2>
+<div class="skills">
+  <span class="pill" style="--c:var(--coral)">AMS &amp; L2/L3 support</span>
+  <span class="pill" style="--c:var(--coral)">SLA / OLA / KPI governance</span>
+  <span class="pill" style="--c:var(--coral)">Major incidents · RCA / CAPA</span>
+  <span class="pill" style="--c:var(--indigo)">SMO set-up</span>
+  <span class="pill" style="--c:var(--indigo)">Service reviews</span>
+  <span class="pill" style="--c:var(--jade)">ITIL 4</span>
+  <span class="pill" style="--c:var(--jade)">ServiceNow</span>
+  <span class="pill" style="--c:var(--jade)">Knowledge management</span>
+  <span class="pill" style="--c:#e8930c">Claude API</span>
+  <span class="pill" style="--c:#e8930c">Azure OpenAI</span>
+  <span class="pill" style="--c:#e8930c">Microsoft 365 Copilot</span>
+  <span class="pill" style="--c:#e8930c">Power Automate · Power Apps</span>
+  <span class="pill" style="--c:#e8930c">Python / pandas</span>
+  <span class="pill" style="--c:var(--sky)">TOGAF</span>
+  <span class="pill" style="--c:var(--sky)">AWS · Azure</span>
+  <span class="pill" style="--c:#0e8fa8">SharePoint &amp; Microsoft 365</span>
+  <span class="pill" style="--c:#0e8fa8">Collaboration platforms</span>
+  <span class="pill" style="--c:var(--berry)">Power BI</span>
+  <span class="pill" style="--c:var(--berry)">GDPR · GxP · SOx</span>
+</div>
+
+<section class="family">
+  <p><strong>The family behind the work:</strong> one human, three AI collaborators, every decision governed.</p>
+  <div class="who">
+    <span>🧭 Kannan · decides</span>
+    <span>♟️ Chanakya (Claude) · strategy</span>
+    <span>🛠️ Hanuman (Codex) · execution</span>
+    <span>🔭 Krishna (Gemini) · research</span>
+  </div>
+</section>
+
+<footer>© Kannan Balasubramanian · <a href="/">context-stack.org</a> · <a href="https://www.linkedin.com/in/kannanokannan/" rel="noopener">LinkedIn</a></footer>
+</div>
 </body>
 </html>
