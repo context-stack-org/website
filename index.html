@@ -131,11 +131,11 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/assessment.js" defer></script>
 </head>
-<body>
+<body class="editorial">
 <header class="site-header">
   <a class="brand" href="/" aria-label="Context Stack home"><span class="brand-mark"></span>Context Stack</a>
   <nav class="site-nav" aria-label="Primary">
@@ -151,132 +151,63 @@
   </nav>
 </header>
 
-<aside class="stack-updates" aria-label="Stack updates">
-  <div class="updates-head">
-    <p class="updates-label">Stack updates</p>
-    <a href="https://github.com/context-stack-org/context-stack/commits/main/" target="_blank" rel="noopener">Commits</a>
-  </div>
-  <div class="updates-scroll" tabindex="0">
-    <article>
-      <time datetime="2026-12-05">Dec 5</time>
-      <p>Core 1.0.0 is cut. One manifest pins both specifications, document by document: ContextBoundary 1.1.0, whose corpus is tested against the reference gateway (v2.1.1), and ContextOps 1.0.0, whose conformance is declared, not tested. This is a specification release. It makes no adoption claim and no AARM conformance claim; the claim ceiling below is unchanged.</p>
-    </article>
-    <article>
-      <time datetime="2026-12-05">Dec 5</time>
-      <p>The reference gateway is at v2.1.0. Its router is now closed by default: anything it does not govern, including MCP resources and prompts, is refused rather than forwarded. Until this release it was forwarded, which the error ledger records as #43. The AARM gap analysis is refreshed to say which gateway version each part of the status holds from. The claim ceiling below is unchanged.</p>
-    </article>
-    <article>
-      <time datetime="2026-12-04">Dec 4</time>
-      <p>ContextBoundary 1.0.0 is released. Every normative document is at 1.0.0, pinned with its conformance corpus in <code>RELEASES.md</code>; within 1.x, nothing that conformed stops conforming. This is a specification release: ContextOps is still 0.x, so Core 1.0 is not cut, and the claim ceiling below is unchanged.</p>
-    </article>
-    <article>
-      <time datetime="2026-12-03">Dec 3</time>
-      <p>The reference gateway is at v2.0.0. Tool responses are now classified under the egress rule before they reach the agent; until this release they were not, which the error ledger records as #40. ContextBoundary has a conformance clause: what a second implementation must pass, what it must declare, and the one sentence it may claim. The claim ceiling below is unchanged.</p>
-    </article>
-    <article>
-      <time datetime="2026-09-16">Sep 16</time>
-      <p>The stack now states what it is. ContextOps and ContextBoundary are the specification; the reference gateway, Sthala and Griha are implementations that apply it. The canonical glossary and this homepage had disagreed for months — three projects in one place, four in the other — and two outside reviewers read the four. The definition is now recorded as data alongside the repository map and checked on every run, so the surfaces cannot drift apart again without the check failing.</p>
-    </article>
-    <article>
-      <time datetime="2026-09-13">Sep 13</time>
-      <p>The framework now documents the delivery mode this site was already offering: a Platform / Engineering overlay in ContextOps, built from three practices the framework already names, so the count of named practices is unchanged. The stack also gained a manifest of its own repositories and a check that fails when the published registries disagree with it &mdash; the reference gateway had been missing from the canonical ownership map. Sthala&rsquo;s shell scripts are pinned to LF, because every one of them failed on a Windows checkout, the installer included. The error ledger moves into the site navigation, and records the specification error that produced this note&rsquo;s own discipline: an expected value copied from an earlier prompt and never recounted.</p>
-    </article>
-    <article>
-      <time datetime="2026-09-12">Sep 12</time>
-      <p>The homepage now traces a single action through the boundary: the agent proposes, compiled policy decides with no model in the path, the action either runs or is held for a named role, and either outcome emits a sealed receipt bound to a hash of the policy that decided. The trust-boundary comparison above it is unchanged; this is the mechanism underneath it. Dead stylesheet rules left behind when the receipt moved off the homepage are removed in the same change.</p>
-    </article>
-    <article>
-      <time datetime="2026-09-12">Sep 12</time>
-      <p>One of the five gated claim statements named the registry wrongly. The AARM registry heads its own page “Builder Registry”, singular, and its footer states that it is a Cloud Security Alliance project — so the attribution was right and the plural was not. Corrected byte-identically across all six gated surfaces, the verifier that enforces them, and the practitioner kit README in ContextBoundary.</p>
-    </article>
-    <article>
-      <time datetime="2026-09-11">Sep 11</time>
-      <p>The error ledger is published. Fifty-one recorded specification errors, thirty-four written up in full, each with the mechanism that caught it and the standing rule it produced. Two of the fifty-one were caught by the seat that made them before reaching anyone; the rest were caught by the builder checking source against prompt, by a gate, or by re-deriving after the fact. Numbering began after a nine-error session on 2026-08-14, so the fourteen before it are listed unnumbered, and three entries recorded only by number are left as a gap rather than reconstructed.</p>
-    </article>
-    <article>
-      <time datetime="2026-09-10">Sep 10</time>
-      <p>Two limits are now stated on the pages that make the claim. The reference gateway governs what passes through it — an agent that does not speak MCP, a direct API call that bypasses it, and side channels are outside its control, so it is a control point rather than a network perimeter. And determinism is a runtime property: policy authoring, capability registration and intent-envelope issuance sit upstream of the enforcement path. The conformance report now names where R6 is proved, since the twenty-two scenarios cover R1 to R5 and audit, and records that its adversarial scenarios have had no external red team.</p>
-    </article>
-    <article>
-      <time datetime="2026-09-09">Sep 9</time>
-      <p>A source audit against the gateway found four claims on this site broader than the implementation supports. Receipts are now scoped to audited gateway decisions, because discovery filtering evaluates policy without emitting one. Enforcement is described as deterministic code plus compiled policy rather than compiled policy alone, because capability filtering runs in deterministic JavaScript outside the WASM module. The maintainer page no longer claims the conformance suite can check assertions about prior professional work. The receipt verification command on the AMS page was incomplete and now runs as printed.</p>
-    </article>
-    <article>
-      <time datetime="2026-09-08">Sep 8</time>
-      <p>The consulting page is now a practitioner kit. Three time-boxed engagement shapes with effort in person-days, a statement-of-work skeleton, and a scoring worksheet with per-category evidence anchors — written for services firms and internal architecture teams to run. The kit states that no engagement has yet been delivered with it.</p>
-    </article>
-    <article>
-      <time datetime="2026-09-08">Sep 8</time>
-      <p>The homepage now leads with the boundary itself — what a model may do, and what only deterministic code may do, with compiled policy between them. The sealed receipt moved to the AMS ticket agent use case, where there is room to explain what it records and how to check it.</p>
-    </article>
-    <article>
-      <time datetime="2026-09-07">Sep 7</time>
-      <p>The homepage now shows a sealed receipt instead of asserting one. The fields come from the reference gateway's AMS example and verify with public keys alone; altering the agent signature, any payload field, the hash chain or the gateway seal each fails with a distinct named code. Every repository now carries CI, and every workflow has run at least once.</p>
-    </article>
-    <article>
-      <time datetime="2026-09-04">Sep 4</time>
-      <p>The five constraint statements are now gated byte-identical across six surfaces by a verifier that runs on every pull request. Sthala's recipes are restructured by jurisdiction with a six-stage pipeline template, and a structural verifier gates it. The AARM Builders Registry now lists 103 implementations, ten of them conformant.</p>
-    </article>
-    <article>
-      <time datetime="2026-08-30">Aug 30</time>
-      <p>ContextBoundary consulting enablement is now public on the site, with source materials published from the ContextBoundary repository.</p>
-    </article>
-    <article>
-      <time datetime="2026-08-15">Aug 15</time>
-      <p>CSA AARM published a Builders Registry and a conformance claim process. Conformance requires the technical tests — Core R1–R6, Extended R1–R9 — plus organizational conditions including production deployment with five or more customers and a recognised security certification. Around 100 implementations are listed, eight of them conformant. Context Stack remains an AARM-aligned strict-determinism profile; no conformance claim is made.</p>
-    </article>
-    <article>
-      <time datetime="2026-07-28">Jul 28</time>
-      <p>AARM v1.0 standards alignment published. All Core requirements (R1–R6) are implemented and CI-verified in the reference gateway; independent conformance review has not been undertaken.</p>
-    </article>
-    <article>
-      <time datetime="2026-07-27">Jul 27</time>
-      <p>Runtime maturity ladder added to ContextBoundary. Stack Maturity Snapshot added to the control plane as a derivative cross-project view.</p>
-    </article>
-    <article>
-      <time datetime="2026-07-17">Jul 17</time>
-      <p>Regulatory references corrected across the stack: the Digital Omnibus, adopted in June 2026, deferred EU AI Act high-risk obligations to Dec 2, 2027 for standalone Annex III systems and Aug 2, 2028 for Annex I embedded systems.</p>
-    </article>
-    <article>
-      <time datetime="2026-07-06">Jul 6</time>
-      <p>Agent-authority governance and runtime enforcement added across ContextOps and ContextBoundary.</p>
-    </article>
-    <article>
-      <time datetime="2026-07-06">Jul 6</time>
-      <p>Vendor-continuity control added for model-suspension and availability risk.</p>
-    </article>
-    <article>
-      <time datetime="2026-06-19">Jun 19</time>
-      <p>OKF bridge added to context-stack for agent-readable stack navigation.</p>
-    </article>
-    <article>
-      <time datetime="2026-06-14">Jun 14</time>
-      <p>v0.2 stack baseline confirmed without introducing a new public layer.</p>
-    </article>
-    <article>
-      <time datetime="2026-06-14">Jun 14</time>
-      <p>AMS ticket agent use case published as a governed delivery example.</p>
-    </article>
-  </div>
-</aside>
-
-<main class="page">
-  <section class="hero" id="framework">
-    <div>
-      <p class="eyebrow">Open source · Apache-2.0 · Deterministic agent governance</p>
-      <h1>Context Stack</h1>
-      <p class="hero-lede">The deterministic harness for AI agents. Context Stack governs what an agent may discover, invoke, and send — with enforcement outside the model, and a sealed receipt for every audited decision.</p>
-      <div class="doctrine">Probabilistic intelligence must operate inside deterministic governance boundaries.</div>
-      <div class="cta-row">
-        <a class="button button-primary" href="https://github.com/context-stack-org/contextboundary-gw" target="_blank" rel="noopener">Run the proof</a>
-        <a class="button" href="#assessment">Start assessment</a>
-        <a class="button" href="/mcp/">Use through MCP</a>
+<main class="editorial-main">
+  <section class="editorial-hero editorial-wrap" id="framework">
+    <div class="editorial-hero-copy">
+      <p class="editorial-kicker">Open source · Apache-2.0 · Enterprise AI governance</p>
+      <h1>Govern what your AI knows, where it goes, and what it may do.</h1>
+      <p class="editorial-lede">Context Stack helps organisations keep control of their knowledge while AI uses it. Decide who owns the context, where data may flow, where AI runs and who approves action. Enforcement sits outside the model and produces a sealed receipt for every audited decision.</p>
+      <div class="editorial-actions">
+        <a class="editorial-button primary" href="#try-it">Run the proof</a>
+        <a class="editorial-button" href="#assessment">Start the assessment</a>
       </div>
     </div>
-    <aside class="hero-board" aria-label="Where the boundary sits">
-      <div class="board-surface">
-        <p class="board-label">Where the boundary sits</p>
+    <aside class="editorial-proof" aria-label="Reference gateway proof">
+      <p class="editorial-kicker">Reference gateway · v2.1.1</p>
+      <p class="proof-number">65<span aria-hidden="true">/</span><span class="sr-only"> of </span>65</p>
+      <p>Conformance scenarios green</p>
+      <dl>
+        <div><dt>R1–R6</dt><dd>AARM Core, CI-verified</dd></div>
+        <div><dt>~10 min</dt><dd>From a clean clone</dd></div>
+      </dl>
+    </aside>
+  </section>
 
+  <section class="editorial-band" aria-labelledby="gap-title">
+    <div class="editorial-wrap editorial-section">
+      <p class="editorial-label">01 / The gap</p>
+      <h2 id="gap-title">Enterprises are losing hold of what they know.</h2>
+      <p class="editorial-lede">Useful AI depends on knowing which context to trust, where data may move, where the system should run and who approves action.</p>
+    <div class="grid-4">
+      <div class="panel">
+        <span class="tag">ContextOps</span>
+        <h3>Who owns the facts?</h3>
+        <p>Context gets stale, duplicated, or trapped in handover notes, tickets, chats, and individual memory.</p>
+      </div>
+      <div class="panel">
+        <span class="tag tag-gate">ContextBoundary</span>
+        <h3>Where may data go?</h3>
+        <p>Prompts, embeddings, logs, tools, APIs, and vendors create data movement that ordinary project controls often miss.</p>
+      </div>
+      <div class="panel">
+        <span class="tag">Sthala</span>
+        <h3>Where should AI run?</h3>
+        <p>Cloud, on-premise, edge, and hybrid choices need policy, sovereignty, and control reasoning before deployment.</p>
+      </div>
+      <div class="panel">
+        <span class="tag tag-gate">ContextBoundary · Action gate</span>
+        <h3>Who approves action?</h3>
+        <p>Models can interpret and propose. Deterministic systems must validate, authorize, execute, and log.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="editorial-wrap editorial-section" id="stack">
+    <p class="editorial-label">02 / How it works</p>
+    <h2>Models propose. Systems authorize.</h2>
+    <p class="editorial-lede">ContextOps and ContextBoundary are the specification layer. contextboundary-gw, Sthala and Griha are reference implementations that apply it.</p>
+    <div class="editorial-comparison" aria-label="Where the boundary sits">
         <div class="split-side split-model">
           <p class="split-label">The model may</p>
           <ul class="split-list">
@@ -294,66 +225,180 @@
             <li>authorize</li><li>execute</li><li>seal the receipt</li>
           </ul>
         </div>
-
-        <div class="proof-facts">
-          <div class="proof-fact"><b>60 / 60</b><span>conformance scenarios green at v2.0.0</span></div>
-          <div class="proof-fact"><b>R1–R6</b><span>AARM Core, CI-verified</span></div>
-          <div class="proof-fact"><b>~10 min</b><span>from a clean clone</span></div>
+    </div>
+    <p class="editorial-column">Probabilistic intelligence must operate inside deterministic governance boundaries.</p>
+    <details class="editorial-detail">
+      <summary>Explore the framework and the action flow</summary>
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Framework layers</p>
+        <h2>The specification, and what applies it.</h2>
+      </div>
+      <p class="section-lede">ContextOps and ContextBoundary are the specification layer. contextboundary-gw, Sthala and Griha are reference implementations that apply it. The two specifications stay separate on purpose: context ownership and data movement should not be collapsed into one control model.</p>
+    </div>
+    <ul class="stack-list">
+      <li>
+        <a href="https://github.com/context-stack-org/ContextOps" target="_blank" rel="noopener">ContextOps</a>
+        <span class="summary">How does an organization govern its AI context?</span>
+        <p class="details">Ownership, lifecycle, freshness, roles, maturity, named practices, and context accountability.</p>
+      </li>
+      <li>
+        <a href="https://github.com/context-stack-org/ContextBoundary" target="_blank" rel="noopener">ContextBoundary</a>
+        <span class="summary">Where is data allowed to go?</span>
+        <p class="details">Egress Tier controls, vendor zones, jurisdictional profiles, approval paths, and audit boundaries.</p>
+      </li>
+      <li>
+        <a href="https://github.com/context-stack-org/Sthala" target="_blank" rel="noopener">Sthala</a>
+        <span class="summary">Where does the AI actually run?</span>
+        <p class="details">Reference implementation. Governed AI runtime placement under ContextBoundary, with deterministic execution constraints and approved egress boundaries. The repository profiles airgapped commodity hardware; the placement questions apply at any scale.</p>
+      </li>
+      <li>
+        <a href="https://github.com/context-stack-org/Griha" target="_blank" rel="noopener">Griha</a>
+        <span class="summary">How do governed AI capabilities become a running system?</span>
+        <p class="details">Reference implementation. Worked example of governed AI capabilities composed into a running system, with executable policy behind it.</p>
+      </li>
+    </ul>
+    <p class="section-lede">ContextBoundary's reference gateway is an AARM-aligned strict-determinism profile — all Core requirements (R1–R6) implemented and CI-verified; independent conformance review not yet undertaken. It is verifiable from a clean clone, not a hosted service; <a href="/ai-governance-framework.html#standards-alignment">read the standards alignment</a>.</p>
+  </section>
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Trust boundary</p>
+        <h2>Models propose. Systems authorize.</h2>
+      </div>
+      <p class="section-lede">Prompt injection, unsafe automation, context contamination, and authority confusion are boundary problems. Better prompts help; deterministic boundaries decide.</p>
+    </div>
+    <div class="boundary">
+      <div class="boundary-card bad">
+        <h3>Ungoverned AI flow</h3>
+        <ul class="boundary-list">
+          <li>User prompt</li>
+          <li>LLM interpretation shares the trust boundary</li>
+          <li>Tool, API, or system action follows model output</li>
+          <li>Review and audit are reconstructed later</li>
+        </ul>
+      </div>
+      <div class="boundary-divider" role="separator" aria-label="Boundary from probabilistic interpretation to deterministic authorization">
+        <span>probabilistic</span>
+        <strong>deterministic boundary</strong>
+        <span>deterministic</span>
+      </div>
+      <div class="boundary-card good">
+        <h3>Context Stack flow</h3>
+        <ul class="boundary-list">
+          <li>Model interprets and proposes</li>
+          <li>Context and egress policy are checked</li>
+          <li>Deterministic systems authorize execution</li>
+          <li>Human review and logs remain explicit</li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-muted">The same boundary, traced through a single action.</p>
+    <div class="action-flow" role="group" aria-label="What one action does, end to end">
+      <div class="flow-step flow-model">
+        <p class="flow-label">1 &middot; The agent proposes</p>
+        <p class="flow-body">Invoke a tool, read a source, send something outward. Interpretation happens here, and stops here.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true"><span>crosses the boundary</span></div>
+      <div class="flow-step flow-gate">
+        <p class="flow-label">2 &middot; Compiled policy decides</p>
+        <p class="flow-body">Deterministic code, with no model in the path. The same policy and the same action produce the same answer on any machine.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true"><span>one of two outcomes</span></div>
+      <div class="flow-outcomes">
+        <div class="flow-step flow-allow">
+          <p class="flow-label">3a &middot; Authorized</p>
+          <p class="flow-body">The action runs, under the tier and the owner the policy named.</p>
         </div>
-
-        <p class="receipt-note">No account, no signup, no vendor. Clone it and run <code>npm run test:conformance</code> yourself.</p>
+        <div class="flow-step flow-hold">
+          <p class="flow-label">3b &middot; Held or denied</p>
+          <p class="flow-body">Nothing runs. Where the rule requires it, a named accountable role must approve first.</p>
+        </div>
       </div>
-    </aside>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Reference gateway</p>
-        <h2>Run the proof from a clean clone.</h2>
+      <div class="flow-seal">
+        <p class="flow-label">Either way &mdash; a sealed receipt</p>
+        <p class="flow-body">Tamper-evident and bound to a hash of the exact policy that decided, so a reviewer can establish which rules were in force. Checkable by someone who was not there.</p>
       </div>
-      <p class="section-lede">Don't take it on trust. The reference gateway is open source. Clone it, install, set two throwaway environment variables, and run the conformance suite against a live local gateway — about ten minutes.</p>
-    </div>
-    <div class="panel">
-      <p>At v2.0.0 the suite has 60 scenarios, zero expected-fail, and a green CI gate. Runtime enforcement uses deterministic code and compiled policy (OPA/WASM), never a model, and every audited gateway decision emits a sealed, tamper-evident Ed25519 receipt bound to a hash of the policy that produced it.</p>
-      <p>Two limits worth stating plainly. The gateway governs what passes through it: an agent that does not speak MCP, a direct API call that bypasses it, and side channels are outside its control — it is a control point, not a network perimeter. And determinism is a runtime property: policy authoring, capability registration and intent-envelope issuance sit upstream of the enforcement path, not inside it.</p>
-      <p>Apache-2.0, open source, no account, no signup. AARM-aligned strict-determinism profile — all Core requirements (R1–R6) implemented and CI-verified; independent conformance review not yet undertaken.</p>
-      <p><a href="https://github.com/context-stack-org/contextboundary-gw" target="_blank" rel="noopener">Read the reference gateway</a></p>
     </div>
   </section>
-
-  <section class="section">
+  <section class="section" id="how-teams-use-it">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Why now</p>
-        <h2>The governance gap is operational.</h2>
+        <p class="eyebrow">How teams use it</p>
+        <h2>Assess, map, apply, operate.</h2>
       </div>
-      <p class="section-lede">Most teams can make an AI assistant useful. The harder problem is deciding what context it may trust, where data may move, where the system should run, and who approves action.</p>
+      <p class="section-lede">Context Stack is meant to sit before and during delivery. It gives teams a governance map before they choose tools or automate workflows.</p>
     </div>
     <div class="grid-4">
       <div class="panel">
-        <span class="tag">Context</span>
-        <h3>Who owns the facts?</h3>
-        <p>Context gets stale, duplicated, or trapped in handover notes, tickets, chats, and individual memory.</p>
+        <span class="tag">1</span>
+        <h3>Assess</h3>
+        <p>Find weak ownership, stale context, unclear egress rules, missing runtime policy, or approval gaps.</p>
       </div>
       <div class="panel">
-        <span class="tag">Boundary</span>
-        <h3>Where may data go?</h3>
-        <p>Prompts, embeddings, logs, tools, APIs, and vendors create data movement that ordinary project controls often miss.</p>
+        <span class="tag">2</span>
+        <h3>Map</h3>
+        <p>Route the issue to ContextOps, ContextBoundary, or Sthala; use Griha as a worked example of governed AI capabilities composed into a running system.</p>
       </div>
       <div class="panel">
-        <span class="tag">Runtime</span>
-        <h3>Where should AI run?</h3>
-        <p>Cloud, on-premise, edge, and hybrid choices need policy, sovereignty, and control reasoning before deployment.</p>
+        <span class="tag">3</span>
+        <h3>Apply</h3>
+        <p>Turn the selected layer into delivery questions, control points, decision records, and review gates.</p>
       </div>
       <div class="panel">
-        <span class="tag">Delivery</span>
-        <h3>Who approves action?</h3>
-        <p>Models can interpret and propose. Deterministic systems must validate, authorize, execute, and log.</p>
+        <span class="tag">4</span>
+        <h3>Operate</h3>
+        <p>Use MCP to bring the framework into AI-assisted work while enforcement remains in deterministic systems.</p>
       </div>
     </div>
   </section>
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Delivery modes</p>
+        <h2>The framework works across AMS, waterfall, agile, and platform work.</h2>
+      </div>
+      <p class="section-lede">Different delivery modes lose context in different ways. Context Stack gives each mode a governance path without pretending they operate the same way.</p>
+    </div>
+    <div class="grid-4">
+      <div class="panel">
+        <h3>AMS / Run</h3>
+        <p>Context decays after handover. Ownership disappears, runbooks drift, and operations rebuild from fragments.</p>
+      </div>
+      <div class="panel">
+        <h3>Waterfall / Project</h3>
+        <p>Context freezes too early. Requirements and design decisions can be stale before go-live.</p>
+      </div>
+      <div class="panel">
+        <h3>Agile / Product</h3>
+        <p>Context changes every sprint. Decisions live in ceremonies, tickets, chats, and people.</p>
+      </div>
+      <div class="panel">
+        <h3>Platform / Engineering</h3>
+        <p>Framework decisions must become policy checks, egress controls, runtime boundaries, and audit evidence.</p>
+      </div>
+    </div>
+  </section>
+    </details>
+  </section>
 
+  <section class="editorial-dark" id="try-it">
+    <div class="editorial-wrap editorial-section">
+      <div class="editorial-try">
+        <div>
+          <p class="editorial-label">03 / Try it</p>
+          <h2>Don't take it on trust.</h2>
+          <p class="editorial-lede">Clone the reference gateway and run the conformance suite against a live local gateway. No account, no signup, no vendor.</p>
+          <pre class="editorial-command"><code>npm run test:conformance</code></pre>
+          <a class="editorial-button primary" href="https://github.com/context-stack-org/contextboundary-gw">Open the reference gateway</a>
+        </div>
+        <div class="editorial-routes">
+          <a href="#assessment"><strong>Three-question assessment →</strong><span>Find the part of the framework relevant to your problem.</span></a>
+          <a href="/mcp/"><strong>Use it through MCP →</strong><span>Consult the framework from your AI assistant.</span></a>
+          <a href="/error-ledger"><strong>Read the error ledger →</strong><span>See the errors, who caught them and the checks they produced.</span></a>
+        </div>
+      </div>
   <section class="section" id="assessment">
     <div class="section-head">
       <div>
@@ -467,162 +512,23 @@
       </aside>
     </div>
   </section>
-
-  <section class="section" id="how-teams-use-it">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">How teams use it</p>
-        <h2>Assess, map, apply, operate.</h2>
-      </div>
-      <p class="section-lede">Context Stack is meant to sit before and during delivery. It gives teams a governance map before they choose tools or automate workflows.</p>
-    </div>
-    <div class="grid-4">
-      <div class="panel">
-        <span class="tag">1</span>
-        <h3>Assess</h3>
-        <p>Find weak ownership, stale context, unclear egress rules, missing runtime policy, or approval gaps.</p>
-      </div>
-      <div class="panel">
-        <span class="tag">2</span>
-        <h3>Map</h3>
-        <p>Route the issue to ContextOps, ContextBoundary, or Sthala; use Griha as a worked example of governed AI capabilities composed into a running system.</p>
-      </div>
-      <div class="panel">
-        <span class="tag">3</span>
-        <h3>Apply</h3>
-        <p>Turn the selected layer into delivery questions, control points, decision records, and review gates.</p>
-      </div>
-      <div class="panel">
-        <span class="tag">4</span>
-        <h3>Operate</h3>
-        <p>Use MCP to bring the framework into AI-assisted work while enforcement remains in deterministic systems.</p>
-      </div>
-    </div>
-  </section>
-
+      <details class="editorial-detail">
+        <summary>Proof details and MCP guidance</summary>
   <section class="section">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Delivery modes</p>
-        <h2>The framework works across AMS, waterfall, agile, and platform work.</h2>
+        <p class="eyebrow">Reference gateway</p>
+        <h2>Run the proof from a clean clone.</h2>
       </div>
-      <p class="section-lede">Different delivery modes lose context in different ways. Context Stack gives each mode a governance path without pretending they operate the same way.</p>
+      <p class="section-lede">Don't take it on trust. The reference gateway is open source. Clone it, install, set two throwaway environment variables, and run the conformance suite against a live local gateway — about ten minutes.</p>
     </div>
-    <div class="grid-4">
-      <div class="panel">
-        <h3>AMS / Run</h3>
-        <p>Context decays after handover. Ownership disappears, runbooks drift, and operations rebuild from fragments.</p>
-      </div>
-      <div class="panel">
-        <h3>Waterfall / Project</h3>
-        <p>Context freezes too early. Requirements and design decisions can be stale before go-live.</p>
-      </div>
-      <div class="panel">
-        <h3>Agile / Product</h3>
-        <p>Context changes every sprint. Decisions live in ceremonies, tickets, chats, and people.</p>
-      </div>
-      <div class="panel">
-        <h3>Platform / Engineering</h3>
-        <p>Framework decisions must become policy checks, egress controls, runtime boundaries, and audit evidence.</p>
-      </div>
+    <div class="panel">
+      <p>At v2.0.0 the suite has 60 scenarios, zero expected-fail, and a green CI gate. Runtime enforcement uses deterministic code and compiled policy (OPA/WASM), never a model, and every audited gateway decision emits a sealed, tamper-evident Ed25519 receipt bound to a hash of the policy that produced it.</p>
+      <p>Two limits worth stating plainly. The gateway governs what passes through it: an agent that does not speak MCP, a direct API call that bypasses it, and side channels are outside its control — it is a control point, not a network perimeter. And determinism is a runtime property: policy authoring, capability registration and intent-envelope issuance sit upstream of the enforcement path, not inside it.</p>
+      <p>Apache-2.0, open source, no account, no signup. AARM-aligned strict-determinism profile — all Core requirements (R1–R6) implemented and CI-verified; independent conformance review not yet undertaken.</p>
+      <p><a href="https://github.com/context-stack-org/contextboundary-gw" target="_blank" rel="noopener">Read the reference gateway</a></p>
     </div>
   </section>
-
-  <section class="section" id="stack">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Framework layers</p>
-        <h2>The specification, and what applies it.</h2>
-      </div>
-      <p class="section-lede">ContextOps and ContextBoundary are the specification layer. contextboundary-gw, Sthala and Griha are reference implementations that apply it. The two specifications stay separate on purpose: context ownership and data movement should not be collapsed into one control model.</p>
-    </div>
-    <ul class="stack-list">
-      <li>
-        <a href="https://github.com/context-stack-org/ContextOps" target="_blank" rel="noopener">ContextOps</a>
-        <span class="summary">How does an organization govern its AI context?</span>
-        <p class="details">Ownership, lifecycle, freshness, roles, maturity, named practices, and context accountability.</p>
-      </li>
-      <li>
-        <a href="https://github.com/context-stack-org/ContextBoundary" target="_blank" rel="noopener">ContextBoundary</a>
-        <span class="summary">Where is data allowed to go?</span>
-        <p class="details">Egress Tier controls, vendor zones, jurisdictional profiles, approval paths, and audit boundaries.</p>
-      </li>
-      <li>
-        <a href="https://github.com/context-stack-org/Sthala" target="_blank" rel="noopener">Sthala</a>
-        <span class="summary">Where does the AI actually run?</span>
-        <p class="details">Reference implementation. Governed AI runtime placement under ContextBoundary, with deterministic execution constraints and approved egress boundaries. The repository profiles airgapped commodity hardware; the placement questions apply at any scale.</p>
-      </li>
-      <li>
-        <a href="https://github.com/context-stack-org/Griha" target="_blank" rel="noopener">Griha</a>
-        <span class="summary">How do governed AI capabilities become a running system?</span>
-        <p class="details">Reference implementation. Worked example of governed AI capabilities composed into a running system, with executable policy behind it.</p>
-      </li>
-    </ul>
-    <p class="section-lede">ContextBoundary's reference gateway is an AARM-aligned strict-determinism profile — all Core requirements (R1–R6) implemented and CI-verified; independent conformance review not yet undertaken. It is verifiable from a clean clone, not a hosted service; <a href="/ai-governance-framework.html#standards-alignment">read the standards alignment</a>.</p>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Trust boundary</p>
-        <h2>Models propose. Systems authorize.</h2>
-      </div>
-      <p class="section-lede">Prompt injection, unsafe automation, context contamination, and authority confusion are boundary problems. Better prompts help; deterministic boundaries decide.</p>
-    </div>
-    <div class="boundary">
-      <div class="boundary-card bad">
-        <h3>Ungoverned AI flow</h3>
-        <ul class="boundary-list">
-          <li>User prompt</li>
-          <li>LLM interpretation shares the trust boundary</li>
-          <li>Tool, API, or system action follows model output</li>
-          <li>Review and audit are reconstructed later</li>
-        </ul>
-      </div>
-      <div class="boundary-divider" role="separator" aria-label="Boundary from probabilistic interpretation to deterministic authorization">
-        <span>probabilistic</span>
-        <strong>deterministic boundary</strong>
-        <span>deterministic</span>
-      </div>
-      <div class="boundary-card good">
-        <h3>Context Stack flow</h3>
-        <ul class="boundary-list">
-          <li>Model interprets and proposes</li>
-          <li>Context and egress policy are checked</li>
-          <li>Deterministic systems authorize execution</li>
-          <li>Human review and logs remain explicit</li>
-        </ul>
-      </div>
-    </div>
-    <p class="text-muted">The same boundary, traced through a single action.</p>
-    <div class="action-flow" role="group" aria-label="What one action does, end to end">
-      <div class="flow-step flow-model">
-        <p class="flow-label">1 &middot; The agent proposes</p>
-        <p class="flow-body">Invoke a tool, read a source, send something outward. Interpretation happens here, and stops here.</p>
-      </div>
-      <div class="flow-arrow" aria-hidden="true"><span>crosses the boundary</span></div>
-      <div class="flow-step flow-gate">
-        <p class="flow-label">2 &middot; Compiled policy decides</p>
-        <p class="flow-body">Deterministic code, with no model in the path. The same policy and the same action produce the same answer on any machine.</p>
-      </div>
-      <div class="flow-arrow" aria-hidden="true"><span>one of two outcomes</span></div>
-      <div class="flow-outcomes">
-        <div class="flow-step flow-allow">
-          <p class="flow-label">3a &middot; Authorized</p>
-          <p class="flow-body">The action runs, under the tier and the owner the policy named.</p>
-        </div>
-        <div class="flow-step flow-hold">
-          <p class="flow-label">3b &middot; Held or denied</p>
-          <p class="flow-body">Nothing runs. Where the rule requires it, a named accountable role must approve first.</p>
-        </div>
-      </div>
-      <div class="flow-seal">
-        <p class="flow-label">Either way &mdash; a sealed receipt</p>
-        <p class="flow-body">Tamper-evident and bound to a hash of the exact policy that decided, so a reviewer can establish which rules were in force. Checkable by someone who was not there.</p>
-      </div>
-    </div>
-  </section>
-
   <section class="section">
     <div class="section-head">
       <div>
@@ -648,7 +554,31 @@
       </div>
     </div>
   </section>
+      </details>
+    </div>
+  </section>
 
+  <section class="editorial-wrap editorial-section editorial-maintainer">
+    <div>
+      <p class="editorial-label">04 / Who’s behind it</p>
+      <h2>Built by a service delivery leader, governed like a live service.</h2>
+      <p class="editorial-lede">Kannan Balasubramanian, AI governance architect, Chennai. Designed and governed by one human, built with AI assistance under explicit rules.</p>
+    </div>
+    <a class="editorial-button primary" href="/maintainer">Meet the maintainer →</a>
+  </section>
+
+  <div class="editorial-wrap editorial-closing">
+    <section class="editorial-ceiling" aria-labelledby="claim-ceiling">
+      <h2 class="editorial-label" id="claim-ceiling">Claim ceiling</h2>
+      <ul>
+          <li>AARM is a Cloud Security Alliance standard, not a Context Stack standard.</li>
+          <li>Context Stack is AARM-aligned. No conformance claim is made.</li>
+          <li>Not listed on the CSA Builder Registry.</li>
+          <li>No independent conformance review has been undertaken.</li>
+          <li>Griha is a reference implementation, not a product.</li>
+      </ul>
+      <details class="editorial-detail">
+        <summary>Scope and implementation limits</summary>
   <section class="section">
     <div class="section-head">
       <div>
@@ -676,7 +606,125 @@
       </div>
     </div>
   </section>
+      </details>
+    </section>
+    <aside class="stack-updates" aria-label="Stack updates">
 
+  <div class="updates-head">
+    <p class="updates-label">Stack updates</p>
+    <a href="https://github.com/context-stack-org/context-stack/commits/main/" target="_blank" rel="noopener">Commits</a>
+  </div>
+  <details class="editorial-detail">
+    <summary>Show all updates</summary>
+  <div class="updates-scroll" tabindex="0">
+    <article>
+      <time datetime="2026-12-05">Dec 5</time>
+      <p>Core 1.0.0 is cut. One manifest pins both specifications, document by document: ContextBoundary 1.1.0, whose corpus is tested against the reference gateway (v2.1.1), and ContextOps 1.0.0, whose conformance is declared, not tested. This is a specification release. It makes no adoption claim and no AARM conformance claim; the claim ceiling below is unchanged.</p>
+    </article>
+    <article>
+      <time datetime="2026-12-05">Dec 5</time>
+      <p>The reference gateway is at v2.1.0. Its router is now closed by default: anything it does not govern, including MCP resources and prompts, is refused rather than forwarded. Until this release it was forwarded, which the error ledger records as #43. The AARM gap analysis is refreshed to say which gateway version each part of the status holds from. The claim ceiling below is unchanged.</p>
+    </article>
+    <article>
+      <time datetime="2026-12-04">Dec 4</time>
+      <p>ContextBoundary 1.0.0 is released. Every normative document is at 1.0.0, pinned with its conformance corpus in <code>RELEASES.md</code>; within 1.x, nothing that conformed stops conforming. This is a specification release: ContextOps is still 0.x, so Core 1.0 is not cut, and the claim ceiling below is unchanged.</p>
+    </article>
+    <article>
+      <time datetime="2026-12-03">Dec 3</time>
+      <p>The reference gateway is at v2.0.0. Tool responses are now classified under the egress rule before they reach the agent; until this release they were not, which the error ledger records as #40. ContextBoundary has a conformance clause: what a second implementation must pass, what it must declare, and the one sentence it may claim. The claim ceiling below is unchanged.</p>
+    </article>
+    <article>
+      <time datetime="2026-09-16">Sep 16</time>
+      <p>The stack now states what it is. ContextOps and ContextBoundary are the specification; the reference gateway, Sthala and Griha are implementations that apply it. The canonical glossary and this homepage had disagreed for months — three projects in one place, four in the other — and two outside reviewers read the four. The definition is now recorded as data alongside the repository map and checked on every run, so the surfaces cannot drift apart again without the check failing.</p>
+    </article>
+    <article>
+      <time datetime="2026-09-13">Sep 13</time>
+      <p>The framework now documents the delivery mode this site was already offering: a Platform / Engineering overlay in ContextOps, built from three practices the framework already names, so the count of named practices is unchanged. The stack also gained a manifest of its own repositories and a check that fails when the published registries disagree with it &mdash; the reference gateway had been missing from the canonical ownership map. Sthala&rsquo;s shell scripts are pinned to LF, because every one of them failed on a Windows checkout, the installer included. The error ledger moves into the site navigation, and records the specification error that produced this note&rsquo;s own discipline: an expected value copied from an earlier prompt and never recounted.</p>
+    </article>
+    <article>
+      <time datetime="2026-09-12">Sep 12</time>
+      <p>The homepage now traces a single action through the boundary: the agent proposes, compiled policy decides with no model in the path, the action either runs or is held for a named role, and either outcome emits a sealed receipt bound to a hash of the policy that decided. The trust-boundary comparison above it is unchanged; this is the mechanism underneath it. Dead stylesheet rules left behind when the receipt moved off the homepage are removed in the same change.</p>
+    </article>
+    <article>
+      <time datetime="2026-09-12">Sep 12</time>
+      <p>One of the five gated claim statements named the registry wrongly. The AARM registry heads its own page “Builder Registry”, singular, and its footer states that it is a Cloud Security Alliance project — so the attribution was right and the plural was not. Corrected byte-identically across all six gated surfaces, the verifier that enforces them, and the practitioner kit README in ContextBoundary.</p>
+    </article>
+    <article>
+      <time datetime="2026-09-11">Sep 11</time>
+      <p>The error ledger is published. Fifty-one recorded specification errors, thirty-four written up in full, each with the mechanism that caught it and the standing rule it produced. Two of the fifty-one were caught by the seat that made them before reaching anyone; the rest were caught by the builder checking source against prompt, by a gate, or by re-deriving after the fact. Numbering began after a nine-error session on 2026-08-14, so the fourteen before it are listed unnumbered, and three entries recorded only by number are left as a gap rather than reconstructed.</p>
+    </article>
+    <article>
+      <time datetime="2026-09-10">Sep 10</time>
+      <p>Two limits are now stated on the pages that make the claim. The reference gateway governs what passes through it — an agent that does not speak MCP, a direct API call that bypasses it, and side channels are outside its control, so it is a control point rather than a network perimeter. And determinism is a runtime property: policy authoring, capability registration and intent-envelope issuance sit upstream of the enforcement path. The conformance report now names where R6 is proved, since the twenty-two scenarios cover R1 to R5 and audit, and records that its adversarial scenarios have had no external red team.</p>
+    </article>
+    <article>
+      <time datetime="2026-09-09">Sep 9</time>
+      <p>A source audit against the gateway found four claims on this site broader than the implementation supports. Receipts are now scoped to audited gateway decisions, because discovery filtering evaluates policy without emitting one. Enforcement is described as deterministic code plus compiled policy rather than compiled policy alone, because capability filtering runs in deterministic JavaScript outside the WASM module. The maintainer page no longer claims the conformance suite can check assertions about prior professional work. The receipt verification command on the AMS page was incomplete and now runs as printed.</p>
+    </article>
+    <article>
+      <time datetime="2026-09-08">Sep 8</time>
+      <p>The consulting page is now a practitioner kit. Three time-boxed engagement shapes with effort in person-days, a statement-of-work skeleton, and a scoring worksheet with per-category evidence anchors — written for services firms and internal architecture teams to run. The kit states that no engagement has yet been delivered with it.</p>
+    </article>
+    <article>
+      <time datetime="2026-09-08">Sep 8</time>
+      <p>The homepage now leads with the boundary itself — what a model may do, and what only deterministic code may do, with compiled policy between them. The sealed receipt moved to the AMS ticket agent use case, where there is room to explain what it records and how to check it.</p>
+    </article>
+    <article>
+      <time datetime="2026-09-07">Sep 7</time>
+      <p>The homepage now shows a sealed receipt instead of asserting one. The fields come from the reference gateway's AMS example and verify with public keys alone; altering the agent signature, any payload field, the hash chain or the gateway seal each fails with a distinct named code. Every repository now carries CI, and every workflow has run at least once.</p>
+    </article>
+    <article>
+      <time datetime="2026-09-04">Sep 4</time>
+      <p>The five constraint statements are now gated byte-identical across six surfaces by a verifier that runs on every pull request. Sthala's recipes are restructured by jurisdiction with a six-stage pipeline template, and a structural verifier gates it. The AARM Builders Registry now lists 103 implementations, ten of them conformant.</p>
+    </article>
+    <article>
+      <time datetime="2026-08-30">Aug 30</time>
+      <p>ContextBoundary consulting enablement is now public on the site, with source materials published from the ContextBoundary repository.</p>
+    </article>
+    <article>
+      <time datetime="2026-08-15">Aug 15</time>
+      <p>CSA AARM published a Builders Registry and a conformance claim process. Conformance requires the technical tests — Core R1–R6, Extended R1–R9 — plus organizational conditions including production deployment with five or more customers and a recognised security certification. Around 100 implementations are listed, eight of them conformant. Context Stack remains an AARM-aligned strict-determinism profile; no conformance claim is made.</p>
+    </article>
+    <article>
+      <time datetime="2026-07-28">Jul 28</time>
+      <p>AARM v1.0 standards alignment published. All Core requirements (R1–R6) are implemented and CI-verified in the reference gateway; independent conformance review has not been undertaken.</p>
+    </article>
+    <article>
+      <time datetime="2026-07-27">Jul 27</time>
+      <p>Runtime maturity ladder added to ContextBoundary. Stack Maturity Snapshot added to the control plane as a derivative cross-project view.</p>
+    </article>
+    <article>
+      <time datetime="2026-07-17">Jul 17</time>
+      <p>Regulatory references corrected across the stack: the Digital Omnibus, adopted in June 2026, deferred EU AI Act high-risk obligations to Dec 2, 2027 for standalone Annex III systems and Aug 2, 2028 for Annex I embedded systems.</p>
+    </article>
+    <article>
+      <time datetime="2026-07-06">Jul 6</time>
+      <p>Agent-authority governance and runtime enforcement added across ContextOps and ContextBoundary.</p>
+    </article>
+    <article>
+      <time datetime="2026-07-06">Jul 6</time>
+      <p>Vendor-continuity control added for model-suspension and availability risk.</p>
+    </article>
+    <article>
+      <time datetime="2026-06-19">Jun 19</time>
+      <p>OKF bridge added to context-stack for agent-readable stack navigation.</p>
+    </article>
+    <article>
+      <time datetime="2026-06-14">Jun 14</time>
+      <p>v0.2 stack baseline confirmed without introducing a new public layer.</p>
+    </article>
+    <article>
+      <time datetime="2026-06-14">Jun 14</time>
+      <p>AMS ticket agent use case published as a governed delivery example.</p>
+    </article>
+  </div>
+  </details>
+    </aside>
+  </div>
+
+  <div class="editorial-wrap editorial-resource">
+    <details class="editorial-detail">
+      <summary>Framework resources and documentation</summary>
   <section class="section">
     <div class="section-head">
       <div>
@@ -716,6 +764,8 @@
       </div>
     </div>
   </section>
+    </details>
+  </div>
 </main>
 
 <footer class="site-footer">
