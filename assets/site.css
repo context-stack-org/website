@@ -1672,3 +1672,27 @@ pre {
   outline: 3px solid var(--knowledge);
   outline-offset: 3px;
 }
+
+/* Static Pages fallback for unknown routes. */
+.not-found-page {
+  min-height: 65vh;
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: .8rem;
+  padding-block: 3rem;
+}
+.not-found-page .not-found-number {
+  margin: 0;
+  color: var(--editorial-ink);
+  font: 900 clamp(3rem, 16vw, 7rem)/1 var(--editorial-dots);
+}
+.not-found-page p { margin: 0 0 .5rem; }
+
+/* Brand mark alongside the existing wordmark. */
+.brand .brand-image {
+  display: block;
+  width: auto;
+  height: .76em;
+  flex: 0 0 auto;
+}
