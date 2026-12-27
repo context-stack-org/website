@@ -1,0 +1,151 @@
+/* Home page bands share the site content grid, with their own spacing and color. */
+.home-page .editorial-hero {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+
+.home-section {
+  background: var(--paper);
+}
+
+.home-section .editorial-section {
+  padding-block: clamp(1.85rem, 4vw, 3.5rem);
+}
+
+.home-section .editorial-section h2 {
+  max-width: none;
+  margin-block-end: .6rem;
+}
+
+.home-section-intro {
+  max-width: 65ch;
+  margin: 0 0 1.15rem;
+  color: var(--editorial-body);
+}
+
+.home-door {
+  background: #cbe7e2;
+}
+
+.home-door .problem-choices {
+  gap: clamp(.75rem, 1.5vw, 1.25rem);
+}
+
+.home-door .problem-group h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.home-door .problem-card {
+  display: grid;
+  grid-template-columns: 2.65rem minmax(0, 1fr);
+  gap: .75rem;
+  padding: .55rem .75rem;
+  border-color: #aacfc8;
+}
+
+.home-door .problem-card svg {
+  display: block;
+  width: 2.65rem;
+  height: 2.65rem;
+}
+
+.home-how {
+  background: var(--paper-white);
+}
+
+.home-how .editorial-comparison {
+  margin-block: 1rem;
+}
+
+.home-how .split-rule span {
+  color: var(--gate-text);
+}
+
+.home-questions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.home-questions > div {
+  border-block-start: 2px solid var(--knowledge);
+  padding-block-start: .6rem;
+}
+
+.home-questions dt {
+  font-weight: 700;
+}
+
+.home-questions dd {
+  margin-inline-start: 0;
+}
+
+.home-story {
+  background: #fde9e1;
+}
+
+.home-story .home-story-intro .editorial-label {
+  margin-block-end: .8rem;
+}
+
+.home-story .home-story-intro .home-section-intro {
+  margin-block-end: .7rem;
+}
+
+.home-story .home-story-intro .home-story-link {
+  margin-block-start: .75rem;
+}
+
+.home-story .home-story-link a,
+.home-how .home-questions a {
+  color: var(--knowledge-hover);
+}
+
+.home-story button {
+  cursor: pointer;
+}
+
+.home-story [hidden] {
+  display: none;
+}
+
+.home-story #short-story:not([hidden]) {
+  padding-block-end: clamp(1.85rem, 4vw, 3.5rem);
+}
+
+.home-page .editorial-dark.home-section {
+  background: var(--night);
+}
+
+.home-page #try-it .editorial-lede {
+  margin-block-end: 1rem;
+}
+
+.home-closing .editorial-maintainer {
+  padding-block-end: 1.6rem;
+}
+
+.home-closing .editorial-closing {
+  padding-block-end: clamp(1.85rem, 4vw, 3.5rem);
+}
+
+.home-closing .updates-scroll {
+  margin-block-start: .85rem;
+}
+
+@media (max-width: 720px) {
+  .home-door .problem-group {
+    gap: .45rem;
+  }
+
+  .home-questions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+  }
+
+  .home-page .editorial-hero h1,
+  .home-page .editorial-hero .editorial-lede {
+    margin-block-end: 1rem;
+  }
+}

@@ -4,7 +4,7 @@
   if (!root) return;
   const full = root.dataset.explainer === "full";
 
-  function initialize() {
+  function initialize({ playOnOpen = false } = {}) {
     const $ = (id) => root.querySelector("#" + id);
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const wait = (ms) =>
@@ -535,37 +535,58 @@
       window.addEventListener("hashchange", mode);
       mode();
     }
-    start(full);
+    if (playOnOpen) {
+      const stage = root.querySelector(".stage");
+      stage.tabIndex = -1;
+      stage.focus({ preventScroll: true });
+      play();
+    } else {
+      start(full);
+    }
   }
 
-  if (full) initialize();
-  else {
-    // The home page loads this script after its load event. Reuse the full page's
-    // story markup so both entry points share the same characters and controls.
-    async function loadStory() {
-      const style = document.createElement("link");
-      style.rel = "stylesheet";
-      style.href = "/assets/approval-explainer.css";
-      const styled = new Promise((resolve, reject) => {
-        style.addEventListener("load", resolve, { once: true });
-        style.addEventListener("error", reject, { once: true });
-      });
-      document.head.append(style);
-      try {
-        const [response] = await Promise.all([fetch("/hold-and-approve.html"), styled]);
-        if (!response.ok) return;
-        const doc = new DOMParser().parseFromString(await response.text(), "text/html");
-        const play = doc.querySelector(".approval-explainer .play-row");
-        const stage = doc.querySelector(".approval-explainer .stage");
-        stage.querySelector(".tap").innerHTML = "Tap a character marked <b>i</b> to see what it does.";
-        const container = root.querySelector("#short-story");
-        container.append(play, stage);
-        container.hidden = false;
-        initialize();
-      } catch {
-        // The ordinary link to the full explainer remains available.
-      }
-    }
-    loadStory();
+  if (full) {
+    initialize();
+    return;
   }
+
+  const launch = root.querySelector("#start-short-story");
+  const status = root.querySelector("#short-story-status");
+  launch.hidden = false;
+  launch.addEventListener("click", async () => {
+    if (launch.getAttribute("aria-disabled") === "true") return;
+    launch.setAttribute("aria-disabled", "true");
+    status.hidden = true;
+
+    const style = document.createElement("link");
+    style.rel = "stylesheet";
+    style.href = "/assets/approval-explainer.css";
+    const styled = new Promise((resolve, reject) => {
+      style.addEventListener("load", resolve, { once: true });
+      style.addEventListener("error", reject, { once: true });
+    });
+    document.head.append(style);
+
+    try {
+      const [response] = await Promise.all([fetch("/hold-and-approve.html"), styled]);
+      if (!response.ok) throw new Error("Story unavailable");
+      const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+      const playRow = doc.querySelector(".approval-explainer .play-row");
+      const stage = doc.querySelector(".approval-explainer .stage");
+      if (!playRow || !stage) throw new Error("Story markup missing");
+      const tip = stage.querySelector(".tap");
+      tip.lastChild.textContent = " to see what it does.";
+      const container = root.querySelector("#short-story");
+      container.append(playRow, stage);
+      launch.setAttribute("aria-expanded", "true");
+      launch.hidden = true;
+      container.hidden = false;
+      initialize({ playOnOpen: true });
+    } catch {
+      style.remove();
+      launch.removeAttribute("aria-disabled");
+      status.hidden = false;
+      status.textContent = "The story couldn’t load. Try again or open the full explainer.";
+    }
+  });
 })();

@@ -13,7 +13,7 @@ DATA = ROOT / 'scripts' / 'ai-problem-stories.json'
 
 def problem_cards(data, home):
     result = []
-    heading = 'h4' if home else 'h2'
+    heading = 'h3' if home else 'h2'
     for group, description in data['groups'].items():
         result.append(f'<div class="problem-group"><{heading}>{escape(group)}</{heading}>')
         if not home:
@@ -23,7 +23,7 @@ def problem_cards(data, home):
                 continue
             key, title = escape(story['k']), escape(story['card'])
             href = ('/which-ai-problem.html' if home else '') + '#' + key
-            picture = '' if home else story['pic']
+            picture = story['pic']
             result.append(
                 f'<a class="problem-card" href="{href}">{picture}<span>{title}</span></a>'
             )
