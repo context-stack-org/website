@@ -19,6 +19,7 @@ The project is about governed AI systems: context ownership, deployment-agnostic
 ## Website
 
 - Context Stack landing page and guided assessment: https://context-stack.org/
+- Which AI problem is yours, an interactive guide to five framework sections: https://context-stack.org/which-ai-problem.html
 - Interactive hold-and-approve explainer: https://context-stack.org/hold-and-approve.html
 - Repository map: https://context-stack.org/repositories.html
 - AI boundary assessment practitioner kit: https://context-stack.org/consulting.html

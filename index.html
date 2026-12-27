@@ -129,8 +129,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=efdcc8180809">
-<script src="/assets/assessment.js" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=8a13dcd3d812">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -162,7 +161,7 @@
       <p class="editorial-lede">Context Stack helps organisations keep control of their knowledge while AI uses it. Decide who owns the context, where data may flow, where AI runs and who approves action. Enforcement sits outside the model and produces a sealed receipt for every audited decision.</p>
       <div class="editorial-actions">
         <a class="editorial-button primary" href="#try-it">Run the proof</a>
-        <a class="editorial-button" href="#assessment">Start the assessment</a>
+        <a class="editorial-button" href="#assessment">Find your AI problem</a>
       </div>
     </div>
     <aside class="editorial-proof" aria-label="Reference gateway proof">
@@ -257,124 +256,30 @@
           <a class="editorial-button primary" href="/ai-governance-framework#run-the-proof">Open the proof instructions</a>
         </div>
         <div class="editorial-routes">
-          <a href="#assessment"><strong>Three-question assessment →</strong><span>Find the part of the framework relevant to your problem.</span></a>
+          <a href="#assessment"><strong>Find your AI problem →</strong><span>Find the part of the framework relevant to your problem.</span></a>
           <a href="/mcp/"><strong>Use it through MCP →</strong><span>Consult the framework from your AI assistant.</span></a>
           <a href="/error-ledger"><strong>Read the error ledger →</strong><span>See the errors, who caught them and the checks they produced.</span></a>
         </div>
       </div>
-  <div class="section editorial-assessment" id="assessment" aria-labelledby="assessment-heading">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Guided entry point</p>
-        <h3 id="assessment-heading">Start with a three-question assessment.</h3>
-      </div>
-      <p class="section-lede">No login, no tracking, no stored answers. The wizard routes the problem to the right part of the framework and gives you a prompt you can use through MCP or any AI assistant.</p>
-    </div>
-
-    <div class="assessment-map" aria-label="AI delivery governance map">
-      <p class="board-subtitle">Four questions before operational authority</p>
-      <div class="board-map">
-        <div class="board-row">
-          <span>Who owns context?</span>
-          <strong><a class="assessment-repo-link" href="https://github.com/context-stack-org/ContextOps">ContextOps</a></strong>
+      <section class="problem-door" id="assessment" aria-labelledby="assessment-heading">
+        <h3 id="assessment-heading">Which of these has happened to you?</h3>
+        <p>Pick a story to find the part of the framework that addresses your problem.</p>
+        <div class="problem-choices">
+          <!-- problem cards:start -->
+<div class="problem-group"><h4>What your AI knows</h4>
+<a class="problem-card" href="/which-ai-problem.html#context"><span>The AI gave an answer from an old document</span></a>
+<a class="problem-card" href="/which-ai-problem.html#delivery"><span>The pilot worked, but nobody runs it now</span></a>
+</div>
+<div class="problem-group"><h4>Where it goes</h4>
+<a class="problem-card" href="/which-ai-problem.html#egress"><span>A password ended up in the AI</span></a>
+<a class="problem-card" href="/which-ai-problem.html#runtime"><span>We don&#x27;t know where this AI should run</span></a>
+</div>
+<div class="problem-group"><h4>What it may do</h4>
+<a class="problem-card" href="/which-ai-problem.html#action"><span>The AI did something nobody approved</span></a>
+</div>
+          <!-- problem cards:end -->
         </div>
-        <div class="board-row">
-          <span>Where may data go?</span>
-          <strong><a class="assessment-repo-link" href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></strong>
-        </div>
-        <div class="board-row">
-          <span>Where does AI run?</span>
-          <strong><a class="assessment-repo-link" href="https://github.com/context-stack-org/Sthala">Sthala</a></strong>
-        </div>
-        <div class="board-row">
-          <span>Who approves action?</span>
-          <strong><a class="assessment-repo-link" href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></strong>
-        </div>
-      </div>
-
-      <p class="board-flow" aria-label="Framework operating path">
-        <span>Operating path:</span>
-        <a href="#assessment">Assess</a>
-        <span aria-hidden="true">&rarr;</span>
-        <a href="#stack">Route</a>
-        <span aria-hidden="true">&rarr;</span>
-        <a href="/ai-governance-framework#how-teams-use-it">Apply</a>
-        <span aria-hidden="true">&rarr;</span>
-        <a href="/mcp/">Operate</a>
-      </p>
-    </div>
-
-    <div class="wizard">
-      <div class="wizard-main">
-        <div class="question">
-          <p class="question-title">1. What are you trying to govern?</p>
-          <div class="choice-grid">
-            <button class="choice" type="button" data-choice data-group="problem" data-value="context" aria-pressed="false">AI context ownership or freshness</button>
-            <button class="choice" type="button" data-choice data-group="problem" data-value="egress" aria-pressed="false">Data movement or egress</button>
-            <button class="choice" type="button" data-choice data-group="problem" data-value="runtime" aria-pressed="false">Runtime placement</button>
-            <button class="choice" type="button" data-choice data-group="problem" data-value="delivery" aria-pressed="false">Delivery workflow or operating model</button>
-            <button class="choice" type="button" data-choice data-group="problem" data-value="unsure" aria-pressed="false">Not sure yet</button>
-          </div>
-        </div>
-
-        <div class="question">
-          <p class="question-title">2. Which delivery mode are you in?</p>
-          <div class="choice-grid">
-            <button class="choice" type="button" data-choice data-group="delivery" data-value="ams" aria-pressed="false">AMS / Run</button>
-            <button class="choice" type="button" data-choice data-group="delivery" data-value="waterfall" aria-pressed="false">Waterfall / Project</button>
-            <button class="choice" type="button" data-choice data-group="delivery" data-value="agile" aria-pressed="false">Agile / Product</button>
-            <button class="choice" type="button" data-choice data-group="delivery" data-value="platform" aria-pressed="false">Platform / Engineering</button>
-            <button class="choice" type="button" data-choice data-group="delivery" data-value="mixed" aria-pressed="false">Mixed / unknown</button>
-          </div>
-        </div>
-
-        <div class="question">
-          <p class="question-title">3. What do you need next?</p>
-          <div class="choice-grid">
-            <button class="choice" type="button" data-choice data-group="need" data-value="assessment" aria-pressed="false">Governance assessment</button>
-            <button class="choice" type="button" data-choice data-group="need" data-value="architecture" aria-pressed="false">Architecture guidance</button>
-            <button class="choice" type="button" data-choice data-group="need" data-value="controls" aria-pressed="false">Policy and control mapping</button>
-            <button class="choice" type="button" data-choice data-group="need" data-value="mcp" aria-pressed="false">MCP workflow integration</button>
-            <button class="choice" type="button" data-choice data-group="need" data-value="docs" aria-pressed="false">Repository or document entry point</button>
-          </div>
-        </div>
-      </div>
-
-      <aside class="wizard-result" aria-live="polite">
-        <p class="result-label" data-progress>0 / 3 answered</p>
-        <p class="result-label">Recommended starting layer</p>
-        <h3 class="result-title" data-result-title><a class="assessment-repo-link" href="https://github.com/context-stack-org/ContextOps">ContextOps</a></h3>
-        <p class="result-text" data-result-text>Start with the organizational assessment, then route data movement and runtime placement questions to the boundary and Sthala references.</p>
-        <ul class="result-list" data-result-meta></ul>
-        <p class="result-label">Read first</p>
-        <ul class="result-list" data-result-docs></ul>
-        <p class="result-label">MCP-ready prompt</p>
-        <textarea class="prompt-box" data-result-prompt readonly></textarea>
-        <button class="button" type="button" data-copy-prompt>Copy prompt</button>
-        <div class="copy-status" data-copy-status></div>
-        <div data-advisor-panel hidden>
-        <p class="result-label">Optional explanation</p>
-        <p class="text-muted">Responses are model-generated guidance based only on public Context Stack documents. Guidance, not enforcement; not a compliance or legal opinion. Your question is sent to Cloudflare Workers AI for processing; it is not stored, not logged, and not used to train any model.</p>
-        <p class="result-label">Model</p>
-        <p class="text-muted" data-advisor-model>@cf/meta/llama-3.1-8b-instruct-fast</p>
-        <label class="question-title" for="advisor-question">Question for the explanation layer</label>
-        <textarea class="prompt-box" id="advisor-question" data-advisor-question maxlength="4000" placeholder="Ask for an explanation of the route and documents."></textarea>
-        <button class="button" type="button" data-advisor-submit>Explain this route</button>
-        <div class="copy-status" data-advisor-status></div>
-        <div data-advisor-result hidden>
-          <p class="result-label">Deterministic route</p>
-          <ul class="result-list" data-advisor-route></ul>
-          <p class="result-label">Model-generated explanation</p>
-          <p class="result-text" data-advisor-explanation></p>
-          <ul class="result-list" data-advisor-caveats></ul>
-          <p class="result-label">Sources</p>
-          <ul class="result-list" data-advisor-sources></ul>
-          <p class="text-muted" data-advisor-provenance></p>
-        </div>
-        </div>
-      </aside>
-    </div>
-  </div>
+      </section>
     </div>
   </section>
 
@@ -405,6 +310,7 @@
     <a href="https://github.com/context-stack-org/context-stack/commits/main/" target="_blank" rel="noopener">Commits</a>
   </div>
   <ol class="updates-latest" aria-label="Latest stack updates">
+    <li><time datetime="2026-12-27">Dec 27</time> <p><a href="/which-ai-problem.html">New: find your AI problem.</a> Five short stories, each ending at the part of the framework that deals with it.</p></li>
     <li><time datetime="2026-12-27">Dec 27</time> <p>ContextBoundary 1.3.0 and gateway v2.4.0 add an optional approval for one exact later call.</p></li>
     <li><time datetime="2026-12-05">Dec 5</time> <p><strong>Core 1.0.0 is cut.</strong> One manifest pins both specifications, document by document.</p></li>
     <li><time datetime="2026-12-05">Dec 5</time> <p><strong>Reference gateway v2.1.0.</strong> Its router is now closed by default.</p></li>
