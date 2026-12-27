@@ -1,4 +1,6 @@
 .approval-explainer {
+  /* Match the content edges of .editorial-wrap and .site-header. */
+  --explainer-width: min(1116px, 100% - 2 * var(--editorial-gutter));
   --bg: var(--paper);
   --card: var(--paper-white);
   --ink: var(--editorial-ink, #12201f);
@@ -16,7 +18,7 @@
     display: none !important;
   }
   .w {
-    width: min(100% - 2rem, 72rem);
+    width: var(--explainer-width);
     margin-inline: auto;
   }
   h1,
@@ -72,9 +74,6 @@
   .explainer-link {
     padding-block: 1rem 2rem;
   }
-  .stage {
-    scroll-margin-block: 1rem;
-  }
   #leave {
     display: none;
   }
@@ -88,9 +87,15 @@
     font-size: 17px;
   }
   .stage {
+    width: var(--explainer-width);
+    margin-inline: auto;
+    padding: 18px clamp(0.75rem, 2vw, 1.25rem) 22px;
+    scroll-margin-block: 1rem;
     background: var(--card);
-    border-block: 1px solid var(--line);
-    padding-block: 18px 22px;
+    border: 1px solid var(--line);
+  }
+  .stage > .w {
+    width: 100%;
   }
   .track {
     position: relative;
