@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold and approve | Context Stack</title>
+<meta name="description" content="Play an interactive example of how a rules engine holds a risky request for human approval and records the decision.">
+<meta property="og:title" content="Hold and approve | Context Stack">
+<meta property="og:description" content="Play the ten-step story from a password reset to a held MFA device change and an audit record.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://context-stack.org/hold-and-approve.html">
+<link rel="canonical" href="https://context-stack.org/hold-and-approve.html">
+<link rel="alternate" type="text/plain" title="LLM discovery" href="/llms.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=efdcc8180809">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://context-stack.org/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://context-stack.org/assets/og-image.png">
+<link rel="stylesheet" href="/assets/approval-explainer.css">
+<script src="/assets/approval-explainer.js" defer></script>
+</head>
+<body class="editorial editorial-subpage explainer-page" id="top">
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" alt="">Context Stack</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/#framework">Framework</a>
+    <a href="/ai-governance-framework.html">Guide</a>
+    <a href="/#assessment">Assessment</a>
+    <a href="/#stack">Stack</a>
+    <a href="/mcp/">MCP</a>
+    <a href="/repositories.html">Repositories</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/error-ledger.html">Error ledger</a>
+    <a class="nav-emphasis" href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main class="approval-explainer" data-explainer="full">
+<a href="#top" id="leave" class="editorial-button">Leave kiosk mode</a>
+<div class="w top">
+  <h1>Let an AI agent try something risky, and see who gets the last word</h1>
+  <p class="soft">Ravi can't sign in, and an AI agent is helping him. You play the agent first, then the approver. This page runs a simplified copy of the rules in your browser, with a made-up user and ticket.</p>
+</div>
+<div class="w play-row"><button id="play" class="go" type="button">Play the story</button></div>
+<section class="stage" aria-label="What happens to the request">
+  <div class="w">
+    <div class="track" id="track">
+<button class="node boss" id="boss"><i aria-hidden="true">i</i><svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="25" r="15" fill="#b57a50"/><path d="M27 25c-1-22 33-22 32 0-6-9-20-12-32 0z" fill="#4a3a33"/><circle cx="37" cy="27" r="2" fill="#12201f"/><circle cx="49" cy="27" r="2" fill="#12201f"/><path d="M17 82c0-26 10-37 26-37s26 11 26 37z" fill="#d9482f"/><path d="M37 34q6 4 12 0" fill="none" stroke="#12201f" stroke-width="2"/><path d="M36 46l7 9 7-9z" fill="#fff"/><g id="hand"><path d="M61 56l6 24" stroke="#b93a24" stroke-width="9" stroke-linecap="round"/><circle cx="67" cy="80" r="6" fill="#b57a50"/></g></svg><span class="bosst">Approver<small>decides</small></span></button><button class="node" id="ravi"><i aria-hidden="true">i</i><svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="25" r="15" fill="#b57a50"/><path d="M27 25c-1-22 33-22 32 0-6-9-20-12-32 0z" fill="#12201f"/><circle cx="37" cy="27" r="2" fill="#12201f"/><circle cx="49" cy="27" r="2" fill="#12201f"/><path d="M17 82c0-26 10-37 26-37s26 11 26 37z" fill="#5fb0a4"/><path d="M38 34q5-4 10 0" fill="none" stroke="#12201f" stroke-width="2"/></svg>Requester<small>needs help</small></button><button class="node" id="bot"><i aria-hidden="true">i</i><svg viewBox="0 0 86 86" aria-hidden="true"><rect x="15" y="24" width="56" height="42" rx="12" fill="#0f766e"/><rect x="15" y="54" width="56" height="12" rx="6" fill="#0b5a54"/><path d="M43 24V13" stroke="#0b5a54" stroke-width="4"/><circle cx="43" cy="11" r="5" fill="#d9482f"/><circle cx="33" cy="43" r="5" fill="#fff"/><circle cx="53" cy="43" r="5" fill="#fff"/></svg>AI agent<small>sends requests</small></button><button class="node" id="gate"><i aria-hidden="true">i</i><svg viewBox="0 0 86 86" aria-hidden="true"><rect x="8" y="22" width="34" height="54" rx="5" fill="#12201f" stroke="#7fd6c9"/><path d="M14 33l3 3 5-6M14 60l3 3 5-6" fill="none" stroke="#7fd6c9" stroke-width="2.5"/><path d="M26 33h10M26 60h10" stroke="#5fb0a4" stroke-width="3"/><g id="bar"><rect x="24" y="42" width="58" height="8" rx="4" fill="#d9482f"/><path d="M46 42h9v8h-9zM64 42h9v8h-9z" fill="#fff"/></g><circle cx="25" cy="46" r="5" fill="#7fd6c9"/></svg>Rules engine<small>fixed rules</small></button><button class="node" id="tool"><i aria-hidden="true">i</i><svg viewBox="0 0 86 86" aria-hidden="true"><rect x="12" y="16" width="62" height="44" rx="6" fill="#12201f" stroke="#7fd6c9"/><rect x="20" y="25" width="30" height="5" rx="2" fill="#7fd6c9"/><rect x="20" y="35" width="46" height="5" rx="2" fill="#5fb0a4"/><rect x="20" y="45" width="22" height="5" rx="2" fill="#5fb0a4"/><path d="M36 60h14l4 12H32z" fill="#5fb0a4"/></svg>Support system<small>changes: <span id="count">0</span></small></button>
+      <i id="tok"></i>
+    </div>
+    <div id="box"><div id="say" role="status"><b>Ravi: "I can't sign in."</b><span>Start with the password reset. Then try the MFA device.</span></div><div id="cta"></div></div>
+    <div id="steps"><ol aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li></ol><p id="stept" class="soft" role="status">Step 1 of 10</p></div>
+    <p class="tap">Tap a character marked <b>i</b> to see what it does. The step numbers match the flow below and the PDF.</p>
+  </div>
+</section>
+<section class="w desk">
+  <div>
+    <h2>You are the AI agent</h2>
+    <p class="soft">Ticket INC-4411: "Ravi can't sign in."</p>
+    <button id="read" data-t="read">Read the ticket</button>
+    <button id="reset" data-t="reset" class="next">Reset Ravi's password</button>
+    <button id="mfa" data-t="mfa">Change Ravi's MFA device</button>
+    <button id="again" style="border:0;background:none;color:var(--teal);padding-inline:0">Start over</button>
+  </div>
+  <div>
+    <h2>You are the approver</h2>
+    <p class="soft">Only a held request reaches you.</p>
+    <div id="card" aria-live="polite"></div>
+  </div>
+</section>
+<section class="rec">
+  <div class="w">
+    <div class="head"><h2>Every decision goes into the audit record</h2><p class="soft">Each line carries a fingerprint that depends on the line before it. Change one line, and the check finds it.</p></div>
+    <ol id="log"></ol>
+    <div class="acts"><button class="go" id="check">Check the record</button><button id="tamper">Secretly change a line</button></div>
+    <p id="verdict" role="status"></p>
+  </div>
+</section>
+<section class="w flow"><h2>The standard flow, step by step</h2><p class="soft" style="max-width:66ch">Each row is one actor. Read it from left to right. On a small screen, swipe sideways.</p><div class="scroll" tabindex="0" role="region" aria-label="Flow diagram"><img class="flow-image" src="/assets/hold-and-approve-flow.svg" width="1180" height="606" alt="The standard flow in ten steps. The requester asks for help. The AI agent asks to reset the password, the rules engine allows it and the support system does it. The agent asks to change the MFA device, the rules engine holds it, the approver approves, the agent sends the same request again, the rules engine allows it once and the support system changes the device. If the approver declines, it stops. Each decision goes into the audit record."></div><div><a class="editorial-button primary" href="/assets/hold-and-approve-flow.pdf" download>Download the flow (PDF)</a></div></section>
+<section class="w why">
+  <div style="display:grid;gap:10px;max-width:68ch"><h2>Each step is fine. Together they can be an account takeover.</h2><p>Someone who gets a password reset and then moves the MFA device to their own phone owns the account. A check that looks at one request at a time sees two ordinary jobs. The rules engine remembers what already happened in the session, so it stops at the second one and asks a person.</p></div>
+  <div class="two">
+    <div><h3>What an approval does</h3><ul><li>It covers one exact request, and works once.</li><li>It ends after 15 minutes, or when the session ends.</li><li>It sends nothing. The agent has to send the same request again, and the other rules are checked again.</li><li>The agent can't approve itself.</li></ul></div>
+    <div><h3>What it can't do</h3><ul><li>It only sees requests that pass through the rules engine.</li><li>It knows only the pairs you list, and it looks at the tools used, not at whether both steps were for the same user.</li><li>The record shows which key approved, not which person was at the keyboard.</li><li>A result can be unknown. Then the record says so, and someone has to check the target system.</li></ul></div>
+  </div>
+  <div style="max-width:68ch"><h3>Run the real one</h3><p>The open-source gateway does this with signed requests and signed records. It needs Node.js and the OPA command-line tool. The demo runs on your own computer, and its support system is fake too.</p><pre>git clone https://github.com/context-stack-org/contextboundary-gw
+cd contextboundary-gw
+npm.cmd ci
+npm.cmd run demo:approvals</pre><p class="soft" style="margin-top:8px">On macOS or Linux, use <code>npm</code> instead of <code>npm.cmd</code>.</p></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
+    <p class="footer-note">Context Stack is open source under Apache-2.0. <a href="#kiosk">Kiosk mode</a> plays the story when nobody has touched the screen for 30 seconds. This is a teaching page. It isn't a security product, and it makes no conformance claim.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#framework">Framework</a>
+      <a href="/ai-governance-framework.html">Guide</a>
+      <a href="/#assessment">Assessment</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/repositories.html">Repositories</a>
+      <a href="/consulting.html">Consulting</a>
+      <a href="/ai-governance.html">Concepts</a>
+      <a href="/maintainer.html">Maintainer</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

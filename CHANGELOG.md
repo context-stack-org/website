@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27
+
+- Added the interactive hold-and-approve story to the home page and the full explainer with a downloadable flow diagram.
+- Updated the gateway proof card to v2.4.0 and added the ContextBoundary 1.3.0 release note.
+
 ## 2026-12-05
 
 - Core 1.0.0 news item.
