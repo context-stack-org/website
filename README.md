@@ -9,6 +9,7 @@ Published with GitHub Pages from `main`. No build step: the files in this reposi
 | Path | Serves |
 |---|---|
 | `index.html` | Landing page and guided assessment |
+| `which-ai-problem.html` | Five stories that link to exact framework sections |
 | `ai-governance.html` | AI governance concepts reference |
 | `ai-governance-framework.html` | Framework guide, including AARM standards alignment |
 | `repositories.html` | Repository map |
@@ -18,7 +19,9 @@ Published with GitHub Pages from `main`. No build step: the files in this reposi
 | `mcp/` | MCP access page |
 | `llms.txt` | Machine-readable discovery file |
 | `sitemap.xml`, `robots.txt` | Crawler directives |
-| `assets/` | Stylesheet and assessment script |
+| `assets/` | Shared styles and explainer assets |
+
+Story copy lives in `scripts/ai-problem-stories.json`. After editing it, run `python scripts/build_ai_problem_pages.py` and commit the refreshed HTML.
 
 ## Constraints
 

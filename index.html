@@ -129,8 +129,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=efdcc8180809">
-<script src="/assets/assessment.js" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=8a13dcd3d812">
+<link rel="stylesheet" href="/assets/home.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -138,7 +138,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://context-stack.org/assets/og-image.png">
 </head>
-<body class="editorial">
+<body class="editorial home-page">
 <header class="site-header">
   <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" alt="">Context Stack</a>
   <nav class="site-nav" aria-label="Primary">
@@ -162,11 +162,11 @@
       <p class="editorial-lede">Context Stack helps organisations keep control of their knowledge while AI uses it. Decide who owns the context, where data may flow, where AI runs and who approves action. Enforcement sits outside the model and produces a sealed receipt for every audited decision.</p>
       <div class="editorial-actions">
         <a class="editorial-button primary" href="#try-it">Run the proof</a>
-        <a class="editorial-button" href="#assessment">Start the assessment</a>
+        <a class="editorial-button" href="#assessment">Find your AI problem</a>
       </div>
     </div>
     <aside class="editorial-proof" aria-label="Reference gateway proof">
-      <p class="editorial-kicker">Reference gateway · v2.4.0</p>
+      <p class="editorial-kicker">Reference gateway · v2.4.1</p>
       <p class="proof-number">65<span aria-hidden="true">/</span><span class="sr-only"> of </span>65</p>
       <p>Conformance scenarios green</p>
       <dl>
@@ -176,53 +176,33 @@
     </aside>
   </section>
 
-  <section id="approval-story" class="approval-explainer editorial-band" data-explainer="short" aria-labelledby="approval-story-title">
-    <div class="w top">
-      <h2 id="approval-story-title">See who gets the last word</h2>
-      <p>An AI agent helps a user who can't sign in. Press the button and follow the ten steps.</p>
-    </div>
-    <div id="short-story" hidden></div>
-    <noscript>
-      <link rel="stylesheet" href="/assets/approval-explainer.css">
-      <section class="w flow"><h2>The standard flow, step by step</h2><p class="soft" style="max-width:66ch">Each row is one actor. Read it from left to right. On a small screen, swipe sideways.</p><div class="scroll" tabindex="0" role="region" aria-label="Flow diagram"><img class="flow-image" src="/assets/hold-and-approve-flow.svg" width="1180" height="606" alt="The standard flow in ten steps. The requester asks for help. The AI agent asks to reset the password, the rules engine allows it and the support system does it. The agent asks to change the MFA device, the rules engine holds it, the approver approves, the agent sends the same request again, the rules engine allows it once and the support system changes the device. If the approver declines, it stops. Each decision goes into the audit record."></div><div><a class="editorial-button primary" href="/assets/hold-and-approve-flow.pdf" download>Download the flow (PDF)</a></div></section>
-    </noscript>
-    <p class="w explainer-link"><a href="/hold-and-approve.html">Open the full explainer, with the audit record and the PDF</a></p>
-  </section>
-
-  <section class="editorial-band" aria-labelledby="gap-title">
+  <section class="home-section home-door" id="assessment" aria-labelledby="assessment-heading">
     <div class="editorial-wrap editorial-section">
-      <p class="editorial-label">01 / The gap</p>
-      <h2 id="gap-title">Enterprises are losing hold of what they know.</h2>
-      <p class="editorial-lede">Useful AI depends on knowing which context to trust, where data may move, where the system should run and who approves action.</p>
-    <div class="grid-4">
-      <div class="panel">
-        <span class="tag">ContextOps</span>
-        <h3>Who owns the facts?</h3>
-        <p>Context gets stale, duplicated, or trapped in handover notes, tickets, chats, and individual memory.</p>
+      <p class="editorial-label">01 / Start here</p>
+      <h2 id="assessment-heading">Which of these has happened to you?</h2>
+      <p class="home-section-intro">Pick one. You'll see what went wrong, what was missing, and the part of the framework that deals with it.</p>
+      <div class="problem-choices">
+        <!-- problem cards:start -->
+<div class="problem-group"><h3>What your AI knows</h3>
+<a class="problem-card" href="/which-ai-problem.html#context"><svg viewBox="0 0 86 86" aria-hidden="true"><path d="M20 10h34l14 14v52H20z" fill="#5fb0a4"/><path d="M54 10v14h14z" fill="#0b5a54"/><path d="M29 36h30M29 46h30M29 56h18" stroke="#fff" stroke-width="4"/></svg><span>The AI gave an answer from an old document</span></a>
+<a class="problem-card" href="/which-ai-problem.html#delivery"><svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="25" r="15" fill="#b57a50"/><path d="M27 25c-1-22 33-22 32 0-6-9-20-12-32 0z" fill="#4a3a33"/><circle cx="37" cy="27" r="2" fill="#12201f"/><circle cx="49" cy="27" r="2" fill="#12201f"/><path d="M38 33q5 4 10 0" fill="none" stroke="#12201f" stroke-width="2"/><path d="M17 82c0-26 10-37 26-37s26 11 26 37z" fill="#d9482f"/></svg><span>The pilot worked, but nobody runs it now</span></a>
+</div>
+<div class="problem-group"><h3>Where it goes</h3>
+<a class="problem-card" href="/which-ai-problem.html#egress"><svg viewBox="0 0 86 86" aria-hidden="true"><rect x="12" y="16" width="62" height="44" rx="6" fill="#12201f" stroke="#7fd6c9"/><rect x="20" y="25" width="30" height="5" rx="2" fill="#7fd6c9"/><rect x="20" y="35" width="46" height="5" rx="2" fill="#5fb0a4"/><rect x="20" y="45" width="22" height="5" rx="2" fill="#5fb0a4"/><path d="M36 60h14l4 12H32z" fill="#5fb0a4"/></svg><span>A password ended up in the AI</span></a>
+<a class="problem-card" href="/which-ai-problem.html#runtime"><svg viewBox="0 0 86 86" aria-hidden="true"><path d="M10 40L43 12l33 28z" fill="#d9482f"/><rect x="18" y="40" width="50" height="36" fill="#5fb0a4"/><rect x="37" y="54" width="13" height="22" fill="#12201f"/><path d="M29 44v10M24 49h10" stroke="#fff" stroke-width="4"/></svg><span>We don&#x27;t know where this AI should run</span></a>
+</div>
+<div class="problem-group"><h3>What it may do</h3>
+<a class="problem-card" href="/which-ai-problem.html#action"><svg viewBox="0 0 86 86" aria-hidden="true"><rect x="15" y="24" width="56" height="42" rx="12" fill="#0f766e"/><rect x="15" y="54" width="56" height="12" rx="6" fill="#0b5a54"/><path d="M43 24V13" stroke="#0b5a54" stroke-width="4"/><circle cx="43" cy="11" r="5" fill="#d9482f"/><circle cx="33" cy="43" r="5" fill="#fff"/><circle cx="53" cy="43" r="5" fill="#fff"/></svg><span>The AI did something nobody approved</span></a>
+</div>
+        <!-- problem cards:end -->
       </div>
-      <div class="panel">
-        <span class="tag tag-gate">ContextBoundary</span>
-        <h3>Where may data go?</h3>
-        <p>Prompts, embeddings, logs, tools, APIs, and vendors create data movement that ordinary project controls often miss.</p>
-      </div>
-      <div class="panel">
-        <span class="tag">Sthala</span>
-        <h3>Where should AI run?</h3>
-        <p>Cloud, on-premise, edge, and hybrid choices need policy, sovereignty, and control reasoning before deployment.</p>
-      </div>
-      <div class="panel">
-        <span class="tag tag-gate">ContextBoundary · Action gate</span>
-        <h3>Who approves action?</h3>
-        <p>Models can interpret and propose. Deterministic systems must validate, authorize, execute, and log.</p>
-      </div>
-    </div>
     </div>
   </section>
 
-  <section class="editorial-wrap editorial-section" id="stack">
-    <p class="editorial-label">02 / How it works</p>
-    <h2>Models propose. Systems authorize.</h2>
-    <p class="editorial-lede">ContextOps and ContextBoundary are the specification layer. contextboundary-gw, Sthala and Griha are reference implementations that apply it.</p>
+  <section class="home-section home-how" id="stack" aria-labelledby="home-how-title">
+    <div class="editorial-wrap editorial-section">
+      <p class="editorial-label">02 / How it works</p>
+      <h2 id="home-how-title">Models propose. Systems authorize.</h2>
     <div class="editorial-comparison" aria-label="Where the boundary sits">
         <div class="split-side split-model">
           <p class="split-label">The model may</p>
@@ -242,150 +222,56 @@
           </ul>
         </div>
     </div>
-    <p class="editorial-column">Probabilistic intelligence must operate inside deterministic governance boundaries.</p>
-    <p><a class="editorial-explore" href="/ai-governance-framework#explore-framework">Explore the framework →</a></p>
+      <dl class="home-questions">
+        <div><dt>Who owns the facts?</dt><dd><a href="https://github.com/context-stack-org/ContextOps">ContextOps</a></dd></div>
+        <div><dt>Where may data go?</dt><dd><a href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></dd></div>
+        <div><dt>Where should AI run?</dt><dd><a href="https://github.com/context-stack-org/Sthala">Sthala</a></dd></div>
+        <div><dt>Who approves action?</dt><dd><a href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></dd></div>
+      </dl>
+      <p><a class="editorial-explore" href="/ai-governance-framework#explore-framework">Explore the framework →</a></p>
+    </div>
   </section>
 
-  <section class="editorial-dark" id="try-it">
+  <section class="home-section home-story approval-explainer" id="approval-story" data-explainer="short" aria-labelledby="approval-story-title">
+    <div class="editorial-wrap editorial-section home-story-intro">
+      <p class="editorial-label">03 / See it work</p>
+      <h2 id="approval-story-title">See who gets the last word</h2>
+      <p class="home-section-intro">An AI agent helps a user who can't sign in. Two requests look normal. Together they are risky. You decide.</p>
+      <button class="editorial-button primary" type="button" id="start-short-story" aria-controls="short-story" aria-expanded="false" hidden>Play the 10 steps</button>
+      <p id="short-story-status" role="status" hidden></p>
+      <p class="home-story-link"><a href="/hold-and-approve.html">Open the full explainer, with the audit record and the PDF</a></p>
+    </div>
+    <div id="short-story" hidden></div>
+  </section>
+
+  <section class="home-section editorial-dark" id="try-it" aria-labelledby="home-proof">
     <div class="editorial-wrap editorial-section">
       <div class="editorial-try">
         <div>
-          <p class="editorial-label">03 / Try it</p>
-          <h2>Don't take it on trust.</h2>
+          <p class="editorial-label">04 / Check it yourself</p>
+          <h2 id="home-proof">Don't take it on trust.</h2>
           <p class="editorial-lede">Clone the reference gateway and run the conformance suite against a live local gateway. No account, no signup, no vendor.</p>
           <pre class="editorial-command"><code>npm run test:conformance</code></pre>
           <a class="editorial-button primary" href="/ai-governance-framework#run-the-proof">Open the proof instructions</a>
         </div>
         <div class="editorial-routes">
-          <a href="#assessment"><strong>Three-question assessment →</strong><span>Find the part of the framework relevant to your problem.</span></a>
+          <a href="/hold-and-approve.html#log"><strong>See the audit record →</strong><span>Change a line and watch the check find it.</span></a>
           <a href="/mcp/"><strong>Use it through MCP →</strong><span>Consult the framework from your AI assistant.</span></a>
           <a href="/error-ledger"><strong>Read the error ledger →</strong><span>See the errors, who caught them and the checks they produced.</span></a>
         </div>
       </div>
-  <div class="section editorial-assessment" id="assessment" aria-labelledby="assessment-heading">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Guided entry point</p>
-        <h3 id="assessment-heading">Start with a three-question assessment.</h3>
-      </div>
-      <p class="section-lede">No login, no tracking, no stored answers. The wizard routes the problem to the right part of the framework and gives you a prompt you can use through MCP or any AI assistant.</p>
-    </div>
-
-    <div class="assessment-map" aria-label="AI delivery governance map">
-      <p class="board-subtitle">Four questions before operational authority</p>
-      <div class="board-map">
-        <div class="board-row">
-          <span>Who owns context?</span>
-          <strong><a class="assessment-repo-link" href="https://github.com/context-stack-org/ContextOps">ContextOps</a></strong>
-        </div>
-        <div class="board-row">
-          <span>Where may data go?</span>
-          <strong><a class="assessment-repo-link" href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></strong>
-        </div>
-        <div class="board-row">
-          <span>Where does AI run?</span>
-          <strong><a class="assessment-repo-link" href="https://github.com/context-stack-org/Sthala">Sthala</a></strong>
-        </div>
-        <div class="board-row">
-          <span>Who approves action?</span>
-          <strong><a class="assessment-repo-link" href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></strong>
-        </div>
-      </div>
-
-      <p class="board-flow" aria-label="Framework operating path">
-        <span>Operating path:</span>
-        <a href="#assessment">Assess</a>
-        <span aria-hidden="true">&rarr;</span>
-        <a href="#stack">Route</a>
-        <span aria-hidden="true">&rarr;</span>
-        <a href="/ai-governance-framework#how-teams-use-it">Apply</a>
-        <span aria-hidden="true">&rarr;</span>
-        <a href="/mcp/">Operate</a>
-      </p>
-    </div>
-
-    <div class="wizard">
-      <div class="wizard-main">
-        <div class="question">
-          <p class="question-title">1. What are you trying to govern?</p>
-          <div class="choice-grid">
-            <button class="choice" type="button" data-choice data-group="problem" data-value="context" aria-pressed="false">AI context ownership or freshness</button>
-            <button class="choice" type="button" data-choice data-group="problem" data-value="egress" aria-pressed="false">Data movement or egress</button>
-            <button class="choice" type="button" data-choice data-group="problem" data-value="runtime" aria-pressed="false">Runtime placement</button>
-            <button class="choice" type="button" data-choice data-group="problem" data-value="delivery" aria-pressed="false">Delivery workflow or operating model</button>
-            <button class="choice" type="button" data-choice data-group="problem" data-value="unsure" aria-pressed="false">Not sure yet</button>
-          </div>
-        </div>
-
-        <div class="question">
-          <p class="question-title">2. Which delivery mode are you in?</p>
-          <div class="choice-grid">
-            <button class="choice" type="button" data-choice data-group="delivery" data-value="ams" aria-pressed="false">AMS / Run</button>
-            <button class="choice" type="button" data-choice data-group="delivery" data-value="waterfall" aria-pressed="false">Waterfall / Project</button>
-            <button class="choice" type="button" data-choice data-group="delivery" data-value="agile" aria-pressed="false">Agile / Product</button>
-            <button class="choice" type="button" data-choice data-group="delivery" data-value="platform" aria-pressed="false">Platform / Engineering</button>
-            <button class="choice" type="button" data-choice data-group="delivery" data-value="mixed" aria-pressed="false">Mixed / unknown</button>
-          </div>
-        </div>
-
-        <div class="question">
-          <p class="question-title">3. What do you need next?</p>
-          <div class="choice-grid">
-            <button class="choice" type="button" data-choice data-group="need" data-value="assessment" aria-pressed="false">Governance assessment</button>
-            <button class="choice" type="button" data-choice data-group="need" data-value="architecture" aria-pressed="false">Architecture guidance</button>
-            <button class="choice" type="button" data-choice data-group="need" data-value="controls" aria-pressed="false">Policy and control mapping</button>
-            <button class="choice" type="button" data-choice data-group="need" data-value="mcp" aria-pressed="false">MCP workflow integration</button>
-            <button class="choice" type="button" data-choice data-group="need" data-value="docs" aria-pressed="false">Repository or document entry point</button>
-          </div>
-        </div>
-      </div>
-
-      <aside class="wizard-result" aria-live="polite">
-        <p class="result-label" data-progress>0 / 3 answered</p>
-        <p class="result-label">Recommended starting layer</p>
-        <h3 class="result-title" data-result-title><a class="assessment-repo-link" href="https://github.com/context-stack-org/ContextOps">ContextOps</a></h3>
-        <p class="result-text" data-result-text>Start with the organizational assessment, then route data movement and runtime placement questions to the boundary and Sthala references.</p>
-        <ul class="result-list" data-result-meta></ul>
-        <p class="result-label">Read first</p>
-        <ul class="result-list" data-result-docs></ul>
-        <p class="result-label">MCP-ready prompt</p>
-        <textarea class="prompt-box" data-result-prompt readonly></textarea>
-        <button class="button" type="button" data-copy-prompt>Copy prompt</button>
-        <div class="copy-status" data-copy-status></div>
-        <div data-advisor-panel hidden>
-        <p class="result-label">Optional explanation</p>
-        <p class="text-muted">Responses are model-generated guidance based only on public Context Stack documents. Guidance, not enforcement; not a compliance or legal opinion. Your question is sent to Cloudflare Workers AI for processing; it is not stored, not logged, and not used to train any model.</p>
-        <p class="result-label">Model</p>
-        <p class="text-muted" data-advisor-model>@cf/meta/llama-3.1-8b-instruct-fast</p>
-        <label class="question-title" for="advisor-question">Question for the explanation layer</label>
-        <textarea class="prompt-box" id="advisor-question" data-advisor-question maxlength="4000" placeholder="Ask for an explanation of the route and documents."></textarea>
-        <button class="button" type="button" data-advisor-submit>Explain this route</button>
-        <div class="copy-status" data-advisor-status></div>
-        <div data-advisor-result hidden>
-          <p class="result-label">Deterministic route</p>
-          <ul class="result-list" data-advisor-route></ul>
-          <p class="result-label">Model-generated explanation</p>
-          <p class="result-text" data-advisor-explanation></p>
-          <ul class="result-list" data-advisor-caveats></ul>
-          <p class="result-label">Sources</p>
-          <ul class="result-list" data-advisor-sources></ul>
-          <p class="text-muted" data-advisor-provenance></p>
-        </div>
-        </div>
-      </aside>
-    </div>
-  </div>
     </div>
   </section>
 
-  <section class="editorial-wrap editorial-section editorial-maintainer">
+  <section class="home-section home-closing" aria-labelledby="home-maintainer">
+  <div class="editorial-wrap editorial-section editorial-maintainer">
     <div>
-      <p class="editorial-label">04 / Who’s behind it</p>
-      <h2>Built by a service delivery leader, governed like a live service.</h2>
+      <p class="editorial-label">05 / Who’s behind it</p>
+      <h2 id="home-maintainer">Built by a service delivery leader, governed like a live service.</h2>
       <p class="editorial-lede">Kannan Balasubramanian, AI governance architect, Chennai. Designed and governed by one human, built with AI assistance under explicit rules.</p>
     </div>
     <a class="editorial-button primary" href="/maintainer">Meet the maintainer →</a>
-  </section>
+  </div>
 
   <div class="editorial-wrap editorial-closing">
     <section class="editorial-ceiling" aria-labelledby="claim-ceiling">
@@ -405,12 +291,16 @@
     <a href="https://github.com/context-stack-org/context-stack/commits/main/" target="_blank" rel="noopener">Commits</a>
   </div>
   <ol class="updates-latest" aria-label="Latest stack updates">
+    <li><time datetime="2026-12-27">Dec 27</time> <p>Gateway v2.4.1 and ContextBoundary 1.4.0 add two approval tests, and a command that breaks nine approval checks on purpose to see if the tests notice.</p></li>
+    <li><time datetime="2026-12-27">Dec 27</time> <p><a href="/which-ai-problem.html">New: find your AI problem.</a> Five short stories, each ending at the part of the framework that deals with it.</p></li>
     <li><time datetime="2026-12-27">Dec 27</time> <p>ContextBoundary 1.3.0 and gateway v2.4.0 add an optional approval for one exact later call.</p></li>
-    <li><time datetime="2026-12-05">Dec 5</time> <p><strong>Core 1.0.0 is cut.</strong> One manifest pins both specifications, document by document.</p></li>
-    <li><time datetime="2026-12-05">Dec 5</time> <p><strong>Reference gateway v2.1.0.</strong> Its router is now closed by default.</p></li>
   </ol>
   <details class="editorial-detail">
     <summary>Show all updates</summary>
+    <ol class="updates-latest" aria-label="Earlier summaries">
+    <li><time datetime="2026-12-05">Dec 5</time> <p><strong>Core 1.0.0 is cut.</strong> One manifest pins both specifications, document by document.</p></li>
+    <li><time datetime="2026-12-05">Dec 5</time> <p><strong>Reference gateway v2.1.0.</strong> Its router is now closed by default.</p></li>
+    </ol>
   <div class="updates-scroll" tabindex="0">
     <article>
       <time datetime="2026-12-05">Dec 5</time>
@@ -516,7 +406,7 @@
   </details>
     </aside>
   </div>
-
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -537,12 +427,6 @@
     </nav>
   </div>
 </footer>
-<script>
-  window.addEventListener('load', () => {
-    const script = document.createElement('script');
-    script.src = '/assets/approval-explainer.js';
-    document.head.append(script);
-  }, { once: true });
-</script>
+<script src="/assets/approval-explainer.js?v=f864b60bbf11" defer fetchpriority="low"></script>
 </body>
 </html>
