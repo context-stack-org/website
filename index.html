@@ -166,7 +166,7 @@
       </div>
     </div>
     <aside class="editorial-proof" aria-label="Reference gateway proof">
-      <p class="editorial-kicker">Reference gateway · v2.1.1</p>
+      <p class="editorial-kicker">Reference gateway · v2.4.0</p>
       <p class="proof-number">65<span aria-hidden="true">/</span><span class="sr-only"> of </span>65</p>
       <p>Conformance scenarios green</p>
       <dl>
@@ -174,6 +174,19 @@
         <div><dt>~10 min</dt><dd>From a clean clone</dd></div>
       </dl>
     </aside>
+  </section>
+
+  <section id="approval-story" class="approval-explainer editorial-band" data-explainer="short" aria-labelledby="approval-story-title">
+    <div class="w top">
+      <h2 id="approval-story-title">See who gets the last word</h2>
+      <p>An AI agent helps a user who can't sign in. Press the button and follow the ten steps.</p>
+    </div>
+    <div id="short-story" hidden></div>
+    <noscript>
+      <link rel="stylesheet" href="/assets/approval-explainer.css">
+      <section class="w flow"><h2>The standard flow, step by step</h2><p class="soft" style="max-width:66ch">Each row is one actor. Read it from left to right. On a small screen, swipe sideways.</p><div class="scroll" tabindex="0" role="region" aria-label="Flow diagram"><img class="flow-image" src="/assets/hold-and-approve-flow.svg" width="1180" height="606" alt="The standard flow in ten steps. The requester asks for help. The AI agent asks to reset the password, the rules engine allows it and the support system does it. The agent asks to change the MFA device, the rules engine holds it, the approver approves, the agent sends the same request again, the rules engine allows it once and the support system changes the device. If the approver declines, it stops. Each decision goes into the audit record."></div><div><a class="editorial-button primary" href="/assets/hold-and-approve-flow.pdf" download>Download the flow (PDF)</a></div></section>
+    </noscript>
+    <p class="w explainer-link"><a href="/hold-and-approve.html">Open the full explainer, with the audit record and the PDF</a></p>
   </section>
 
   <section class="editorial-band" aria-labelledby="gap-title">
@@ -392,6 +405,7 @@
     <a href="https://github.com/context-stack-org/context-stack/commits/main/" target="_blank" rel="noopener">Commits</a>
   </div>
   <ol class="updates-latest" aria-label="Latest stack updates">
+    <li><time datetime="2026-12-27">Dec 27</time> <p>ContextBoundary 1.3.0 and gateway v2.4.0 add an optional approval for one exact later call.</p></li>
     <li><time datetime="2026-12-05">Dec 5</time> <p><strong>Core 1.0.0 is cut.</strong> One manifest pins both specifications, document by document.</p></li>
     <li><time datetime="2026-12-05">Dec 5</time> <p><strong>Reference gateway v2.1.0.</strong> Its router is now closed by default.</p></li>
   </ol>
@@ -523,5 +537,12 @@
     </nav>
   </div>
 </footer>
+<script>
+  window.addEventListener('load', () => {
+    const script = document.createElement('script');
+    script.src = '/assets/approval-explainer.js';
+    document.head.append(script);
+  }, { once: true });
+</script>
 </body>
 </html>

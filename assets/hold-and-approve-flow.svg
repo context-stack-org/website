@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flow" viewBox="0 0 1180 606" role="img" aria-labelledby="ft fd"><title id="ft">The standard flow in ten steps</title><desc id="fd">The requester asks for help. The AI agent asks to reset the password, the rules engine allows it and the support system does it. The agent asks to change the MFA device, the rules engine holds it, the approver approves, the agent sends the same request again, the rules engine allows it once and the support system changes the device. If the approver declines, it stops. Each decision goes into the audit record.</desc>
+<style>
+  #flow text {
+    font-family: Inter, "DejaVu Sans", Arial, sans-serif;
+  }
+  #flow .ln {
+    font-size: 15px;
+    font-weight: 600;
+    fill: #12201f;
+  }
+  #flow .ls {
+    font-size: 12px;
+    fill: #555a62;
+  }
+  #flow .bt {
+    font-size: 11px;
+    font-weight: 500;
+    fill: #12201f;
+  }
+  #flow .lane0 {
+    fill: #ffffff;
+  }
+  #flow .lane1 {
+    fill: #fbf8f3;
+  }
+  #flow .bx,
+  #flow .rc {
+    fill: #e6f4f1;
+    stroke: #0f766e;
+  }
+  #flow .h {
+    fill: #fdeee9;
+    stroke: #b93a24;
+  }
+  #flow .rc {
+    stroke-dasharray: 3 3;
+  }
+  #flow .ar {
+    fill: none;
+    stroke: #555a62;
+    stroke-width: 1.4;
+  }
+  #flow .hd {
+    fill: #555a62;
+  }
+  #flow .dt {
+    fill: none;
+    stroke: #0f766e;
+    stroke-dasharray: 2 4;
+  }
+  #flow .da {
+    stroke: #b93a24;
+  }
+</style>
+<rect class="lane0" x="0" y="34" width="1180" height="94"/><text class="ln" x="14" y="79">Requester</text><text class="ls" x="14" y="97">needs help</text><rect class="lane1" x="0" y="128" width="1180" height="94"/><text class="ln" x="14" y="173">AI agent</text><text class="ls" x="14" y="191">sends requests</text><rect class="lane0" x="0" y="222" width="1180" height="94"/><text class="ln" x="14" y="267">Rules engine</text><text class="ls" x="14" y="285">fixed rules, not AI</text><rect class="lane1" x="0" y="316" width="1180" height="94"/><text class="ln" x="14" y="361">Approver</text><text class="ls" x="14" y="379">decides</text><rect class="lane0" x="0" y="410" width="1180" height="94"/><text class="ln" x="14" y="455">Support system</text><text class="ls" x="14" y="473">does the work</text><rect class="lane1" x="0" y="504" width="1180" height="94"/><text class="ln" x="14" y="549">Audit record</text><text class="ls" x="14" y="567">every decision</text><text class="ls" x="190" y="22" text-anchor="middle">1</text><path class="ar" d="M236 81H242V175H248"/><path class="hd" d="M242 171l6 4l-6 4z"/><text class="ls" x="294" y="22" text-anchor="middle">2</text><path class="ar" d="M340 175H346V269H352"/><path class="hd" d="M346 265l6 4l-6 4z"/><text class="ls" x="398" y="22" text-anchor="middle">3</text><path class="ar" d="M444 269H450V457H456"/><path class="hd" d="M450 453l6 4l-6 4z"/><text class="ls" x="502" y="22" text-anchor="middle">4</text><path class="ar" d="M548 457H554V175H560"/><path class="hd" d="M554 171l6 4l-6 4z"/><text class="ls" x="606" y="22" text-anchor="middle">5</text><path class="ar" d="M652 175H658V269H664"/><path class="hd" d="M658 265l6 4l-6 4z"/><text class="ls" x="710" y="22" text-anchor="middle">6</text><path class="ar" d="M756 269H762V363H768"/><path class="hd" d="M762 359l6 4l-6 4z"/><text class="ls" x="814" y="22" text-anchor="middle">7</text><path class="ar" d="M860 363H866V175H872"/><path class="hd" d="M866 171l6 4l-6 4z"/><text class="ls" x="918" y="22" text-anchor="middle">8</text><path class="ar" d="M964 175H970V269H976"/><path class="hd" d="M970 265l6 4l-6 4z"/><text class="ls" x="1022" y="22" text-anchor="middle">9</text><path class="ar" d="M1068 269H1074V457H1080"/><path class="hd" d="M1074 453l6 4l-6 4z"/><text class="ls" x="1126" y="22" text-anchor="middle">10</text><path class="dt" d="M398 299V531"/><rect class="rc" x="352" y="531" width="91" height="40" rx="6"/><text class="bt" x="398" y="555" text-anchor="middle">Allowed</text><path class="dt" d="M710 299V531"/><rect class="rc" x="664" y="531" width="91" height="40" rx="6"/><text class="bt" x="710" y="555" text-anchor="middle">Held</text><path class="dt" d="M814 393V531"/><rect class="rc" x="768" y="531" width="91" height="40" rx="6"/><text class="bt" x="814" y="555" text-anchor="middle">Approved</text><path class="dt" d="M1022 299V531"/><rect class="rc" x="976" y="531" width="91" height="40" rx="6"/><text class="bt" x="1022" y="548" text-anchor="middle">Allowed by</text><text class="bt" x="1022" y="562" text-anchor="middle">approval</text><rect class="bx" x="144" y="51" width="91" height="60" rx="8"/><text class="bt" x="190" y="78" text-anchor="middle">Asks for help:</text><text class="bt" x="190" y="92" text-anchor="middle">can&#x27;t sign in</text><rect class="bx" x="248" y="145" width="91" height="60" rx="8"/><text class="bt" x="294" y="172" text-anchor="middle">Asks to reset</text><text class="bt" x="294" y="186" text-anchor="middle">the password</text><rect class="bx" x="352" y="239" width="91" height="60" rx="8"/><text class="bt" x="398" y="266" text-anchor="middle">Checks rules.</text><text class="bt" x="398" y="280" text-anchor="middle">Allowed</text><rect class="bx" x="456" y="427" width="91" height="60" rx="8"/><text class="bt" x="502" y="454" text-anchor="middle">Resets the</text><text class="bt" x="502" y="468" text-anchor="middle">password</text><rect class="bx" x="560" y="145" width="91" height="60" rx="8"/><text class="bt" x="606" y="172" text-anchor="middle">Asks to change</text><text class="bt" x="606" y="186" text-anchor="middle">the MFA device</text><rect class="bx h" x="664" y="239" width="91" height="60" rx="8"/><text class="bt" x="710" y="266" text-anchor="middle">Risky pair.</text><text class="bt" x="710" y="280" text-anchor="middle">Held, not sent</text><rect class="bx h" x="768" y="333" width="91" height="60" rx="8"/><text class="bt" x="814" y="353" text-anchor="middle">Sees the full</text><text class="bt" x="814" y="367" text-anchor="middle">request and</text><text class="bt" x="814" y="381" text-anchor="middle">approves</text><rect class="bx" x="872" y="145" width="91" height="60" rx="8"/><text class="bt" x="918" y="172" text-anchor="middle">Sends the same</text><text class="bt" x="918" y="186" text-anchor="middle">request again</text><rect class="bx" x="976" y="239" width="91" height="60" rx="8"/><text class="bt" x="1022" y="266" text-anchor="middle">Checks again.</text><text class="bt" x="1022" y="280" text-anchor="middle">Allowed once</text><rect class="bx" x="1080" y="427" width="91" height="60" rx="8"/><text class="bt" x="1126" y="454" text-anchor="middle">Changes the</text><text class="bt" x="1126" y="468" text-anchor="middle">MFA device</text><path class="ar da" d="M860 383H866"/><rect class="bx h" x="872" y="333" width="91" height="60" rx="8"/><text class="bt" x="918" y="353" text-anchor="middle">If declined:</text><text class="bt" x="918" y="367" text-anchor="middle">stays blocked</text><text class="bt" x="918" y="381" text-anchor="middle">this session</text><path class="hd" d="M866 379l6 4l-6 4z"/></svg>
