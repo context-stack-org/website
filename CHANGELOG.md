@@ -1,5 +1,7 @@
 # Changelog
 
+- Removed the error ledger page. Security issues stay recorded in the gateway's SECURITY.md.
+
 ## 2026-12-27
 
 - Replaced the home-page assessment with five problem links and added an interactive guide to their framework sections.
