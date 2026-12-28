@@ -391,7 +391,7 @@
       "card": "The AI did something nobody approved",
       "pic": "<svg viewBox=\"0 0 86 86\" aria-hidden=\"true\"><rect x=\"15\" y=\"24\" width=\"56\" height=\"42\" rx=\"12\" fill=\"#0f766e\"/><rect x=\"15\" y=\"54\" width=\"56\" height=\"12\" rx=\"6\" fill=\"#0b5a54\"/><path d=\"M43 24V13\" stroke=\"#0b5a54\" stroke-width=\"4\"/><circle cx=\"43\" cy=\"11\" r=\"5\" fill=\"#d9482f\"/><circle cx=\"33\" cy=\"43\" r=\"5\" fill=\"#fff\"/><circle cx=\"53\" cy=\"43\" r=\"5\" fill=\"#fff\"/></svg>",
       "where": "At many companies an AI assistant now fixes sign-in problems. It can reset a password. It can also change the phone that confirms it is really you. Whoever controls both controls the account.",
-      "ams": "Password reset, then MFA change, in one session. Each is a normal request. Together they are how an account is taken over.",
+      "ams": "Password reset, then MFA change, in one session. Each request can be permitted on its own. A rule can hold the second when the pair is risky.",
       "act": [
         [
           "A caller who says he is Ravi",
@@ -456,7 +456,7 @@
       "fw": "ContextBoundary",
       "sec": "Risky pairs and approvals (session rules)",
       "secu": "https://github.com/context-stack-org/ContextBoundary/blob/main/boundary-policy-spec.md#310-session_rules-optional-capability",
-      "rule": "The framework lets you name risky pairs of actions and hold the second one for a person. It is optional and has limits. It covers only the pairs you list, only requests that go through the checkpoint, and only one conversation at a time. Someone who starts a new conversation starts fresh.",
+      "rule": "The framework lets you name risky pairs of actions and hold the second one for a person. One kind of rule watches a single conversation. Another follows the same account or supplier across conversations, for a time you set. Both are optional. They cover only the pairs you list and only requests that go through the checkpoint. If two tools use different names for the same person, the rule does not connect them.",
       "more": [
         [
           "How the approval works",

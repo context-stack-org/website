@@ -319,7 +319,7 @@
     color: var(--ink);
   }
   .flow > .nd:not(:last-child)::after,
-  .box .nd:not(:last-child)::after,
+  .box > :not(:last-child)::after,
   .box::after {
     content: "";
     position: absolute;
@@ -384,13 +384,27 @@
       transform: scale(1.05);
     }
   }
-  .nd small {
+  .step-with-framework {
+    display: grid;
+    position: relative;
+    grid-template-rows: 1fr auto;
+    gap: 4px;
+  }
+  .step-with-framework .nd {
+    min-height: 0;
+  }
+  .step-framework {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 4px;
+    background: var(--tint);
+    color: var(--btn);
+    border-radius: 8px;
     font-size: 13px;
     font-weight: 800;
-    background: var(--btn);
-    color: #fff;
-    border-radius: 6px;
-    padding: 2px 8px;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
   }
   .nd[aria-pressed="true"] {
     box-shadow: 0 0 0 3px var(--teal);
@@ -499,7 +513,7 @@
       min-height: 0;
     }
     .flow > .nd:not(:last-child)::after,
-    .box .nd:not(:last-child)::after,
+    .box > :not(:last-child)::after,
     .box::after {
       left: 50%;
       top: 100%;
