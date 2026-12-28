@@ -40,6 +40,7 @@ def fallbacks(data):
             f'  <p>{escape(story["prob"])}</p>\n'
             f'  <p><strong>{escape(story["fix"][0])}.</strong> {escape(story["fix"][1])}</p>\n'
             f'  <p>{escape(story["rule"])}</p>\n'
+            f'  <p><a href="/ai-governance-framework.html#{escape(story["fw"].lower())}">{escape(story["fw"])}</a></p>\n'
             f'  <a href="{escape(story["secu"])}">{escape(story["fw"])}'
             f' · {escape(story["sec"])}</a>\n'
             '</article>'

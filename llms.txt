@@ -2,7 +2,7 @@
 
 > Open-source AI governance framework for placing probabilistic intelligence inside deterministic governance boundaries.
 
-dateModified: 2026-12-27
+dateModified: 2026-12-28
 
 Context Stack's canonical home is github.com/context-stack-org (since 24 Dec 2026). Earlier copies at github.com/kannanokannan are frozen at 5 Dec 2026 and no longer maintained.
 
@@ -21,6 +21,11 @@ The project is about governed AI systems: context ownership, deployment-agnostic
 - Context Stack landing page and guided assessment: https://context-stack.org/
 - Which AI problem is yours, an interactive guide to five framework sections: https://context-stack.org/which-ai-problem.html
 - Interactive hold-and-approve explainer: https://context-stack.org/hold-and-approve.html
+- AI governance framework sections:
+  - ContextOps: https://context-stack.org/ai-governance-framework.html#contextops
+  - ContextBoundary: https://context-stack.org/ai-governance-framework.html#contextboundary
+  - Sthala: https://context-stack.org/ai-governance-framework.html#sthala
+  - Griha: https://context-stack.org/ai-governance-framework.html#griha
 - Repository map: https://context-stack.org/repositories.html
 - AI boundary assessment practitioner kit: https://context-stack.org/consulting.html
 - AI governance concepts: https://context-stack.org/ai-governance.html
@@ -40,6 +45,7 @@ The project is about governed AI systems: context ownership, deployment-agnostic
 
 - contextboundary-gw: https://github.com/context-stack-org/contextboundary-gw
   Reference gateway implementing ContextBoundary. Deterministic MCP interception with compiled-policy evaluation, sealed audit receipts, and a conformance suite runnable from a clean clone.
+  Optional subject rules can hold a declared action pair on the same subject across sessions within a policy-defined window.
 
 - Sthala: https://github.com/context-stack-org/Sthala
   Reference implementation for governed runtime placement — decides where AI execution runs (cloud, on-prem, hybrid, edge) so ContextBoundary's egress contract is honored.
