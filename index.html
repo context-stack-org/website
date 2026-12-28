@@ -171,7 +171,6 @@
       <p>65 strict, 18 session, 18 approval, 30 subject.</p>
       <dl>
         <div><dt>R1–R6</dt><dd>AARM Core, CI-verified</dd></div>
-        <div><dt>~10 min</dt><dd>From a clean clone</dd></div>
       </dl>
     </aside>
   </section>
@@ -252,6 +251,7 @@
           <h2 id="home-proof">Don't take it on trust.</h2>
           <p class="editorial-lede">Clone the reference gateway and run the conformance suite against a live local gateway. No account, no signup, no vendor.</p>
           <pre class="editorial-command"><code>npm run test:conformance</code></pre>
+          <p class="home-proof-note">This runs the 65 strict and 18 session scenarios. Run test:session-rules (18) separately, and use test:approvals (18) and test:subject-rules (30) for the remaining scenarios.</p>
           <a class="editorial-button primary" href="/ai-governance-framework#run-the-proof">Open the proof instructions</a>
         </div>
         <div class="editorial-routes">
@@ -294,11 +294,11 @@
     <li><time datetime="2026-12-28">Dec 28</time> <p>Gateway v2.5.0 and ContextBoundary 1.5.0 add subject rules. A risky second action on the same account, supplier or system can be held for a person, even when it comes from another agent or session.</p></li>
     <li><time datetime="2026-12-27">Dec 27</time> <p>Gateway v2.4.1 and ContextBoundary 1.4.0 add two approval tests, and a command that breaks nine approval checks on purpose to see if the tests notice.</p></li>
     <li><time datetime="2026-12-27">Dec 27</time> <p><a href="/which-ai-problem.html">New: find your AI problem.</a> Five short stories, each ending at the part of the framework that deals with it.</p></li>
-    <li><time datetime="2026-12-27">Dec 27</time> <p>ContextBoundary 1.3.0 and gateway v2.4.0 add an optional approval for one exact later call.</p></li>
   </ol>
   <details class="editorial-detail">
     <summary>Show all updates</summary>
     <ol class="updates-latest" aria-label="Earlier summaries">
+    <li><time datetime="2026-12-27">Dec 27</time> <p>ContextBoundary 1.3.0 and gateway v2.4.0 add an optional approval for one exact later call.</p></li>
     <li><time datetime="2026-12-05">Dec 5</time> <p><strong>Core 1.0.0 is cut.</strong> One manifest pins both specifications, document by document.</p></li>
     <li><time datetime="2026-12-05">Dec 5</time> <p><strong>Reference gateway v2.1.0.</strong> Its router is now closed by default.</p></li>
     </ol>
