@@ -1,0 +1,46 @@
+# What is Context Stack
+
+Context Stack is an open-source project for keeping AI agents within limits. The AI suggests, fixed rules outside the AI decide, and risky steps wait for a person.
+
+> Treat AI like a new colleague. Trust it a little more each week.
+
+## The problem
+
+AI agents can now reset passwords, change records and send messages. Each step can look normal. The trouble starts when a guess becomes a final decision, or when two normal steps add up to something nobody wanted.
+
+## How it helps
+
+1. An agent asks to do something.
+2. A gateway checks the request against your written rules.
+3. The answer is one of three: go ahead, ask a person, or no.
+4. The decision is written down.
+
+You keep your own AI, tools and ways of working. You share one small set of rules for the risky steps.
+
+## The parts
+
+| Part | The question it answers | What it is today |
+|---|---|---|
+| **ContextOps** | Is this information right, up to date, and does someone own it? | A written framework |
+| **ContextBoundary** | What may leave, and who must say yes? | A written specification |
+| **contextboundary-gw** | Is this request allowed right now? | A gateway you can run on your own computer |
+| **Sthala** | Where should the AI run? | Early alpha |
+| **Griha** | How does this look in a home? | Proof of concept |
+
+## Who it is for
+
+- Support leads who want to try an AI helper safely.
+- IT and security people who must say which steps need a person.
+- Developers who want to run the gateway and its tests.
+
+## What it is not
+
+- Not a product, and not a hosted service.
+- Not an AI model, and not a tool for building agents.
+- Not Contentstack (a content management company) or the CSS term "stacking context".
+
+## Start here
+
+- [Every team has its own AI](/docs/every-team)
+- [Plan a safe AI trial](/docs/plan-a-trial)
+- [Run the tests yourself](/docs/run-the-tests)

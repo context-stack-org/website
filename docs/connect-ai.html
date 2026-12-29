@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect your AI assistant | Context Stack</title>
+<meta name="description" content="You can let your own AI assistant read Context Stack directly. It can look things up. It cannot change anything.">
+<link rel="canonical" href="https://context-stack.org/docs/connect-ai">
+<link rel="alternate" type="text/markdown" href="/docs/connect-ai.md">
+<link rel="help" type="text/plain" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css?v=efdcc8180809">
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Connect your AI assistant", "description": "You can let your own AI assistant read Context Stack directly. It can look things up. It cannot change anything.", "url": "https://context-stack.org/docs/connect-ai", "dateModified": "2026-12-29", "publisher": {"@type": "Organization", "name": "Context Stack", "url": "https://context-stack.org"}}</script>
+<script defer src="/assets/docs.js"></script>
+</head>
+<body class="editorial docs-page">
+<a class="docs-skip" href="#docs-content">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" alt="">Context Stack</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/ai-governance-framework.html">Framework</a>
+    <a href="/#assessment">Assessment</a>
+    <a href="/#stack">Stack</a>
+    <a href="/docs/plan-a-trial">Consulting</a>
+    <a href="/docs/" target="_blank" rel="noopener">Docs</a>
+    <a class="nav-emphasis" href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<div class="docs-layout">
+  <nav class="docs-sidebar" aria-label="Docs pages"><a class="docs-index" href="/docs/">Docs</a><label>Find a page<input type="search" class="docs-search" placeholder="Find a page" disabled></label><p class="docs-search-status" role="status"></p><section><h2>Start here</h2><ul><li data-page-link><a href="/docs/what-is-context-stack">What is Context Stack</a></li><li data-page-link><a href="/docs/every-team">Every team has its own AI</a></li><li data-page-link><a href="/docs/plan-a-trial">Plan a safe AI trial</a></li><li data-page-link><a href="/hold-and-approve.html">See a step being held</a></li></ul></section><section><h2>Ideas</h2><ul><li data-page-link><a href="/docs/concepts">Words you will see</a></li><li data-page-link><a href="/docs/glossary">Glossary</a></li></ul></section><section><h2>Use it</h2><ul><li data-page-link><a href="/docs/support-tickets">Support tickets</a></li><li data-page-link><a href="/docs/run-the-tests">Run the tests yourself</a></li><li data-page-link><a aria-current="page" href="/docs/connect-ai">Connect your AI assistant</a></li></ul></section><section><h2>Trust</h2><ul><li data-page-link><a href="/docs/how-we-test">How we test</a></li><li data-page-link><a href="/docs/known-limits">Known limits</a></li></ul></section><section><h2>Reference</h2><ul><li data-page-link><a href="https://github.com/context-stack-org/ContextOps">ContextOps</a></li><li data-page-link><a href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></li><li data-page-link><a href="https://github.com/context-stack-org/contextboundary-gw">contextboundary-gw</a></li><li data-page-link><a href="https://github.com/context-stack-org/Sthala">Sthala</a></li><li data-page-link><a href="https://github.com/context-stack-org/Griha">Griha</a></li></ul></section></nav>
+  <details class="docs-mobile"><summary>Docs pages</summary><nav aria-label="Docs pages"><label>Find a page<input type="search" class="docs-search" placeholder="Find a page" disabled></label><p class="docs-search-status" role="status"></p><section><h2>Start here</h2><ul><li data-page-link><a href="/docs/what-is-context-stack">What is Context Stack</a></li><li data-page-link><a href="/docs/every-team">Every team has its own AI</a></li><li data-page-link><a href="/docs/plan-a-trial">Plan a safe AI trial</a></li><li data-page-link><a href="/hold-and-approve.html">See a step being held</a></li></ul></section><section><h2>Ideas</h2><ul><li data-page-link><a href="/docs/concepts">Words you will see</a></li><li data-page-link><a href="/docs/glossary">Glossary</a></li></ul></section><section><h2>Use it</h2><ul><li data-page-link><a href="/docs/support-tickets">Support tickets</a></li><li data-page-link><a href="/docs/run-the-tests">Run the tests yourself</a></li><li data-page-link><a aria-current="page" href="/docs/connect-ai">Connect your AI assistant</a></li></ul></section><section><h2>Trust</h2><ul><li data-page-link><a href="/docs/how-we-test">How we test</a></li><li data-page-link><a href="/docs/known-limits">Known limits</a></li></ul></section><section><h2>Reference</h2><ul><li data-page-link><a href="https://github.com/context-stack-org/ContextOps">ContextOps</a></li><li data-page-link><a href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></li><li data-page-link><a href="https://github.com/context-stack-org/contextboundary-gw">contextboundary-gw</a></li><li data-page-link><a href="https://github.com/context-stack-org/Sthala">Sthala</a></li><li data-page-link><a href="https://github.com/context-stack-org/Griha">Griha</a></li></ul></section></nav></details>
+  <main class="docs-paper" id="docs-content">
+    <nav class="docs-toc" aria-label="On this page">
+      <h2>On this page</h2><ul><li><a href="#the-quickest-way">The quickest way</a></li><li><a href="#connect-it-for-good">Connect it for good</a></li><li><a href="#try-these-questions">Try these questions</a></li><li><a href="#on-every-docs-page">On every docs page</a></li><li><a href="#good-to-know">Good to know</a></li></ul>
+    </nav>
+    <div class="docs-reading" data-markdown="/docs/connect-ai.md" data-mcp="https://mcp.context-stack.org/mcp">
+      <div class="docs-meta">Use it <span>Last updated <time datetime="2026-12-29">2026-12-29</time></span></div>
+      <details class="docs-actions"><summary>Page actions</summary><div><button type="button" data-copy-page hidden>Copy page</button><a href="/docs/connect-ai.md">View as text</a><button type="button" data-copy-mcp hidden>Copy MCP address</button><a href="vscode:mcp/install?%7B%22name%22%3A%20%22context-stack%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fmcp.context-stack.org%2Fmcp%22%7D">Add to VS Code</a></div></details>
+      <p class="docs-status" role="status"></p>
+      <article><h1>Connect your AI assistant</h1>
+<p>You can let your own AI assistant read Context Stack directly. It can look things up. It cannot change anything.</p>
+<p>Do not send customer data or company secrets. The questions you ask still go to your AI provider and to this server.</p>
+<h2 id="the-quickest-way">The quickest way</h2>
+<p>Give your assistant this address and ask your question:</p>
+<pre><code>https://context-stack.org/llms.txt
+</code></pre>
+<p>It is a short list of our pages, written for AI. If your assistant can read one large file, use <code>https://context-stack.org/llms-full.txt</code>.</p>
+<h2 id="connect-it-for-good">Connect it for good</h2>
+<p>Our server uses MCP, a common way for AI assistants to reach outside tools. There is no sign-in and no key.</p>
+<pre><code>https://mcp.context-stack.org/mcp
+</code></pre>
+<p><strong>Claude and ChatGPT:</strong> add it as a custom connector in settings, if your plan and your company allow it. Paste the address above.</p>
+<p><strong>Claude Code:</strong></p>
+<pre><code>claude mcp add --transport http context-stack https://mcp.context-stack.org/mcp
+</code></pre>
+<p><strong>VS Code</strong>, in <code>.vscode/mcp.json</code>:</p>
+<pre><code>{
+  &quot;servers&quot;: {
+    &quot;context-stack&quot;: { &quot;type&quot;: &quot;http&quot;, &quot;url&quot;: &quot;https://mcp.context-stack.org/mcp&quot; }
+  }
+}
+</code></pre>
+<p><strong>Cursor</strong>, in <code>.cursor/mcp.json</code>:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;context-stack&quot;: { &quot;url&quot;: &quot;https://mcp.context-stack.org/mcp&quot; }
+  }
+}
+</code></pre>
+<h2 id="try-these-questions">Try these questions</h2>
+<ul>
+<li>What is a subject rule, in plain words?</li>
+<li>Which part of Context Stack fits a support team?</li>
+<li>What does Context Stack not do?</li>
+</ul>
+<h2 id="on-every-docs-page">On every docs page</h2>
+<ul>
+<li><strong>Copy page</strong> copies the page as plain text for your AI.</li>
+<li><strong>View as text</strong> opens the same page without design.</li>
+<li>Add <code>.md</code> to a docs address to get the same text.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>This server explains Context Stack. It does not control your agents. That is the gateway's job, and you run the gateway yourself.</li>
+<li>An AI assistant can still get things wrong. Check important answers on the page itself.</li>
+</ul>
+</article>
+      <nav class="docs-pagination" aria-label="Previous and next pages"><a href="/docs/run-the-tests"><small>Previous</small>Run the tests yourself</a><a href="/docs/how-we-test"><small>Next</small>How we test</a></nav>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/how-we-test.html">How we test</a>
+      <a href="/#framework">Framework</a>
+      <a href="/ai-governance-framework.html">Guide</a>
+      <a href="/#assessment">Assessment</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/repositories.html">Repositories</a>
+      <a href="/consulting.html">Consulting</a>
+      <a href="/ai-governance.html">Concepts</a>
+      <a href="/maintainer.html">Maintainer</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

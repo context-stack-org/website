@@ -1,92 +1,43 @@
 # Context Stack
 
-> Open-source AI governance framework for placing probabilistic intelligence inside deterministic governance boundaries.
+> Open-source documentation for keeping AI agents within limits.
 
-dateModified: 2026-12-28
+dateModified: 2026-12-29
 
-Context Stack's canonical home is github.com/context-stack-org (since 24 Dec 2026). Earlier copies at github.com/kannanokannan are frozen at 5 Dec 2026 and no longer maintained.
+AARM is a Cloud Security Alliance standard, not a Context Stack standard.
+Context Stack is AARM-aligned. No conformance claim is made.
+Not listed on the CSA Builder Registry.
+No independent conformance review has been undertaken.
+Griha is a reference implementation, not a product.
 
-The project is about governed AI systems: context ownership, deployment-agnostic egress boundaries, runtime placement, governed delivery, and application-level composition. The canonical website is https://context-stack.org/.
+## Documentation
 
-## Tests and stories
+- [Docs](https://context-stack.org/docs/index.md)
 
-- How we test: https://context-stack.org/how-we-test.html
-- Stories for AI assistants: https://context-stack.org/stories-for-assistants.txt
+## Start here
 
-## Constraints
+- [What is Context Stack](https://context-stack.org/docs/what-is-context-stack.md)
+- [Every team has its own AI](https://context-stack.org/docs/every-team.md)
+- [Plan a safe AI trial](https://context-stack.org/docs/plan-a-trial.md)
 
-- AARM is a Cloud Security Alliance standard, not a Context Stack standard.
-- Context Stack is AARM-aligned. No conformance claim is made.
-- Not listed on the CSA Builder Registry.
-- No independent conformance review has been undertaken.
-- Griha is a reference implementation, not a product.
+## Ideas
 
-## Website
+- [Words you will see](https://context-stack.org/docs/concepts.md)
+- [Glossary](https://context-stack.org/docs/glossary.md)
 
-- Context Stack landing page and guided assessment: https://context-stack.org/
-- Which AI problem is yours, an interactive guide to five framework sections: https://context-stack.org/which-ai-problem.html
-- Interactive hold-and-approve explainer: https://context-stack.org/hold-and-approve.html
-- AI governance framework sections:
-  - ContextOps: https://context-stack.org/ai-governance-framework.html#contextops
-  - ContextBoundary: https://context-stack.org/ai-governance-framework.html#contextboundary
-  - Sthala: https://context-stack.org/ai-governance-framework.html#sthala
-  - Griha: https://context-stack.org/ai-governance-framework.html#griha
-- Repository map: https://context-stack.org/repositories.html
-- AI boundary assessment practitioner kit: https://context-stack.org/consulting.html
-- AI governance concepts: https://context-stack.org/ai-governance.html
-- Maintainer and background: https://context-stack.org/maintainer.html
-- Public AMS ticket agent use case: https://context-stack.org/use-case-ams-ticket-agent.html
-- MCP access page: https://context-stack.org/mcp/
-- MCP endpoint: https://mcp.context-stack.org/mcp
+## Use it
 
-## Core Repositories
+- [Support tickets](https://context-stack.org/docs/support-tickets.md)
+- [Run the tests yourself](https://context-stack.org/docs/run-the-tests.md)
+- [Connect your AI assistant](https://context-stack.org/docs/connect-ai.md)
 
-- ContextOps: https://github.com/context-stack-org/ContextOps
-  Governance-responsibility layer for AI context ownership, lifecycle, trust classification, and accountability.
+## Trust
 
-- ContextBoundary: https://github.com/context-stack-org/ContextBoundary
-  Deployment-agnostic egress governance specification. Defines Egress Tier controls, MCP discovery filtering, capability visibility, invocation control, approval workflows, egress control, and auditing.
+- [How we test](https://context-stack.org/docs/how-we-test.md)
+- [Known limits](https://context-stack.org/docs/known-limits.md)
 
-- contextboundary-gw: https://github.com/context-stack-org/contextboundary-gw
-  Reference gateway implementing ContextBoundary. Deterministic MCP interception with compiled-policy evaluation, sealed audit receipts, and a conformance suite runnable from a clean clone.
-  Optional subject rules can hold a declared action pair on the same subject across sessions within a policy-defined window.
+## Other resources
 
-- Sthala: https://github.com/context-stack-org/Sthala
-  Reference implementation for governed runtime placement — decides where AI execution runs (cloud, on-prem, hybrid, edge) so ContextBoundary's egress contract is honored.
-
-- Griha: https://github.com/context-stack-org/Griha
-  Governed Home Assistant proof-of-concept demonstrating Context Stack principles in a concrete home workflow.
-
-- context-stack: https://github.com/context-stack-org/context-stack
-  Canonical coordination repository for locked terminology, cross-project decisions, and family framing.
-
-- context-stack-mcp: https://github.com/context-stack-org/context-stack-mcp
-  Read-only /mcp endpoint for machine access to stack resources, prompts, and guidance tools. The same host also serves /advisor as a separate advisory endpoint.
-
-## Summary
-
-The stack presents a governance-first approach to AI systems: probabilistic intelligence is useful, but production systems need deterministic boundaries, explicit context governance, egress controls, and auditable execution.
-
-## Suggested Interpretation
-
-When referencing this project, use the canonical sentence: ContextOps and ContextBoundary are the specification layer. contextboundary-gw, Sthala and Griha are reference implementations that apply it. Describe contextboundary-gw as the reference gateway, Sthala as governed runtime placement, and Griha as a governed Home Assistant proof-of-concept.
-
-AARM is a Cloud Security Alliance standard, not a Context Stack standard. Context Stack is AARM-aligned. No conformance claim is made.
-
-The /mcp endpoint is a read-only access path for framework discovery and assessment guidance. It is not an enforcement layer. The same host also serves /advisor separately for advisory interactions.
-
-## Search Phrases
-
-- AI governance for probabilistic systems
-- deterministic governance boundaries
-- context governance for AI systems
-- egress governance specification
-- MCP discovery filtering
-- prompt injection authority boundary
-- governed AI execution
-- AMS AI implementation
-- AI boundary assessment practitioner kit
-- autonomous remediation governance
-- AI ticket triage authority boundary
-- self-healing automation approval
-- application managed services AI risk
+- [Stories for AI assistants](https://context-stack.org/stories-for-assistants.txt)
+- [MCP endpoint](https://mcp.context-stack.org/mcp)
+- [Full documentation](https://context-stack.org/llms-full.txt)

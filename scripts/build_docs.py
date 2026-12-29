@@ -1,0 +1,360 @@
+"""Build the documentation pages and their Markdown from the same sources."""
+import argparse
+from hashlib import sha256
+from html import escape
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+from urllib.parse import quote
+
+from markdown_it import MarkdownIt
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / ".github/docs-source"
+SITE = "https://context-stack.org"
+MCP = "https://mcp.context-stack.org/mcp"
+TODAY = "2026-12-29"
+PAGES = [
+    ("Start here", "what-is-context-stack", "What is Context Stack", "page-what-is.md"),
+    ("Start here", "every-team", "Every team has its own AI", "page-every-team.md"),
+    ("Start here", "plan-a-trial", "Plan a safe AI trial", "page-consulting.md"),
+    ("Ideas", "concepts", "Words you will see", "page-concepts.md"),
+    ("Ideas", "glossary", "Glossary", "glossary.json"),
+    ("Use it", "support-tickets", "Support tickets", "page-ams.md"),
+    ("Use it", "run-the-tests", "Run the tests yourself", "run-the-tests.md"),
+    ("Use it", "connect-ai", "Connect your AI assistant", "page-connect-ai.md"),
+    ("Trust", "how-we-test", "How we test", "how-we-test.md"),
+    ("Trust", "known-limits", "Known limits", "page-known-limits.md"),
+]
+REPOS = ("ContextOps", "ContextBoundary", "contextboundary-gw", "Sthala", "Griha")
+REDIRECTS = {
+    "consulting": "plan-a-trial",
+    "ai-governance": "concepts",
+    "use-case-ams-ticket-agent": "support-tickets",
+    "how-we-test": "how-we-test",
+}
+CLAIMS = (
+    "AARM is a Cloud Security Alliance standard, not a Context Stack standard.",
+    "Context Stack is AARM-aligned. No conformance claim is made.",
+    "Not listed on the CSA Builder Registry.",
+    "No independent conformance review has been undertaken.",
+    "Griha is a reference implementation, not a product.",
+)
+MARKDOWN = MarkdownIt("commonmark").enable("table")
+COMPACT = re.compile(r"[^a-z0-9]+")
+
+
+def read(path):
+    return path.read_text(encoding="utf-8-sig")
+
+
+def anchor(text):
+    return COMPACT.sub("-", text.casefold()).strip("-")
+
+
+def link(label, href, css=""):
+    return f'<a{css} href="{escape(href, quote=True)}">{escape(label)}</a>'
+
+
+def groups():
+    entries = {}
+    for group, slug, label, _ in PAGES:
+        entries.setdefault(group, []).append((label, "/docs/" + slug))
+    entries["Start here"].append(("See a step being held", "/hold-and-approve.html"))
+    entries["Reference"] = [(name, f"https://github.com/context-stack-org/{name}") for name in REPOS]
+    return entries
+
+
+def glossary_md(glossary):
+    lines = ["# Glossary", "", glossary["title"]]
+    for term in glossary["terms"]:
+        lines += ["", "## " + term["word"], "", term["meaning"]]
+        for key, label in (("technical_name", "Technical name"), ("shop_floor", "Shop-floor name")):
+            if term[key] and term[key].casefold() != term["word"].casefold():
+                lines += ["", f"**{label}:** {term[key]}"]
+        if term["also_called"]:
+            lines += ["", "**Also called:** " + ", ".join(term["also_called"])]
+        if term["limit"]:
+            lines += ["", term["limit"]]
+        lines += ["", f'[Read more]({term["read_more"]})']
+    return "\n".join(lines) + "\n"
+
+
+def index_md():
+    lines = ["# Docs"]
+    for group, entries in groups().items():
+        lines += ["", "## " + group, "", *(f"- [{label}]({href})" for label, href in entries)]
+    return "\n".join(lines) + "\n"
+
+
+def receipt_md():
+    """The visible words and values of the previous live receipt panel."""
+    return """What the agent asked for
+
+Invoke `apply-change` as `agent:run-l1`
+
+deterministic check
+
+What the gateway decided
+
+**approve** rule R3 · tier_escalation
+
+Held, not executed. Requires `role:run-lead-apac` to approve before anything runs.
+
+Sealed, and checkable by a stranger
+
+**policy** 8ec5c23a…502c7188
+
+**event** 66a14a25…afc4c5a8
+
+**hash_alg** sha-256
+
+Produced locally from the reference gateway's AMS example — ephemeral test keys, example policy. Alter the agent signature, any payload field, the hash chain or the gateway seal and each fails with a different named code. Verify it yourself, from a clean clone of the reference gateway:
+
+`node audit/verify-receipt.mjs examples/ams-ticket-change/receipts/sample-receipt.json --public-keys examples/ams-ticket-change/receipts/sample-public-keys.json` It prints `valid: true`, `code: intact`, `event_count: 3`."""
+
+
+def prepare(raw):
+    eyebrow = ""
+    if raw.startswith("[EYEBROW] "):
+        first, raw = raw.split("\n", 1)
+        eyebrow = first.removeprefix("[EYEBROW] ")
+        raw = raw.lstrip("\n")
+    raw = re.sub(r"\[(?:LINK|BUTTON)\] (.*?) (?:->|→) (\S+)", r"[\1](\2)", raw)
+    raw = re.sub(r"(?m)^\[CALLOUT\] (.*)$", r"> \1", raw)
+    raw = raw.replace("[CLAIM LIMITS: five lines, unchanged]",
+                      "## Claim limits\n\n" + "\n".join("- " + phrase for phrase in CLAIMS))
+    raw = re.sub(r"\[RECORD BLOCK — keep exact\].*?\[END RECORD BLOCK\]", lambda _: receipt_md(), raw, flags=re.S)
+    if eyebrow:
+        heading, body = raw.split("\n", 1)
+        raw = f"{heading}\n\n{eyebrow}\n\n{body.lstrip()}"
+    return raw.strip() + "\n"
+
+
+class Words(HTMLParser):
+    def __init__(self, markup):
+        super().__init__()
+        self.words = []
+        self.feed(markup)
+
+    def handle_data(self, data):
+        self.words.append(data)
+
+    def text(self):
+        return " ".join(" ".join(self.words).split())
+
+
+def render(markdown, path):
+    tokens = MARKDOWN.parse(markdown)
+    toc = []
+    seen = set()
+    for index, token in enumerate(tokens):
+        if token.type == "heading_open" and token.tag in ("h2", "h3"):
+            title = tokens[index + 1].content
+            heading_id = anchor(title)
+            assert heading_id and heading_id not in seen, (path, title)
+            seen.add(heading_id)
+            token.attrSet("id", heading_id)
+            toc.append((heading_id, title))
+        if token.children:
+            for child in token.children:
+                url = child.attrGet("href")
+                if url and url.startswith(SITE + "/"):
+                    child.attrSet("href", url.removeprefix(SITE))
+    html = MARKDOWN.renderer.render(tokens, MARKDOWN.options, {})
+    if path == "every-team":
+        html = html.replace('<a href="/hold-and-approve.html">See a step being held</a>',
+                            '<a class="docs-button" href="/hold-and-approve.html">See a step being held</a>',1)
+    if path == "support-tickets":
+        protected = read(SOURCE / "ams-record.html")
+        ordinary = MARKDOWN.render(receipt_md())
+        assert Words(protected).text() == Words(ordinary).text(), "Receipt text differs"
+        assert html.count(ordinary) == 1
+        html = html.replace(ordinary, f'<div id="receipt-example">\n{protected}</div>\n')
+    if path in ("concepts", "plan-a-trial"):
+        html = html.replace('<h2 id="claim-limits">', '<span id="standards-constraints"></span><span id="claim-ceiling"></span><h2 id="claim-limits">')
+    assert Words(html).text() == Words(MARKDOWN.render(markdown)).text(), path
+    return re.sub(r"<table>(.*?)</table>", r'<div class="docs-table" tabindex="0" role="region" aria-label="Table"><table>\1</table></div>', html, flags=re.S), toc
+
+
+def navigation(current):
+    return "".join(
+        f'<section><h2>{escape(group)}</h2><ul>' + "".join(
+            '<li data-page-link>' + link(label, href, ' aria-current="page"' if current == href else "") + "</li>"
+            for label, href in entries
+        ) + "</ul></section>"
+        for group, entries in groups().items()
+    )
+
+
+def page_html(slug, group, markdown, glossary, header, footer):
+    uri = "/docs/" + slug if slug != "index" else "/docs/"
+    md_path = "/docs/" + slug + ".md"
+    title = markdown.splitlines()[0].removeprefix("# ")
+    date = "2026-12-28" if slug == "how-we-test" else glossary["updated"] if slug == "glossary" else TODAY
+    description = next((line for line in markdown.splitlines()[1:] if line and not line.startswith("#")), "Context Stack documentation.")
+    description = Words(MARKDOWN.render(description)).text()
+    article, toc = render(markdown, slug)
+    schema = {"@context": "https://schema.org", "@type": "TechArticle", "headline": title,
+              "description": description, "url": SITE + uri, "dateModified": date,
+              "publisher": {"@type": "Organization", "name": "Context Stack", "url": SITE}}
+    if slug == "glossary":
+        schema["@type"] = "DefinedTermSet"
+        schema["name"] = title
+        schema["hasDefinedTerm"] = [
+            {"@type": "DefinedTerm", "name": term["word"], "description": term["meaning"],
+             "url": SITE + uri + "#" + anchor(term["word"]),
+             "alternateName": list(dict.fromkeys(filter(None, [term["technical_name"], term["shop_floor"], *term["also_called"]])))}
+            for term in glossary["terms"]
+        ]
+    structured = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
+    links = navigation(uri)
+    nav = f'<label>Find a page<input type="search" class="docs-search" placeholder="Find a page" disabled></label><p class="docs-search-status" role="status"></p>{links}'
+    toc_html = "".join("<li>" + link(text, "#" + key) + "</li>" for key, text in toc)
+    page_actions = [
+        '<button type="button" data-copy-page hidden>Copy page</button>',
+        link("View as text", md_path),
+        '<button type="button" data-copy-mcp hidden>Copy MCP address</button>',
+    ]
+    install_config = json.dumps({"name": "context-stack", "type": "http", "url": MCP})
+    page_actions.append(link("Add to VS Code", "vscode:mcp/install?" + quote(install_config, safe="")))
+    before = []
+    index = next((i for i, row in enumerate(PAGES) if row[1] == slug), -1)
+    for i, prefix in ((index - 1, "Previous"), (index + 1, "Next")):
+        if 0 <= i < len(PAGES):
+            _, dest, text, _ = PAGES[i]
+            before.append('<a href="/docs/' + dest + '"><small>' + prefix + "</small>" + escape(text) + "</a>")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)} | Context Stack</title>
+<meta name="description" content="{escape(description, quote=True)}">
+<link rel="canonical" href="{SITE}{uri}">
+<link rel="alternate" type="text/markdown" href="{md_path}">
+<link rel="help" type="text/plain" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css?v=efdcc8180809">
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{structured}</script>
+<script defer src="/assets/docs.js"></script>
+</head>
+<body class="editorial docs-page">
+<a class="docs-skip" href="#docs-content">Skip to content</a>
+{header}
+<div class="docs-layout">
+  <nav class="docs-sidebar" aria-label="Docs pages"><a class="docs-index" href="/docs/">Docs</a>{nav}</nav>
+  <details class="docs-mobile"><summary>Docs pages</summary><nav aria-label="Docs pages">{nav}</nav></details>
+  <main class="docs-paper" id="docs-content">
+    <nav class="docs-toc" aria-label="On this page">
+      <h2>On this page</h2><ul>{toc_html}</ul>
+    </nav>
+    <div class="docs-reading" data-markdown="{md_path}" data-mcp="{MCP}">
+      <div class="docs-meta">{escape(group)} <span>Last updated <time datetime="{date}">{date}</time></span></div>
+      <details class="docs-actions"><summary>Page actions</summary><div>{''.join(page_actions)}</div></details>
+      <p class="docs-status" role="status"></p>
+      <article>{article}</article>
+      <nav class="docs-pagination" aria-label="Previous and next pages">{''.join(before)}</nav>
+    </div>
+  </main>
+</div>
+{footer}
+</body>
+</html>
+""", date
+
+
+def redirect_page(slug):
+    target = "/docs/" + slug
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0;url={target}">
+<link rel="canonical" href="{SITE}{target}">
+<title>Page moved | Context Stack</title>
+</head>
+<body><main><h1>Page moved</h1><p><a href="{target}">Open the documentation page</a></p></main></body>
+</html>
+"""
+
+
+def main(check):
+    index = read(ROOT / "index.html")
+    header = re.search(r'<header class="site-header">.*?</header>', index, re.S)[0]
+    footer = re.search(r'<footer class="site-footer">.*?</footer>', index, re.S)[0]
+    glossary = json.loads(read(SOURCE / "glossary.json"))
+    assert len(glossary["terms"]) == 18
+    output = {}
+    headers = []
+    all_md = []
+    llms = ["# Context Stack", "", "> Open-source documentation for keeping AI agents within limits.",
+            "", "dateModified: " + TODAY, "", *CLAIMS]
+    dates = {}
+    section = None
+    for group, slug, label, filename in [("Documentation", "index", "Docs", ""), *PAGES]:
+        source = glossary_md(glossary) if slug == "glossary" else index_md() if slug == "index" else read(SOURCE / filename)
+        markdown = prepare(source)
+        html, date = page_html(slug, group, markdown, glossary, header, footer)
+        output["docs/" + slug + ".html"] = html
+        output["docs/" + slug + ".md"] = markdown
+        uri = "/docs/" if slug == "index" else "/docs/" + slug
+        md = "/docs/" + slug + ".md"
+        link_headers = f'  Link: <{md}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"'
+        headers += [uri, link_headers, "", md, "  Content-Type: text/markdown; charset=utf-8", ""]
+        dates[uri] = date
+        all_md.append((uri, markdown))
+        if group != section:
+            llms += ["", "## " + group, ""]
+            section = group
+        llms.append(f"- [{label}]({SITE}{md})")
+    llms += ["", "## Other resources", "", f"- [Stories for AI assistants]({SITE}/stories-for-assistants.txt)",
+             f"- [MCP endpoint]({MCP})", f"- [Full documentation]({SITE}/llms-full.txt)"]
+    output["llms.txt"] = "\n".join(llms) + "\n"
+    output["llms-full.txt"] = "\n\n---\n\n".join(
+        re.sub(r"\]\((/[^)]+)\)", lambda match: "](" + SITE + match[1] + ")", markdown.strip())
+        for _, markdown in all_md
+    ) + "\n"
+    output["_redirects"] = "".join(f"/{old}{ext} /docs/{new} 301\n" for old, new in REDIRECTS.items() for ext in ("", ".html"))
+    for old, new in REDIRECTS.items():
+        output[old + ".html"] = redirect_page(new)
+    skill = (SOURCE / "SKILL.md").read_bytes()
+    frontmatter = skill.decode("utf-8-sig").split("---", 2)[1]
+    desc = re.search(r"(?m)^description: (.+)$", frontmatter)[1]
+    skill_url = "/.well-known/agent-skills/context-stack/SKILL.md"
+    output[skill_url.lstrip("/")] = skill
+    output[".well-known/agent-skills/index.json"] = json.dumps(
+        {"$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json", "skills": [
+            {"name": "context-stack", "type": "skill-md", "description": desc, "url": skill_url,
+             "digest": "sha256:" + sha256(skill).hexdigest()}
+        ]}, indent=2, ensure_ascii=False) + "\n"
+    headers += [skill_url, "  Content-Type: text/markdown; charset=utf-8", ""]
+    output["_headers"] = "\n".join(headers)
+    sitemap = read(SOURCE / "sitemap-base.xml")
+    for old in REDIRECTS:
+        sitemap, changed = re.subn(r"  <url>\n    <loc>" + re.escape(SITE + "/" + old + ".html") + r"</loc>.*?  </url>\n", "", sitemap, flags=re.S)
+        assert changed == 1, old
+    entries = "".join(f"  <url>\n    <loc>{SITE}{uri}</loc>\n    <lastmod>{date}</lastmod>\n  </url>\n" for uri, date in dates.items())
+    output["sitemap.xml"] = sitemap.replace("</urlset>", entries + "</urlset>")
+    stale = []
+    for name, value in output.items():
+        path = ROOT / name
+        data = value.encode("utf-8") if isinstance(value, str) else value
+        if check:
+            if not path.is_file() or path.read_bytes().replace(b"\r\n", b"\n") != data.replace(b"\r\n", b"\n"):
+                stale.append(name)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+    if stale:
+        raise SystemExit("Rebuild these docs outputs: " + ", ".join(stale))
+    print(f"{len(dates)} page pairs match their sources, including rendered body text.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    main(parser.parse_args().check)

@@ -16,5 +16,52 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install the docs builder
+        run: python3 -m pip install -r scripts/docs-requirements.txt
+      - name: Check HTML and Markdown output
+        run: python3 scripts/build_docs.py --check
       - name: Verify the load-bearing claims
         run: python3 scripts/verify_site.py
+
+  stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: website
+      - uses: actions/checkout@v4
+        with:
+          repository: context-stack-org/context-stack
+          path: context-stack
+      - uses: actions/checkout@v4
+        with:
+          repository: context-stack-org/ContextBoundary
+          path: ContextBoundary
+      - uses: actions/checkout@v4
+        with:
+          repository: context-stack-org/ContextOps
+          path: ContextOps
+      - uses: actions/checkout@v4
+        with:
+          repository: context-stack-org/contextboundary-gw
+          path: contextboundary-gw
+      - uses: actions/checkout@v4
+        with:
+          repository: context-stack-org/context-stack-mcp
+          path: context-stack-mcp
+      - uses: actions/checkout@v4
+        with:
+          repository: context-stack-org/Sthala
+          path: Sthala
+      - uses: actions/checkout@v4
+        with:
+          repository: context-stack-org/Griha
+          path: Griha
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PyYAML
+        run: python3 -m pip install pyyaml
+      - name: Verify the stack against this website revision
+        working-directory: context-stack
+        run: python3 scripts/verify_stack.py

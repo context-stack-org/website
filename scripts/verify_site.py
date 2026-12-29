@@ -40,11 +40,15 @@ CONSTRAINTS = [
 # Every surface that is required to carry all five, byte-identically.
 CONSTRAINT_SURFACES = [
     "index.html",
-    "ai-governance.html",
+    "docs/concepts.html",
     "ai-governance-framework.html",
-    "consulting.html",
+    "docs/plan-a-trial.html",
     "llms.txt",
     "README.md",
+    "docs/known-limits.html",
+    "docs/concepts.md",
+    "docs/plan-a-trial.md",
+    "docs/known-limits.md",
 ]
 for surface in CONSTRAINT_SURFACES:
     if not os.path.exists(surface):
@@ -68,7 +72,8 @@ FORBIDDEN = re.compile(
 for path in sorted(glob.glob("*.html")) + sorted(glob.glob("*/*.html")) + [
     "llms.txt",
     "README.md",
-]:
+    "llms-full.txt",
+] + sorted(glob.glob("docs/*.md")):
     if not os.path.exists(path):
         continue
     hits = FORBIDDEN.findall(read(path))
@@ -124,6 +129,8 @@ try:
             rel = "index.html"
         if rel.endswith("/"):
             rel = rel + "index.html"
+        if re.fullmatch(r"docs/[a-z-]+", rel):
+            rel += ".html"
         if not os.path.exists(rel):
             dangling.append(loc)
     check("G6 every sitemap URL resolves to a file", not dangling,
@@ -135,6 +142,20 @@ except ET.ParseError as exc:
 llms = read("llms.txt")
 check("G7 llms.txt has a dateModified",
       bool(re.search(r"^dateModified:\s*\d{4}-\d{2}-\d{2}\s*$", llms, re.MULTILINE)))
+
+# --- G8: moved page compatibility and discovery -----------------------------
+redirects = read("_redirects")
+for old, new in {
+    "consulting": "plan-a-trial",
+    "ai-governance": "concepts",
+    "use-case-ams-ticket-agent": "support-tickets",
+    "how-we-test": "how-we-test",
+}.items():
+    destination = f"/docs/{new}"
+    check("G8 both forms of " + old + " redirect", all(
+        f"/{old}{extension} {destination} 301" in redirects.splitlines()
+        for extension in ("", ".html")
+    ) and f'url={destination}"' in read(old + ".html"))
 
 print()
 print("%d passed, %d failed" % (len(PASS), len(FAIL)))

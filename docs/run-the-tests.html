@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the tests yourself | Context Stack</title>
+<meta name="description" content="You need Git and Node.js 22.19 or later. The two values below are for local tests only. They are not real keys.">
+<link rel="canonical" href="https://context-stack.org/docs/run-the-tests">
+<link rel="alternate" type="text/markdown" href="/docs/run-the-tests.md">
+<link rel="help" type="text/plain" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css?v=efdcc8180809">
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Run the tests yourself", "description": "You need Git and Node.js 22.19 or later. The two values below are for local tests only. They are not real keys.", "url": "https://context-stack.org/docs/run-the-tests", "dateModified": "2026-12-29", "publisher": {"@type": "Organization", "name": "Context Stack", "url": "https://context-stack.org"}}</script>
+<script defer src="/assets/docs.js"></script>
+</head>
+<body class="editorial docs-page">
+<a class="docs-skip" href="#docs-content">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" alt="">Context Stack</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/ai-governance-framework.html">Framework</a>
+    <a href="/#assessment">Assessment</a>
+    <a href="/#stack">Stack</a>
+    <a href="/docs/plan-a-trial">Consulting</a>
+    <a href="/docs/" target="_blank" rel="noopener">Docs</a>
+    <a class="nav-emphasis" href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<div class="docs-layout">
+  <nav class="docs-sidebar" aria-label="Docs pages"><a class="docs-index" href="/docs/">Docs</a><label>Find a page<input type="search" class="docs-search" placeholder="Find a page" disabled></label><p class="docs-search-status" role="status"></p><section><h2>Start here</h2><ul><li data-page-link><a href="/docs/what-is-context-stack">What is Context Stack</a></li><li data-page-link><a href="/docs/every-team">Every team has its own AI</a></li><li data-page-link><a href="/docs/plan-a-trial">Plan a safe AI trial</a></li><li data-page-link><a href="/hold-and-approve.html">See a step being held</a></li></ul></section><section><h2>Ideas</h2><ul><li data-page-link><a href="/docs/concepts">Words you will see</a></li><li data-page-link><a href="/docs/glossary">Glossary</a></li></ul></section><section><h2>Use it</h2><ul><li data-page-link><a href="/docs/support-tickets">Support tickets</a></li><li data-page-link><a aria-current="page" href="/docs/run-the-tests">Run the tests yourself</a></li><li data-page-link><a href="/docs/connect-ai">Connect your AI assistant</a></li></ul></section><section><h2>Trust</h2><ul><li data-page-link><a href="/docs/how-we-test">How we test</a></li><li data-page-link><a href="/docs/known-limits">Known limits</a></li></ul></section><section><h2>Reference</h2><ul><li data-page-link><a href="https://github.com/context-stack-org/ContextOps">ContextOps</a></li><li data-page-link><a href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></li><li data-page-link><a href="https://github.com/context-stack-org/contextboundary-gw">contextboundary-gw</a></li><li data-page-link><a href="https://github.com/context-stack-org/Sthala">Sthala</a></li><li data-page-link><a href="https://github.com/context-stack-org/Griha">Griha</a></li></ul></section></nav>
+  <details class="docs-mobile"><summary>Docs pages</summary><nav aria-label="Docs pages"><label>Find a page<input type="search" class="docs-search" placeholder="Find a page" disabled></label><p class="docs-search-status" role="status"></p><section><h2>Start here</h2><ul><li data-page-link><a href="/docs/what-is-context-stack">What is Context Stack</a></li><li data-page-link><a href="/docs/every-team">Every team has its own AI</a></li><li data-page-link><a href="/docs/plan-a-trial">Plan a safe AI trial</a></li><li data-page-link><a href="/hold-and-approve.html">See a step being held</a></li></ul></section><section><h2>Ideas</h2><ul><li data-page-link><a href="/docs/concepts">Words you will see</a></li><li data-page-link><a href="/docs/glossary">Glossary</a></li></ul></section><section><h2>Use it</h2><ul><li data-page-link><a href="/docs/support-tickets">Support tickets</a></li><li data-page-link><a aria-current="page" href="/docs/run-the-tests">Run the tests yourself</a></li><li data-page-link><a href="/docs/connect-ai">Connect your AI assistant</a></li></ul></section><section><h2>Trust</h2><ul><li data-page-link><a href="/docs/how-we-test">How we test</a></li><li data-page-link><a href="/docs/known-limits">Known limits</a></li></ul></section><section><h2>Reference</h2><ul><li data-page-link><a href="https://github.com/context-stack-org/ContextOps">ContextOps</a></li><li data-page-link><a href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></li><li data-page-link><a href="https://github.com/context-stack-org/contextboundary-gw">contextboundary-gw</a></li><li data-page-link><a href="https://github.com/context-stack-org/Sthala">Sthala</a></li><li data-page-link><a href="https://github.com/context-stack-org/Griha">Griha</a></li></ul></section></nav></details>
+  <main class="docs-paper" id="docs-content">
+    <nav class="docs-toc" aria-label="On this page">
+      <h2>On this page</h2><ul><li><a href="#get-the-gateway">Get the gateway</a></li><li><a href="#set-two-test-values">Set two test values</a></li><li><a href="#run-the-131-tests">Run the 131 tests</a></li></ul>
+    </nav>
+    <div class="docs-reading" data-markdown="/docs/run-the-tests.md" data-mcp="https://mcp.context-stack.org/mcp">
+      <div class="docs-meta">Use it <span>Last updated <time datetime="2026-12-29">2026-12-29</time></span></div>
+      <details class="docs-actions"><summary>Page actions</summary><div><button type="button" data-copy-page hidden>Copy page</button><a href="/docs/run-the-tests.md">View as text</a><button type="button" data-copy-mcp hidden>Copy MCP address</button><a href="vscode:mcp/install?%7B%22name%22%3A%20%22context-stack%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fmcp.context-stack.org%2Fmcp%22%7D">Add to VS Code</a></div></details>
+      <p class="docs-status" role="status"></p>
+      <article><h1>Run the tests yourself</h1>
+<p>You need Git and Node.js 22.19 or later. The two values below are for local tests only. They are not real keys.</p>
+<h2 id="get-the-gateway">Get the gateway</h2>
+<pre><code>git clone https://github.com/context-stack-org/contextboundary-gw.git
+cd contextboundary-gw
+npm ci
+</code></pre>
+<h2 id="set-two-test-values">Set two test values</h2>
+<p>On Windows (PowerShell):</p>
+<pre><code>$env:TEST_AUDIT_SEAL_KEY = 'local-test-value'
+$env:TEST_INTENT_ENVELOPE_BOOTSTRAP_KEY = 'local-owner-bootstrap-value'
+</code></pre>
+<p>On Mac or Linux:</p>
+<pre><code>export TEST_AUDIT_SEAL_KEY='local-test-value'
+export TEST_INTENT_ENVELOPE_BOOTSTRAP_KEY='local-owner-bootstrap-value'
+</code></pre>
+<h2 id="run-the-131-tests">Run the 131 tests</h2>
+<pre><code>npm run test:conformance
+npm run test:approvals
+npm run test:subject-rules
+</code></pre>
+<div class="docs-table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th style="text-align:right">Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test:conformance</code></td>
+<td style="text-align:right">83</td>
+</tr>
+<tr>
+<td><code>test:approvals</code></td>
+<td style="text-align:right">18</td>
+</tr>
+<tr>
+<td><code>test:subject-rules</code></td>
+<td style="text-align:right">30</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+      <nav class="docs-pagination" aria-label="Previous and next pages"><a href="/docs/support-tickets"><small>Previous</small>Support tickets</a><a href="/docs/connect-ai"><small>Next</small>Connect your AI assistant</a></nav>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/how-we-test.html">How we test</a>
+      <a href="/#framework">Framework</a>
+      <a href="/ai-governance-framework.html">Guide</a>
+      <a href="/#assessment">Assessment</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/repositories.html">Repositories</a>
+      <a href="/consulting.html">Consulting</a>
+      <a href="/ai-governance.html">Concepts</a>
+      <a href="/maintainer.html">Maintainer</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "context-stack",
+      "type": "skill-md",
+      "description": "Use when someone plans or reviews an AI agent that can change things (reset passwords, change records, pay, send messages) and needs to decide what it may do alone, what must wait for a person, and what is never allowed. Also use for questions about Context Stack, ContextOps, ContextBoundary, contextboundary-gw, Sthala or Griha.",
+      "url": "/.well-known/agent-skills/context-stack/SKILL.md",
+      "digest": "sha256:219f53f0dd2c3e575369a4a190588b09082dffe10cec068301ae5dc1fca72b07"
+    }
+  ]
+}
