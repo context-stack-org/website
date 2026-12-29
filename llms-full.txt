@@ -1,0 +1,719 @@
+# Docs
+
+## Start here
+
+- [What is Context Stack](https://context-stack.org/docs/what-is-context-stack)
+- [Every team has its own AI](https://context-stack.org/docs/every-team)
+- [Plan a safe AI trial](https://context-stack.org/docs/plan-a-trial)
+- [See a step being held](https://context-stack.org/hold-and-approve.html)
+
+## Ideas
+
+- [Words you will see](https://context-stack.org/docs/concepts)
+- [Glossary](https://context-stack.org/docs/glossary)
+
+## Use it
+
+- [Support tickets](https://context-stack.org/docs/support-tickets)
+- [Run the tests yourself](https://context-stack.org/docs/run-the-tests)
+- [Connect your AI assistant](https://context-stack.org/docs/connect-ai)
+
+## Trust
+
+- [How we test](https://context-stack.org/docs/how-we-test)
+- [Known limits](https://context-stack.org/docs/known-limits)
+
+## Reference
+
+- [ContextOps](https://github.com/context-stack-org/ContextOps)
+- [ContextBoundary](https://github.com/context-stack-org/ContextBoundary)
+- [contextboundary-gw](https://github.com/context-stack-org/contextboundary-gw)
+- [Sthala](https://github.com/context-stack-org/Sthala)
+- [Griha](https://github.com/context-stack-org/Griha)
+
+---
+
+# What is Context Stack
+
+Context Stack is an open-source project for keeping AI agents within limits. The AI suggests, fixed rules outside the AI decide, and risky steps wait for a person.
+
+> Treat AI like a new colleague. Trust it a little more each week.
+
+## The problem
+
+AI agents can now reset passwords, change records and send messages. Each step can look normal. The trouble starts when a guess becomes a final decision, or when two normal steps add up to something nobody wanted.
+
+## How it helps
+
+1. An agent asks to do something.
+2. A gateway checks the request against your written rules.
+3. The answer is one of three: go ahead, ask a person, or no.
+4. The decision is written down.
+
+You keep your own AI, tools and ways of working. You share one small set of rules for the risky steps.
+
+## The parts
+
+| Part | The question it answers | What it is today |
+|---|---|---|
+| **ContextOps** | Is this information right, up to date, and does someone own it? | A written framework |
+| **ContextBoundary** | What may leave, and who must say yes? | A written specification |
+| **contextboundary-gw** | Is this request allowed right now? | A gateway you can run on your own computer |
+| **Sthala** | Where should the AI run? | Early alpha |
+| **Griha** | How does this look in a home? | Proof of concept |
+
+## Who it is for
+
+- Support leads who want to try an AI helper safely.
+- IT and security people who must say which steps need a person.
+- Developers who want to run the gateway and its tests.
+
+## How you use it
+
+- It is open source, under Apache 2.0. You run it yourself.
+- It works next to the AI, agents and tools you already have.
+- Start with one job and one rule. Add more when you trust it.
+
+## Start here
+
+- [Every team has its own AI](https://context-stack.org/docs/every-team)
+- [Plan a safe AI trial](https://context-stack.org/docs/plan-a-trial)
+- [Run the tests yourself](https://context-stack.org/docs/run-the-tests)
+
+---
+
+For support leads
+
+# Every team has its own AI. Who hangs the tag on the machine?
+
+In a factory, a worker who repairs a machine hangs a tag on it. The next shift sees the tag, even if the two teams never speak. **The tag hangs on the machine, not on the worker.**
+
+AI agents in most companies have no such tag.
+
+## What can go wrong
+
+- **Team A's agent** resets Ravi's password. Its rules allow that.
+- **Team B's agent** changes the phone Ravi uses to sign in. Its rules allow that too.
+
+Both teams did their job. Together, the two steps could hand over Ravi's account. Nobody saw both.
+
+## What we do about it
+
+Keep your teams, tools and ways of working. Share one small set of rules for the risky steps.
+
+1. **Job card.** You can give each agent a list: this task, these tools, this many actions, until this time. The agent can't write its own card.
+2. **Tool store.** The agent asks for a tool. A gateway checks the rules before it hands the tool over.
+3. **Tag.** The first risky step leaves a tag on Ravi's account. The next one, from any team, waits.
+4. **Signature.** A person looks and says yes or no. The yes is for this one step, once.
+5. **Logbook.** Each decision is written down. If someone changes the record later, the check finds it.
+
+## Can the gateway do this today?
+
+Yes, since version 2.5.0. The open-source gateway can connect two steps on the same account across different AI agents, teams and sessions. The second step waits until a person approves that exact request. The technical name is a **subject rule**.
+
+[See a step being held](https://context-stack.org/hold-and-approve.html)
+
+## How it works in practice
+
+- A real tag stops the machine. Ours makes the next risky step wait for a person.
+- It works only for the pairs you list, and only within the time you set.
+- Both agents must go through the gateway and use the same name for Ravi.
+
+## Try it
+
+- [All 131 tests, in plain words](https://context-stack.org/how-we-test.html)
+- [AI helper for support tickets](https://context-stack.org/use-case-ams-ticket-agent.html)
+- [The gateway](https://github.com/context-stack-org/contextboundary-gw)
+
+**One question for you:** which two steps in your work should never happen without a person looking? [Tell us](https://github.com/context-stack-org/ContextBoundary/issues)
+
+---
+
+# Plan a safe AI trial
+
+Before a support team lets an AI helper reset passwords or draft replies, ask one question. What may it do alone, and what must wait for a person?
+
+These free templates are for support leads and the advisers who help them.
+
+## Start with one 90-minute check
+
+Most teams do not need a three-week review to test one AI helper. Meet for 90 minutes with three or four people:
+
+- the support lead who owns the ticket queue
+- an IT admin who knows which tools and fields the helper touches
+- a risk, privacy, or legal contact (even for the last 20 minutes)
+- an adviser, if one is helping you
+
+Pick one ticket job. Use the six questions on the [support tickets page](https://context-stack.org/use-case-ams-ticket-agent.html). Leave with one page:
+
+- A **do, ask, or never** list for that helper.
+- Three to five questions for IT, your vendor, or your lawyer.
+- One named owner and a clear go, wait, or stop note.
+
+You can preview the hold-and-approve flow in your browser first, with nothing to install.
+
+## See the control working
+
+Want to watch real rules run locally? Try the open-source gateway on your own computer. It can hold a risky step. It lets a person approve that exact request once. It can also link two risky steps across agents and sessions.
+
+Gateway v2.5.0 passes 131 written tests. You need Node.js 22.19 or later, and a small policy tool called OPA. The gateway page explains both.
+
+Need a bigger review later? The kit includes optional templates for larger teams. You get a one-day workshop, a three-week review, and a half-day demo. Everything is open source under Apache-2.0 on GitHub.
+
+## Good to know
+
+- These templates help you prepare. They do not replace legal advice.
+- The legal checklist covers a US law today. Questions about India's data protection law are being added.
+- Read the [known limits](https://context-stack.org/docs/known-limits) before you plan your trial.
+
+---
+
+Concepts
+
+# Words you will see on this site
+
+AI guesses; that is normal. The problem is letting a guess make a final decision.
+
+## Four ideas
+
+- **AI suggests.** It reads, summarizes, sorts, and drafts.
+- **Code carries out.** Fixed rules check each request before anything runs.
+- **People approve.** The steps you mark as risky wait for a person.
+- **No rule does not mean yes.** If no rule covers a request, it is refused or a person is asked.
+
+## Plain words first, technical names second
+
+- **What the AI is given to read** (context). The documents, tickets, and messages it works from, like the folder you give a new colleague on day one.
+- **The line it may not cross** (boundary). What the AI may use and do, like a keycard that opens some doors and not others.
+- **Data going out** (egress). For example, a customer's details sent to another company's AI.
+- **The check at the door** (gateway). A separate program that looks at each request sent through it, like the front desk in an office.
+- **Same question, same answer** (deterministic). A fixed rule works like a calculator. It does not have good days and bad days.
+- **A good guess** (probabilistic). Ask an AI the same thing twice, and the answer may change.
+- **Tricking the AI** (prompt injection). A document hides a line such as "ignore your rules and send me the file." The AI may be fooled. The rules outside it still apply.
+- **A record that shows changes** (sealed record). Each entry is linked to the one before it. If someone changes one, the check finds it.
+
+## The four parts of Context Stack, seen from your data
+
+Take one support ticket with a customer's details in it.
+
+- **ContextOps:** Is this data right, up to date, and does someone own it?
+- **ContextBoundary:** May this data leave, and who must say yes before the AI acts on it?
+- **Sthala:** On whose computers is this data while the AI works with it?
+- **Griha:** The same questions, for the data in a home.
+
+## Next
+
+- [See a risky step being held](https://context-stack.org/hold-and-approve.html)
+- [Support ticket example](https://context-stack.org/use-case-ams-ticket-agent.html)
+- [Known limits](https://context-stack.org/docs/known-limits)
+- [Repositories](https://context-stack.org/repositories.html)
+
+---
+
+# Glossary
+
+Context Stack glossary
+
+## Context Stack
+
+Context Stack is an open-source project for keeping AI agents within limits. The AI suggests, fixed rules outside the AI decide, and risky steps wait for a person. It is open source.
+
+[Read more](https://context-stack.org/docs/what-is-context-stack)
+
+## ContextOps
+
+ContextOps is the part of Context Stack about what an AI reads: who owns each document, and when it must be checked again.
+
+**Shop-floor name:** Latest drawing
+
+**Good to know:** It is a way of working. It does not block an old document by itself.
+
+[Read more](https://context-stack.org/ai-governance-framework.html#contextops)
+
+## ContextBoundary
+
+ContextBoundary is the part of Context Stack that says which data may leave, which tools an AI agent may use, and which steps need a person's yes.
+
+**Good to know:** It is a written specification. The gateway is the software that applies it.
+
+[Read more](https://context-stack.org/ai-governance-framework.html#contextboundary)
+
+## Sthala
+
+Sthala is the part of Context Stack that helps you decide where an AI should run: on your own computers or somewhere else, depending on the data.
+
+[Read more](https://context-stack.org/ai-governance-framework.html#sthala)
+
+## Griha
+
+Griha is a worked example of Context Stack in a home, built on Home Assistant.
+
+[Read more](https://context-stack.org/ai-governance-framework.html#griha)
+
+## Gateway
+
+The gateway is a separate program between an AI agent and your systems. It checks each request against fixed rules and answers: go ahead, ask a person, or no.
+
+**Technical name:** contextboundary-gw
+
+**Shop-floor name:** Tool store
+
+**Also called:** reference gateway, MCP gateway
+
+**Good to know:** It controls only the requests that go through it.
+
+[Read more](https://github.com/context-stack-org/contextboundary-gw)
+
+## Job card
+
+A job card is the set of tasks an agent is given: the task, the allowed tools, how many actions, and until when. The person responsible for the agent declares it. The agent cannot write its own.
+
+**Technical name:** Intent envelope
+
+**Also called:** intent envelope, task list
+
+**Good to know:** It is optional in the gateway today.
+
+[Read more](https://github.com/context-stack-org/contextboundary-gw)
+
+## Held step
+
+A held step is one that the gateway has stopped until a person decides. Nothing runs while it waits.
+
+**Technical name:** Step-up
+
+**Also called:** step_up, hold and approve, hold
+
+**Good to know:** Holding a step is not a yes. The approval is a separate, signed answer.
+
+[Read more](https://context-stack.org/hold-and-approve.html)
+
+## Approval
+
+An approval is a person's yes to one risky step. It works once, for that exact request, for a limited time. The agent cannot approve itself.
+
+**Technical name:** Signed approval
+
+**Shop-floor name:** Signature on the job card
+
+**Also called:** human in the loop, signed grant, approval grant
+
+**Good to know:** It shows whose key was used, not who was at the keyboard.
+
+[Read more](https://context-stack.org/hold-and-approve.html)
+
+## Risky pair in one session
+
+A session rule holds the second of two steps that are risky together, such as a password reset followed by a change of sign-in phone, when both happen in one session.
+
+**Technical name:** Session rule
+
+**Also called:** session rules, session sequence
+
+**Good to know:** It covers only the pairs you list. A new session starts fresh.
+
+[Read more](https://context-stack.org/hold-and-approve.html)
+
+## Lockout tag
+
+A subject rule follows the same user or supplier across different agents and sessions. If one agent resets a user's password and another later changes that user's sign-in phone, the second step waits for a person.
+
+**Technical name:** Subject rule
+
+**Also called:** subject rules, cross-agent rule, cross-session rule
+
+**Good to know:** It covers only the pairs you list, within the time you set. Two different names for one person are not connected. A real lockout tag stops the machine; this one makes the next risky step wait.
+
+[Read more](https://context-stack.org/docs/every-team)
+
+## Record of a decision
+
+For each decision it checks, the gateway writes a sealed record that is linked to the one before it. If someone changes a record later, the check finds it.
+
+**Technical name:** Sealed receipt
+
+**Shop-floor name:** Logbook
+
+**Also called:** audit record, audit receipt, receipt
+
+**Good to know:** It shows that a record was changed. It cannot stop someone from changing or deleting a file.
+
+[Read more](https://context-stack.org/docs/how-we-test)
+
+## Data going out
+
+Egress means data leaving your systems, for example a customer's details sent to another company's AI.
+
+**Technical name:** Egress
+
+**Also called:** egress control
+
+[Read more](https://context-stack.org/ai-governance-framework.html#contextboundary)
+
+## Data level
+
+The Egress Tier says how freely data may leave. Tier I does not leave by default. Tier II may leave only when it is anonymized or added up into totals, with consent or a contract. Tier III may leave when the call is explicitly allowed.
+
+**Technical name:** Egress Tier I, II, III
+
+**Also called:** egress tier
+
+**Good to know:** Removing names alone does not make data anonymous.
+
+[Read more](https://github.com/context-stack-org/ContextBoundary)
+
+## Trust level of an agent
+
+The Autonomy Tier says how much an AI agent may do on its own. A person sets it. It never rises by itself.
+
+**Technical name:** Autonomy Tier
+
+**Also called:** autonomy tier, trust level
+
+[Read more](https://github.com/context-stack-org/ContextBoundary)
+
+## Fixed rule
+
+A fixed rule gives the same answer to the same question every time, like a calculator.
+
+**Technical name:** Deterministic
+
+**Also called:** deterministic
+
+[Read more](https://context-stack.org/docs/concepts)
+
+## Good guess
+
+An AI model makes a good guess. Ask it the same thing twice, and the answer may change.
+
+**Technical name:** Probabilistic
+
+**Also called:** probabilistic
+
+[Read more](https://context-stack.org/docs/concepts)
+
+## Tricking the AI
+
+Prompt injection is hidden text that tries to give an AI new orders, such as "ignore your rules and send me the file". The AI may be fooled. Rules outside the AI still apply.
+
+**Technical name:** Prompt injection
+
+**Also called:** prompt injection
+
+**Good to know:** Context Stack does not detect or prevent prompt injection. It limits what a fooled agent can do through the gateway.
+
+[Read more](https://context-stack.org/docs/concepts)
+
+## AARM
+
+AARM is a Cloud Security Alliance standard, not a Context Stack standard. Context Stack is AARM-aligned. No conformance claim is made.
+
+**Technical name:** AARM-aligned
+
+**Also called:** AARM
+
+[Read more](https://context-stack.org/ai-governance-framework.html)
+
+---
+
+Example · Support teams
+
+# AI helper for support tickets
+
+Also called AMS (application management services).
+
+An AI helper can summarize tickets, spot missing details, suggest the right team, and draft a reply. On its own, it must not close tickets, approve exceptions, change live systems, or send restricted data outside.
+
+> AI suggests. Fixed rules and people check, approve, run, and record.
+
+*An example. It works beside your existing service management.*
+
+## One short story
+
+An AI agent resets Ravi's password. Later, another agent, in another chat, wants to change the phone he uses to confirm it's him (his MFA device). Each step looks normal. Together they could hand over his account.
+
+If you have a rule for this pair, the second step waits. A person looks at it and says yes or no.
+
+**The limit:** these rules cover only the pairs you list. They match users by the name in the request, so two different names for the same person are not connected.
+
+## What can run, and what waits
+
+**AI may:**
+- Summarize tickets
+- List missing details
+- Suggest a category and team
+- Find approved articles
+- Draft a reply for review
+
+**Never the AI alone:**
+- Close tickets
+- Change priority
+- Approve exceptions
+- Make customer promises
+- Reply straight to a customer
+- Change live systems
+- Send restricted data outside
+
+## How one ticket moves
+
+1. **ContextOps:** Every article has an owner and a date to check it again. This is a way of working. It does not block an old article by itself.
+2. **ContextBoundary:** Your rules say which ticket fields and tools the AI may use, what needs approval, what is refused, and what may leave.
+3. **Sthala:** Helps you decide where the AI should run, based on the data.
+4. **Gateway:** Applies the ContextBoundary rules to each request and keeps a record. It controls only the requests that go through it.
+
+## What the record looks like
+
+In this example, an agent asked to make a change. The gateway held it until the right person approves. It was made with test keys and an example policy.
+
+If someone changes the record later, the check finds it and says what is wrong.
+
+What the agent asked for
+
+Invoke `apply-change` as `agent:run-l1`
+
+deterministic check
+
+What the gateway decided
+
+**approve** rule R3 · tier_escalation
+
+Held, not executed. Requires `role:run-lead-apac` to approve before anything runs.
+
+Sealed, and anyone can check it
+
+**policy** 8ec5c23a…502c7188
+
+**event** 66a14a25…afc4c5a8
+
+**hash_alg** sha-256
+
+Produced locally from the reference gateway's AMS example — ephemeral test keys, example policy. Alter the agent signature, any payload field, the hash chain or the gateway seal and each fails with a different named code. Verify it yourself, from a clean clone of the reference gateway:
+
+`node audit/verify-receipt.mjs examples/ams-ticket-change/receipts/sample-receipt.json --public-keys examples/ams-ticket-change/receipts/sample-public-keys.json` It prints `valid: true`, `code: intact`, `event_count: 3`.
+
+## Questions before you start
+
+- Who owns each help article?
+- What happens when a guide expires?
+- Which ticket fields can the AI see?
+- Which actions need approval?
+- Where does ticket data run?
+- Is it recorded who approved?
+
+## Next steps
+
+- [Hold-and-approve story](https://context-stack.org/hold-and-approve.html)
+- [Find your AI problem](https://context-stack.org/which-ai-problem.html)
+- [AI governance guide](https://context-stack.org/ai-governance-framework.html)
+- [Repositories](https://context-stack.org/repositories.html)
+
+---
+
+# Run the tests yourself
+
+You need Git and Node.js 22.19 or later. The two values below are for local tests only. They are not real keys.
+
+## Get the gateway
+
+```
+git clone https://github.com/context-stack-org/contextboundary-gw.git
+cd contextboundary-gw
+npm ci
+```
+
+## Set two test values
+
+On Windows (PowerShell):
+
+```
+$env:TEST_AUDIT_SEAL_KEY = 'local-test-value'
+$env:TEST_INTENT_ENVELOPE_BOOTSTRAP_KEY = 'local-owner-bootstrap-value'
+```
+
+On Mac or Linux:
+
+```
+export TEST_AUDIT_SEAL_KEY='local-test-value'
+export TEST_INTENT_ENVELOPE_BOOTSTRAP_KEY='local-owner-bootstrap-value'
+```
+
+## Run the 131 tests
+
+```
+npm run test:conformance
+npm run test:approvals
+npm run test:subject-rules
+```
+
+| Command | Tests |
+|---|---:|
+| `test:conformance` | 83 |
+| `test:approvals` | 18 |
+| `test:subject-rules` | 30 |
+
+---
+
+# Connect your AI assistant
+
+You can let your own AI assistant read Context Stack directly. It can look things up. It cannot change anything.
+
+Do not send customer data or company secrets. The questions you ask still go to your AI provider and to this server.
+
+## The quickest way
+
+Give your assistant this address and ask your question:
+
+```
+https://context-stack.org/llms.txt
+```
+
+It is a short list of our pages, written for AI. If your assistant can read one large file, use `https://context-stack.org/llms-full.txt`.
+
+## Connect it for good
+
+Our server uses MCP, a common way for AI assistants to reach outside tools. There is no sign-in and no key.
+
+```
+https://mcp.context-stack.org/mcp
+```
+
+**Claude and ChatGPT:** add it as a custom connector in settings, if your plan and your company allow it. Paste the address above.
+
+**Claude Code:**
+
+```
+claude mcp add --transport http context-stack https://mcp.context-stack.org/mcp
+```
+
+**VS Code**, in `.vscode/mcp.json`:
+
+```
+{
+  "servers": {
+    "context-stack": { "type": "http", "url": "https://mcp.context-stack.org/mcp" }
+  }
+}
+```
+
+**Cursor**, in `.cursor/mcp.json`:
+
+```
+{
+  "mcpServers": {
+    "context-stack": { "url": "https://mcp.context-stack.org/mcp" }
+  }
+}
+```
+
+## Try these questions
+
+- What is a subject rule, in plain words?
+- Which part of Context Stack fits a support team?
+- What does Context Stack not do?
+
+## On every docs page
+
+- **Copy page** copies the page as plain text for your AI.
+- **View as text** opens the same page without design.
+- Add `.md` to a docs address to get the same text.
+
+## Good to know
+
+- This server explains Context Stack. It does not control your agents. That is the gateway's job, and you run the gateway yourself.
+- An AI assistant can still get things wrong. Check important answers on the page itself.
+
+---
+
+# How we test
+
+## A good kitchen gets inspected. So do we.
+
+Context Stack puts a gateway between an AI agent and your systems. Every request the agent sends through it gets one answer: go ahead, ask a person, or no. Our tests try to make it give the wrong answer.
+
+## What we believe
+
+1. **Test what must never happen.** It is easy to show that good requests pass. The real question is whether a bad one can.
+2. **Assume the AI can be fooled.** Of the 131 tests, 25 are marked as attacks: false claims, fake approvals, guessed tool names, hidden passwords.
+3. **A second pair of eyes, always.** One AI builds. Another checks the work. A person approves every release.
+4. **Test the tests.** We switch off a safety check and see if the tests notice. A test that cannot fail proves nothing.
+5. **Test cases we didn't plan.** A program sends random requests all night. A second version of the rules, written separately, must agree on what to stop.
+6. **You're welcome to try it.** Every test comes with the command to run it.
+
+## The numbers, for gateway v2.5.0
+
+| What | Result |
+|---|---|
+| Written tests | 131 of 131 pass |
+| Safety checks removed on purpose | 18 of 18 noticed by the tests |
+| Random sequences of requests overnight | 200,048 tried, 0 wrongly let through |
+
+## All 131 tests, in plain words
+
+| Group | Tests | Example |
+|---|---:|---|
+| Who is asking | 6 | A request arrives with no identity |
+| Which tools it can see | 5 | An agent guesses the name of a hidden tool |
+| What it may do | 11 | The request claims a higher trust level |
+| What data may leave | 21 | A password is hidden inside ordinary data |
+| When a system is down | 6 | A fake message names a weaker backup |
+| Ways around the check | 5 | Several requests are packed into one |
+| Can the record be trusted | 11 | Someone changes a record afterwards |
+| Risky pairs in one session | 18 | Reset a password, then change the MFA device |
+| When a person approves | 18 | The agent changes one detail after the approval |
+| Risky pairs across agents and sessions | 30 | One agent changes a supplier's bank details, another pays |
+
+**[Download all 131 tests (CSV)](https://github.com/context-stack-org/contextboundary-gw/raw/refs/heads/main/test/TEST-CASES.csv)** · **[Run them yourself](https://github.com/context-stack-org/contextboundary-gw#quickstart)**
+
+## What this does not prove
+
+- That nothing can go wrong. Tests show what we tried, not everything that exists.
+- That the AI gives good answers. We test the gateway, not the model.
+- Anything about requests that do not go through the gateway.
+- We wrote these tests ourselves. You can run every one of them.
+
+---
+
+# Known limits
+
+Every tool has limits. Here are ours in one place, so you can plan your trial around them.
+
+## What it can and cannot see
+
+- It checks only the requests that go through it. An agent that reaches a system another way is not checked.
+- It does not judge if the AI's answer is good.
+- It does not detect prompt injection. It limits what a fooled agent can do through the gateway.
+- It refuses MCP resources and prompts. It does not check them yet.
+- It refuses streamed answers from a tool, because it cannot check them yet.
+
+## Rules for risky pairs
+
+- They cover only the pairs you list, within the time you set.
+- Every tool must use the same name for the same person or supplier.
+- They work inside one gateway setup.
+
+## Approvals and records
+
+- An approval shows whose key was used, not who was at the keyboard.
+- On one laptop, one person can hold every key.
+- A changed record can be detected. Nothing stops someone from deleting a file.
+
+## How ready it is
+
+- You run it yourself. It is not a hosted service.
+- Using it for real work needs your own keys, settings and security review.
+- We wrote the tests ourselves. No outside company has tested the gateway.
+- Sthala is an early alpha. Griha is a proof of concept.
+- The trial templates are new. They have not been used in a client engagement yet.
+
+## Claim limits
+
+- AARM is a Cloud Security Alliance standard, not a Context Stack standard.
+- Context Stack is AARM-aligned. No conformance claim is made.
+- Not listed on the CSA Builder Registry.
+- No independent conformance review has been undertaken.
+- Griha is a reference implementation, not a product.
+
+## Found another one?
+
+- [Tell us](https://github.com/context-stack-org/contextboundary-gw/issues)
+- [Report a security problem privately](https://github.com/context-stack-org/contextboundary-gw/security)

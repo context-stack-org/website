@@ -1,0 +1,36 @@
+# Plan a safe AI trial
+
+Before a support team lets an AI helper reset passwords or draft replies, ask one question. What may it do alone, and what must wait for a person?
+
+These free templates are for support leads and the advisers who help them.
+
+## Start with one 90-minute check
+
+Most teams do not need a three-week review to test one AI helper. Meet for 90 minutes with three or four people:
+
+- the support lead who owns the ticket queue
+- an IT admin who knows which tools and fields the helper touches
+- a risk, privacy, or legal contact (even for the last 20 minutes)
+- an adviser, if one is helping you
+
+Pick one ticket job. Use the six questions on the [support tickets page](https://context-stack.org/use-case-ams-ticket-agent.html). Leave with one page:
+
+- A **do, ask, or never** list for that helper.
+- Three to five questions for IT, your vendor, or your lawyer.
+- One named owner and a clear go, wait, or stop note.
+
+You can preview the hold-and-approve flow in your browser first, with nothing to install.
+
+## See the control working
+
+Want to watch real rules run locally? Try the open-source gateway on your own computer. It can hold a risky step. It lets a person approve that exact request once. It can also link two risky steps across agents and sessions.
+
+Gateway v2.5.0 passes 131 written tests. You need Node.js 22.19 or later, and a small policy tool called OPA. The gateway page explains both.
+
+Need a bigger review later? The kit includes optional templates for larger teams. You get a one-day workshop, a three-week review, and a half-day demo. Everything is open source under Apache-2.0 on GitHub.
+
+## Good to know
+
+- These templates help you prepare. They do not replace legal advice.
+- The legal checklist covers a US law today. Questions about India's data protection law are being added.
+- Read the [known limits](https://context-stack.org/docs/known-limits) before you plan your trial.

@@ -1,0 +1,68 @@
+/docs/
+  Link: </docs/index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/index.md
+  Content-Type: text/markdown; charset=utf-8
+
+/docs/what-is-context-stack
+  Link: </docs/what-is-context-stack.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/what-is-context-stack.md
+  Content-Type: text/markdown; charset=utf-8
+
+/docs/every-team
+  Link: </docs/every-team.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/every-team.md
+  Content-Type: text/markdown; charset=utf-8
+
+/docs/plan-a-trial
+  Link: </docs/plan-a-trial.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/plan-a-trial.md
+  Content-Type: text/markdown; charset=utf-8
+
+/docs/concepts
+  Link: </docs/concepts.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/concepts.md
+  Content-Type: text/markdown; charset=utf-8
+
+/docs/glossary
+  Link: </docs/glossary.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/glossary.md
+  Content-Type: text/markdown; charset=utf-8
+
+/docs/support-tickets
+  Link: </docs/support-tickets.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/support-tickets.md
+  Content-Type: text/markdown; charset=utf-8
+
+/docs/run-the-tests
+  Link: </docs/run-the-tests.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/run-the-tests.md
+  Content-Type: text/markdown; charset=utf-8
+
+/docs/connect-ai
+  Link: </docs/connect-ai.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/connect-ai.md
+  Content-Type: text/markdown; charset=utf-8
+
+/docs/how-we-test
+  Link: </docs/how-we-test.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/how-we-test.md
+  Content-Type: text/markdown; charset=utf-8
+
+/docs/known-limits
+  Link: </docs/known-limits.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/known-limits.md
+  Content-Type: text/markdown; charset=utf-8
+
+/.well-known/agent-skills/context-stack/SKILL.md
+  Content-Type: text/markdown; charset=utf-8

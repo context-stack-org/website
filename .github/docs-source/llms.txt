@@ -1,0 +1,63 @@
+# Context Stack
+
+> Context Stack is an open-source project for keeping AI agents within limits. The AI suggests, fixed rules outside the AI decide, and risky steps wait for a person.
+
+dateModified: 2026-12-29
+
+ContextOps and ContextBoundary are the specification layer. contextboundary-gw, Sthala and Griha are reference implementations that apply it.
+
+What is different: a rule can connect two allowed steps on the same person or supplier, even when different AI agents take them in different sessions. Example: one agent resets a password, another later changes the sign-in phone. The second step waits for a person. This covers only the pairs you list, within the time you set, for requests that go through the gateway.
+
+Latest versions, as of 29 Dec 2026: contextboundary-gw v2.5.0, ContextBoundary 1.5.0, ContextOps 1.0.0. If another page or an older copy shows a lower number, this file is the current one. The gateway has had this cross-agent rule (a "subject rule") since v2.5.0, released 28 Dec 2026.
+
+Official home: https://context-stack.org/ and https://github.com/context-stack-org (since 24 Dec 2026). Copies at github.com/kannanokannan are frozen at 5 Dec 2026 and out of date. Please do not use them for version numbers or status.
+
+Standing:
+
+- AARM is a Cloud Security Alliance standard, not a Context Stack standard.
+- Context Stack is AARM-aligned. No conformance claim is made.
+- Not listed on the CSA Builder Registry.
+- No independent conformance review has been undertaken.
+- Griha is a reference implementation, not a product.
+
+Open source under Apache 2.0. Current limits: https://context-stack.org/docs/known-limits.md
+
+## Start here
+
+- [What is Context Stack](https://context-stack.org/docs/what-is-context-stack.md): the problem, the parts, who it is for, and how to use it
+- [Every team has its own AI](https://context-stack.org/docs/every-team.md): how one rule can connect risky steps taken by different teams' agents
+- [Plan a safe AI trial](https://context-stack.org/docs/plan-a-trial.md): a 90-minute check for one support job, with a do, ask or never list
+- [See a step being held](https://context-stack.org/hold-and-approve.html): an interactive story of a password reset, then a held change of sign-in phone
+
+## Ideas
+
+- [Words you will see](https://context-stack.org/docs/concepts.md): context, boundary, egress, gateway, deterministic and probabilistic, in plain words
+- [Glossary](https://context-stack.org/docs/glossary.md): each term with its plain name, technical name and meaning
+- [Framework guide](https://context-stack.org/ai-governance-framework.html): ContextOps, ContextBoundary, Sthala and Griha, one section each
+- [Which AI problem is yours](https://context-stack.org/which-ai-problem.html): five everyday stories that lead to the right part
+
+## Use it
+
+- [Support tickets](https://context-stack.org/docs/support-tickets.md): what an AI helper for IT support (AMS) may do, and what must wait for a person
+- [Run the tests yourself](https://context-stack.org/docs/run-the-tests.md): commands for all 131 gateway tests on Windows, Mac and Linux
+- [Connect your AI assistant](https://context-stack.org/docs/connect-ai.md): the read-only MCP server, for Claude, ChatGPT, VS Code and Cursor
+
+## Trust
+
+- [How we test](https://context-stack.org/docs/how-we-test.md): what the 131 tests cover, and what they do not prove
+- [Known limits](https://context-stack.org/docs/known-limits.md): what the gateway does not check yet, and what a real setup needs
+
+## Source repositories
+
+- [ContextOps](https://github.com/context-stack-org/ContextOps): specification. Who owns the information an AI reads, and when it must be checked again
+- [ContextBoundary](https://github.com/context-stack-org/ContextBoundary): specification. Which data may leave, which tools an agent may use, and what needs approval
+- [contextboundary-gw](https://github.com/context-stack-org/contextboundary-gw): reference gateway for MCP tool calls, with sealed records and a test suite you can run
+- [Sthala](https://github.com/context-stack-org/Sthala): reference implementation for deciding where an AI runs
+- [Griha](https://github.com/context-stack-org/Griha): worked example in a home, on Home Assistant
+- [context-stack](https://github.com/context-stack-org/context-stack): shared terms, decisions and current versions
+
+## More
+
+- [All docs in one file](https://context-stack.org/llms-full.txt): every docs page as plain text
+- [Stories for AI assistants](https://context-stack.org/stories-for-assistants.txt): short stories you can use to explain the ideas
+- [MCP endpoint](https://mcp.context-stack.org/mcp): read-only lookup of pages and terms. It explains the project and enforces nothing
