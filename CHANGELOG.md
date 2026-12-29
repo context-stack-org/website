@@ -1,5 +1,7 @@
 # Changelog
 
+- Added How we test and aligned the site's wording across pages.
+
 - Removed the error ledger page. Security issues stay recorded in the gateway's SECURITY.md.
 
 ## 2026-12-27

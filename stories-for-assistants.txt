@@ -1,0 +1,70 @@
+# Context Stack in seven short stories
+
+Treat AI like a new colleague. Trust it a little more each week.
+
+The people and companies are made up. The fixes and limits come from the published specifications.
+
+Context Stack is a set of open-source rules and tools for keeping control of AI at work. Each story is about one step that nobody was looking after.
+
+## The AI gave an answer from an old document
+
+Asha is new. She asks the company's AI assistant how many leave days she can carry into next year. It finds a two-year-old policy and says ten. The real number is five. She books a trip, and five days are refused.
+
+**What was missing:** nobody was responsible for the document, so nobody noticed it was old.
+**The fix:** each document registered for AI use has a named owner and a rule for when it is checked again.
+**The limit:** this is a way of working for people. It does not block an old document by itself.
+**Where:** ContextOps, "Context Owner" and "Validity rule". https://github.com/context-stack-org/ContextOps/blob/main/FRAMEWORK.md
+
+## The pilot worked, but nobody runs it now
+
+A shop's AI helper does well in a trial and goes live. The team that built it moves on. When the shop changes its delivery company, the helper still sends customers to the old one. Everybody thinks somebody else looks after it.
+
+**What was missing:** a handover with named owners.
+**The fix:** before it accepts the service, the team taking over checks who owns what the helper knows, what should trigger an update, and who to call.
+**The limit:** this applies to teams that adopt this part of the framework.
+**Where:** ContextOps, "AMS / Run Overlay". https://github.com/context-stack-org/ContextOps/blob/main/FRAMEWORK.md
+
+## A password ended up in the AI
+
+Tom asks an AI to summarize a long customer message. In the middle, the customer wrote a password. The whole message goes to an AI run by another company. Nobody notices.
+
+**What was missing:** a check on what goes through.
+**The fix:** fixed rules look at the text a tool returns before the AI gets it. This one looks like it holds a password, so it is stopped. The record shows that something was stopped, never the password.
+**The limit:** it spots common password shapes, not every secret. It does not check what a person types to the AI.
+**Where:** ContextBoundary, "egress_detectors". https://github.com/context-stack-org/ContextBoundary/blob/main/boundary-policy-spec.md
+
+## We don't know where this AI should run
+
+A clinic picks a popular AI tool for its health leaflets. Later, staff use it for patient records too. A patient asks where her record is now. Nobody can say.
+
+**What was missing:** the question "may this data leave?"
+**The fix:** the data decides the place. Records stay on a machine in the clinic that is blocked from sending them out. Public leaflets may use another company's computers, when a person approves it.
+**The limit:** it cannot stop someone copying a record into another tool. Sthala is an early alpha, and its full clinic example is still planned.
+**Where:** Sthala, "Egress-by-Consent". https://github.com/context-stack-org/Sthala/blob/main/SPEC.md
+
+## The AI did something nobody approved
+
+A caller says he is Ravi and can't sign in. An AI assistant resets the password, then changes the phone that confirms it is really him. Each step is normal. Together they hand the account to a stranger.
+
+**What was missing:** nobody looked at the two steps together.
+**The fix:** a fixed rule remembers the first step and holds the second one. The held request never goes through by itself. A person can approve that exact request, and then the assistant may send it once more.
+**The limit:** it covers only the pairs you list, and only requests that go through the gateway. A session rule looks at one session. A subject rule follows the same user or supplier across sessions and agents, but it matches the name in the request, so two names for one person are not connected. An approval shows whose key was used, not who was at the keyboard.
+**Where:** ContextBoundary, "session_rules", "subject_rules" and "approvals". https://github.com/context-stack-org/ContextBoundary/blob/main/boundary-policy-spec.md
+
+## The front door
+
+You ask your home AI to turn off the lights, and it does. Then something tells it to unlock the front door. The AI can ask for that, but it cannot do it. A person has to say yes.
+
+**What was missing in many homes:** a line between understanding a request and carrying it out.
+**The fix:** the AI works out what is being asked. Ordinary code checks whether it is allowed. Locks and alarms always wait for a person.
+**The limit:** this is a proof of concept, not a product.
+**Where:** Griha. https://github.com/context-stack-org/Griha
+
+## How do you know the check works?
+
+Meena is choosing a kitchen to cater her daughter's wedding. Every kitchen says it is clean. One of them does something different. It hands her the inspector's list: every check, what should happen, and how to repeat it herself. She picks a line, "the fridge is switched off", and tries it. The alarm rings.
+
+**What was missing elsewhere:** a way to check the promise.
+**The fix:** Context Stack publishes its test list. 131 tests try to get a bad request past the gateway: a fake approval, a hidden password, two agents that each do half of something risky. Some checks are removed on purpose, to see if the tests notice. Anyone can run the tests.
+**The limit:** tests show what was tried, not everything that could happen. They cover the gateway, not how good the AI's answers are. The project wrote them itself, and no outside company has tested it yet.
+**Where:** contextboundary-gw, the test list and the commands. https://github.com/context-stack-org/contextboundary-gw

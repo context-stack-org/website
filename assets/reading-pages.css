@@ -1,0 +1,88 @@
+.reading-page {
+  max-width: 58rem;
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.reading-page .editorial-page-intro {
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.reading-page > h2 {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  margin-bottom: .6rem;
+}
+
+.reading-page > p,
+.reading-page > ul,
+.reading-page > ol {
+  max-width: 72ch;
+}
+
+.reading-page ul,
+.reading-page ol {
+  padding-inline-start: 1.4rem;
+}
+
+.reading-page li + li {
+  margin-top: .35rem;
+}
+
+.reading-subtitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.reading-note {
+  color: var(--editorial-muted);
+}
+
+.reading-callout {
+  padding: .85rem 1rem;
+  border-inline-start: 3px solid var(--gate);
+  background: var(--gate-tint);
+  font-weight: 700;
+}
+
+.reading-table {
+  width: 100%;
+  margin-block: .75rem;
+  border-collapse: collapse;
+  background: var(--paper-white);
+  font-size: .9375rem;
+}
+
+.reading-table th,
+.reading-table td {
+  padding: .55rem .65rem;
+  border-bottom: 1px solid var(--paper-line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.reading-table thead {
+  background: var(--gate-tint);
+}
+
+.reading-links a {
+  font-weight: 700;
+}
+
+.reading-page #receipt-example,
+.reading-page #standards-constraints {
+  scroll-margin-top: 5rem;
+}
+
+@media (max-width: 480px) {
+  .reading-table th,
+  .reading-table td {
+    padding: .45rem .35rem;
+  }
+}
+
+@media (min-width: 720px) {
+  .reading-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}

@@ -295,7 +295,7 @@
       "v": "Where it goes",
       "card": "We don't know where this AI should run",
       "pic": "<svg viewBox=\"0 0 86 86\" aria-hidden=\"true\"><path d=\"M10 40L43 12l33 28z\" fill=\"#d9482f\"/><rect x=\"18\" y=\"40\" width=\"50\" height=\"36\" fill=\"#5fb0a4\"/><rect x=\"37\" y=\"54\" width=\"13\" height=\"22\" fill=\"#12201f\"/><path d=\"M29 44v10M24 49h10\" stroke=\"#fff\" stroke-width=\"4\"/></svg>",
-      "where": "A small clinic wants AI to summarise patient records, and to write its public health leaflets. \"Where it runs\" means whose computer does the work: one in the clinic, or one that belongs to another company.",
+      "where": "A small clinic wants AI to summarize patient records, and to write its public health leaflets. \"Where it runs\" means whose computer does the work: one in the clinic, or one that belongs to another company.",
       "ams": "The same question for an IT estate: which use cases may go to the cloud, which stay on your own servers, and who wrote that down?",
       "act": [
         [

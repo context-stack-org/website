@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMS Ticket Agent Use Case | Context Stack</title>
+<title>AI helper for support tickets | Context Stack</title>
 <meta name="description" content="Public Context Stack use case for governing an AMS ticket agent with context ownership, egress boundaries, runtime placement, deterministic approval, and audit.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta name="author" content="Context Stack Project">
@@ -54,6 +54,7 @@
 <meta property="og:image" content="https://context-stack.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://context-stack.org/assets/og-image.png">
+<link rel="stylesheet" href="/assets/reading-pages.css">
 </head>
 <body class="editorial editorial-subpage">
 <header class="site-header">
@@ -70,112 +71,56 @@
   </nav>
 </header>
 
-<main class="page-narrow editorial-page">
-  <div class="editorial-page-intro">
-  <p class="eyebrow">Public use case</p>
-  <h1 class="page-title">AMS Ticket Agent</h1>
-  <p class="lead">An AI-assisted ticket workflow can summarize incidents, find missing information, propose routing, and prepare proposed responses. It must not close tickets, approve exceptions, change production state, or export restricted data by model judgment alone.</p>
-  <div class="doctrine">Models propose. Deterministic systems validate, approve, execute, and audit.</div>
-  </div>
-
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Problem</p>
-        <h2>AMS work is context-heavy and authority-sensitive.</h2>
-      </div>
-      <p class="section-lede">Support teams need faster triage and better use of historical knowledge, but operational tickets often contain customer data, entitlement context, production history, runbooks, and action paths that carry real business risk.</p>
-    </div>
-    <div class="grid-3">
-      <div class="panel">
-        <h3>Useful assistance</h3>
-        <p>Summarize history, identify missing fields, suggest category and assignment group, retrieve approved knowledge, and prepare a proposed response.</p>
-      </div>
-      <div class="panel">
-        <h3>Risk boundary</h3>
-        <p>The model must not own priority changes, ticket closure, customer commitments, exception approval, or production changes.</p>
-      </div>
-      <div class="panel">
-        <h3>Control goal</h3>
-        <p>Turn AI output into a proposal that passes through context, egress, runtime, approval, and audit controls before action.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Stack mapping</p>
-        <h2>Each project owns a different part of the workflow.</h2>
-      </div>
-      <p class="section-lede">The use case is deliberately split so context governance, data movement, runtime placement, and product workflow are not collapsed into one control layer.</p>
-    </div>
-    <ul class="stack-list">
-      <li>
-        <a href="https://github.com/context-stack-org/ContextOps" target="_blank" rel="noopener">ContextOps</a>
-        <span class="summary">Governed context supply</span>
-        <p class="details">Owns ticket history, approved knowledge, entitlement context, context owner, source provenance, freshness timestamp, and renewal rules for runbooks or playbooks.</p>
-      </li>
-      <li>
-        <a href="https://github.com/context-stack-org/ContextBoundary" target="_blank" rel="noopener">ContextBoundary</a>
-        <span class="summary">Visibility, callability, approval, denial, egress, and audit</span>
-        <p class="details">Governs which fields and tools are visible, which capabilities are callable, which actions need approval, which actions are denied, and which data is constrained before it leaves the boundary.</p>
-      </li>
-      <li>
-        <a href="https://github.com/context-stack-org/Sthala" target="_blank" rel="noopener">Sthala</a>
-        <span class="summary">Governed runtime placement</span>
-        <p class="details">Places the AI runtime under approved boundaries for the ticket context involved. It implements placement; it does not redefine the egress policy.</p>
-      </li>
-      <li>
-        <a href="https://github.com/context-stack-org/Griha" target="_blank" rel="noopener">Griha</a>
-        <span class="summary">Product and workflow proof</span>
-        <p class="details">Can demonstrate the user-facing flow: ticket summary, missing-information checklist, suggested assignment, proposed response, approval step, and audit trail.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Action policy</p>
-        <h2>The model proposes. The workflow decides.</h2>
-      </div>
-      <p class="section-lede">A ticket agent is safe only when the workflow distinguishes low-risk assistance from actions that require deterministic validation or human approval.</p>
-    </div>
-    <div class="boundary editorial-boundary-pair">
-      <div class="boundary-card good">
-        <h3>Allowed model work</h3>
-        <ul class="boundary-list">
-          <li>Summarize ticket and interaction history</li>
-          <li>List missing information</li>
-          <li>Propose category and assignment group</li>
-          <li>Retrieve approved knowledge articles</li>
-          <li>Prepare an operator-reviewed response</li>
-        </ul>
-      </div>
-      <div class="boundary-card bad editorial-boundary-tint">
-        <h3>Not model authority</h3>
-        <ul class="boundary-list">
-          <li>Close a ticket without workflow approval</li>
-          <li>Change priority without policy validation</li>
-          <li>Send a customer-visible response directly</li>
-          <li>Approve an exception</li>
-          <li>Export restricted ticket data</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section editorial-gate-section" id="receipt-example">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Evidence</p>
-        <h2>What a sealed receipt looks like <span class="example-tag">Example</span></h2>
-      </div>
-      <p class="section-lede">The section above says the model proposes and the workflow decides. This is that, on one run of the reference gateway — the record it produced, and how to check it yourself.</p>
-    </div>
-
-    <div class="receipt-panel">
+<main class="page-narrow editorial-page reading-page">
+<div class="editorial-page-intro">
+<p class="eyebrow">Example · Support teams</p>
+<h1 class="page-title">AI helper for support tickets</h1>
+<p class="reading-note">Also called AMS (application management services).</p>
+<p class="lead">An AI helper can summarize tickets, spot missing details, suggest the right team, and draft a reply. On its own, it must not close tickets, approve exceptions, change live systems, or send restricted data outside.</p>
+</div>
+<p class="reading-callout">AI suggests. Fixed rules and people check, approve, run, and record.</p>
+<p><em>Example only, not a product or customer story. Works beside your existing service management.</em></p>
+<h2>One short story</h2>
+<p>An AI agent resets Ravi's password. Later, another agent, in another chat, wants to change the phone he uses to confirm it's him (his MFA device). Each step looks normal. Together they could hand over his account.</p>
+<p>If you have a rule for this pair, the second step waits. A person looks at it and says yes or no.</p>
+<p><strong>The limit:</strong> these rules cover only the pairs you list. They match users by the name in the request, so two different names for the same person are not connected.</p>
+<h2>What can run, and what waits</h2>
+<div class="reading-pair">
+<div>
+<p><strong>AI may:</strong></p>
+<ul>
+  <li>Summarize tickets</li>
+  <li>List missing details</li>
+  <li>Suggest a category and team</li>
+  <li>Find approved articles</li>
+  <li>Draft a reply for review</li>
+</ul>
+</div>
+<div>
+<p><strong>Never the AI alone:</strong></p>
+<ul>
+  <li>Close tickets</li>
+  <li>Change priority</li>
+  <li>Approve exceptions</li>
+  <li>Make customer promises</li>
+  <li>Reply straight to a customer</li>
+  <li>Change live systems</li>
+  <li>Send restricted data outside</li>
+</ul>
+</div>
+</div>
+<h2>How one ticket moves</h2>
+<ol>
+  <li><strong>ContextOps:</strong> Every article has an owner and a date to check it again. This is a way of working. It does not block an old article by itself.</li>
+  <li><strong>ContextBoundary:</strong> Your rules say which ticket fields and tools the AI may use, what needs approval, what is refused, and what may leave.</li>
+  <li><strong>Sthala:</strong> Helps you decide where the AI should run, based on the data. It is an early alpha.</li>
+  <li><strong>Gateway:</strong> Applies the ContextBoundary rules to each request and keeps a record. It controls only the requests that go through it.</li>
+</ol>
+<h2>What the record looks like</h2>
+<p>In this example, an agent asked to make a change. The gateway held it until the right person approves. It was made with test keys and an example policy.</p>
+<p>If someone changes the record later, the check finds it and says what is wrong.</p>
+<div id="receipt-example">
+<div class="receipt-panel">
       <div class="stage">
         <p class="stage-label">What the agent asked for</p>
         <p class="stage-body">Invoke <code>apply-change</code> as <code>agent:run-l1</code></p>
@@ -202,140 +147,30 @@
         <p class="receipt-note"><code class="cmd">node audit/verify-receipt.mjs examples/ams-ticket-change/receipts/sample-receipt.json --public-keys examples/ams-ticket-change/receipts/sample-public-keys.json</code>It prints <code>valid: true</code>, <code>code: intact</code>, <code>event_count: 3</code>.</p>
       </div>
     </div>
-  </section>
-
-  <section class="section editorial-gate-section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Controls</p>
-        <h2>Controls before production authority.</h2>
-      </div>
-      <p class="section-lede">The agent can increase speed without becoming the authority holder. The control path turns generated text into a governed proposal.</p>
-    </div>
-    <div class="flow">
-      <div class="flow-step">
-        <strong>1. Curated context package</strong>
-        ContextOps supplies owned, fresh, traceable ticket and knowledge context.
-      </div>
-      <div class="flow-step">
-        <strong>2. Boundary check</strong>
-        ContextBoundary limits visible fields, callable tools, egress, and action categories.
-      </div>
-      <div class="flow-step">
-        <strong>3. Proposal generation</strong>
-        The model summarizes, extracts, classifies, and proposes the next step.
-      </div>
-      <div class="flow-step">
-        <strong>4. Deterministic validation</strong>
-        Workflow rules, schema checks, dry-run checks, and policy gates validate the proposal.
-      </div>
-      <div class="flow-step">
-        <strong>5. Approval and audit</strong>
-        Human or policy approval owns the final action, and the system records source context, proposal, approver, destination, and final state.
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Review questions</p>
-        <h2>Questions before implementation.</h2>
-      </div>
-      <p class="section-lede">These questions help teams decide whether an AMS ticket agent is ready for controlled delivery.</p>
-    </div>
-    <div class="grid-2">
-      <div class="panel">
-        <h3>Context readiness</h3>
-        <ul>
-          <li>Who owns each knowledge source?</li>
-          <li>How is freshness recorded?</li>
-          <li>What happens when a runbook expires?</li>
-          <li>Which sources are advisory rather than authoritative?</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>Boundary readiness</h3>
-        <ul>
-          <li>Which ticket fields are visible?</li>
-          <li>Which tools are callable?</li>
-          <li>Which actions require approval?</li>
-          <li>Which destinations are denied for restricted data?</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>Runtime readiness</h3>
-        <ul>
-          <li>Where does ticket data run?</li>
-          <li>Which runtime is approved for regulated or customer-sensitive context?</li>
-          <li>How are prompts, retrieved context, and outputs logged?</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>Audit readiness</h3>
-        <ul>
-          <li>Can the recommendation be replayed?</li>
-          <li>Is the approving actor recorded?</li>
-          <li>Can rejected proposals be inspected?</li>
-          <li>Can downstream rework be measured?</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Standards alignment</p>
-        <h2>Map the use case to existing governance language.</h2>
-      </div>
-      <p class="section-lede">Context Stack does not replace enterprise frameworks. For AMS, it should sit alongside service management, architecture, security, and audit practices already in use.</p>
-    </div>
-    <div class="grid-3">
-      <div class="panel">
-        <h3>ITIL / ITSM</h3>
-        <p>Incident management, knowledge management, change enablement, approval paths, and operational handover.</p>
-      </div>
-      <div class="panel">
-        <h3>ISO/IEC 20000</h3>
-        <p>Service-management controls, role clarity, service reporting, and continual improvement evidence.</p>
-      </div>
-      <div class="panel">
-        <h3>Security and audit</h3>
-        <p>IAM alignment, data minimization, logging, access review, egress constraints, and exception handling.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Read next</p>
-        <h2>Source references</h2>
-      </div>
-      <p class="section-lede">Use these sources to move from the example into the framework.</p>
-    </div>
-    <div class="grid-3">
-      <div class="panel">
-        <h3>Guided assessment</h3>
-        <p><a href="/#assessment">Start the homepage assessment</a></p>
-      </div>
-      <div class="panel">
-        <h3>Framework guide</h3>
-        <p><a href="/ai-governance-framework.html">Read the AI governance guide</a></p>
-      </div>
-      <div class="panel">
-        <h3>Repository map</h3>
-        <p><a href="/repositories.html">Open the source repositories</a></p>
-      </div>
-    </div>
-  </section>
+</div>
+<h2>Questions before you start</h2>
+<ul>
+  <li>Who owns each help article?</li>
+  <li>What happens when a guide expires?</li>
+  <li>Which ticket fields can the AI see?</li>
+  <li>Which actions need approval?</li>
+  <li>Where does ticket data run?</li>
+  <li>Is it recorded who approved?</li>
+</ul>
+<h2>Next steps</h2>
+<ul>
+  <li><a href="https://context-stack.org/hold-and-approve.html">Hold-and-approve story</a></li>
+  <li><a href="https://context-stack.org/which-ai-problem.html">Find your AI problem</a></li>
+  <li><a href="https://context-stack.org/ai-governance-framework.html">AI governance guide</a></li>
+  <li><a href="https://context-stack.org/repositories.html">Repositories</a></li>
+</ul>
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
     <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
     <nav class="footer-links" aria-label="Footer">
+      <a href="/how-we-test.html">How we test</a>
       <a href="/#framework">Framework</a>
       <a href="/ai-governance-framework.html">Guide</a>
       <a href="/use-case-ams-ticket-agent.html">AMS use case</a>
