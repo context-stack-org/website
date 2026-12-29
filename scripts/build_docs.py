@@ -10,11 +10,12 @@ from urllib.parse import quote
 
 from markdown_it import MarkdownIt
 
+from verify_page_dates import LEGACY_ROUTES, check_fingerprints, digest, load_registry, visible_text
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / ".github/docs-source"
 SITE = "https://context-stack.org"
 MCP = "https://mcp.context-stack.org/mcp"
-TODAY = "2026-12-29"
 ROBOTS = "index,follow,max-snippet:-1,max-image-preview:large"
 IMAGE = SITE + "/assets/og-image.png"
 PAGES = [
@@ -192,12 +193,11 @@ def navigation(current):
     )
 
 
-def page_html(slug, group, markdown, eyebrow, glossary, header, footer, metadata, legacy):
+def page_html(slug, group, markdown, eyebrow, glossary, header, footer, metadata, legacy, date):
     uri = "/docs/" + slug if slug != "index" else "/docs/"
     md_path = "/docs/" + slug + ".md"
     heading = next(line[2:] for line in markdown.splitlines() if line.startswith("# "))
     title, description = metadata
-    date = glossary["updated"] if slug == "glossary" else TODAY
     article, toc = render(markdown, slug, eyebrow)
     schema = {"@context": "https://schema.org", "@type": "TechArticle", "headline": heading,
               "description": description, "url": SITE + uri, "dateModified": date,
@@ -281,7 +281,7 @@ def page_html(slug, group, markdown, eyebrow, glossary, header, footer, metadata
   <main class="docs-paper" id="docs-content">
     {desktop_toc}
     <div class="docs-reading" data-markdown="{md_path}" data-mcp="{MCP}">
-      <div class="docs-meta">{escape(group)} <span>Last updated <time datetime="{date}">{date}</time></span></div>
+      <div class="docs-meta">{escape(group)} <span>Last updated <time datetime="{date}">{date[:10]}</time></span></div>
       <div class="docs-action-bar">
         <button type="button" data-copy-page hidden>Copy page</button>
         <details class="docs-actions"><summary>Page actions</summary><div>{''.join(page_actions)}</div></details>
@@ -295,7 +295,7 @@ def page_html(slug, group, markdown, eyebrow, glossary, header, footer, metadata
 {footer}
 </body>
 </html>
-""", date
+"""
 
 
 def redirect_page(slug):
@@ -314,7 +314,18 @@ def redirect_page(slug):
 """
 
 
-def main(check):
+def dated_legacy_page(html, uri, date):
+    page_data = {
+        "@context": "https://schema.org", "@type": "WebPage",
+        "url": SITE + uri, "dateModified": date,
+    }
+    markup = '<script type="application/ld+json" id="page-revision">' + json.dumps(page_data) + "</script>"
+    html = re.sub(r'(?m)^<script type="application/ld\+json" id="page-revision">[^\n]+</script>\n', "", html)
+    assert html.count("</head>") == 1, uri
+    return html.replace("</head>", markup + "\n</head>", 1)
+
+
+def main(check, fingerprints_only=False):
     index = read(ROOT / "index.html")
     header = re.search(r'<header class="site-header">.*?</header>', index, re.S)[0]
     footer = re.search(r'<footer class="site-footer">.*?</footer>', index, re.S)[0]
@@ -330,22 +341,37 @@ def main(check):
     output = {}
     headers = []
     all_md = []
+    registry = load_registry() if not fingerprints_only else {}
+    fingerprints = {}
     dates = {}
     for group, slug, _, filename in [("Documentation", "index", "Docs", ""), *PAGES]:
         source = glossary_md(glossary) if slug == "glossary" else index_md() if slug == "index" else read(SOURCE / filename)
         markdown, eyebrow = prepare(source)
-        html, date = page_html(slug, group, markdown, eyebrow, glossary, header, footer, metadata[slug], legacy.get(slug, {}))
+        uri = "/docs/" if slug == "index" else "/docs/" + slug
+        # Hash the reader text without search, page actions, dates, or other surrounding navigation.
+        article, _ = render(markdown, slug, eyebrow)
+        fingerprints[uri] = visible_text("<main>" + article + "</main>")
+        if fingerprints_only:
+            continue
+        date = registry[uri]["lastmod"]
+        html = page_html(slug, group, markdown, eyebrow, glossary, header, footer, metadata[slug], legacy.get(slug, {}), date)
         output["docs/" + slug + ".html"] = html
         output["docs/" + slug + ".md"] = markdown
-        uri = "/docs/" if slug == "index" else "/docs/" + slug
         md = "/docs/" + slug + ".md"
         link_headers = f'  Link: <{md}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"'
         headers += [uri, link_headers, "", md, "  Content-Type: text/markdown; charset=utf-8", ""]
         dates[uri] = date
         all_md.append((uri, markdown))
-    output["llms.txt"], count = re.subn(r"(?m)^dateModified: \d{4}-\d{2}-\d{2}$",
-                                      "dateModified: " + TODAY, read(SOURCE / "llms.txt"))
-    assert count == 1
+    for uri, path in LEGACY_ROUTES.items():
+        html = read(ROOT / path)
+        fingerprints[uri] = visible_text(html)
+        if not fingerprints_only:
+            output[path] = dated_legacy_page(html, uri, registry[uri]["lastmod"])
+    if fingerprints_only:
+        print(json.dumps({page: digest(value) for page, value in fingerprints.items()}, indent=2))
+        return
+    check_fingerprints(registry, fingerprints)
+    output["llms.txt"] = read(SOURCE / "llms.txt")
     output["llms-full.txt"] = "\n\n---\n\n".join(
         re.sub(r"\]\((/[^)]+)\)", lambda match: "](" + SITE + match[1] + ")", markdown.strip())
         for _, markdown in all_md
@@ -369,6 +395,12 @@ def main(check):
     for old in REDIRECTS:
         sitemap, changed = re.subn(r"  <url>\n    <loc>" + re.escape(SITE + "/" + old + ".html") + r"</loc>.*?  </url>\n", "", sitemap, flags=re.S)
         assert changed == 1, old
+    for uri in LEGACY_ROUTES:
+        # The base sitemap keeps the original order and hints; the registry owns lastmod.
+        address = re.escape(SITE + uri)
+        sitemap, changed = re.subn(r"(<loc>" + address + r"</loc>\s*<lastmod>)[^<]*(</lastmod>)",
+                                   lambda match: match[1] + registry[uri]["lastmod"] + match[2], sitemap)
+        assert changed == 1, uri
     entries = "".join(f"  <url>\n    <loc>{SITE}{uri}</loc>\n    <lastmod>{date}</lastmod>\n  </url>\n" for uri, date in dates.items())
     output["sitemap.xml"] = sitemap.replace("</urlset>", entries + "</urlset>")
     stale = []
@@ -389,4 +421,6 @@ def main(check):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    main(parser.parse_args().check)
+    parser.add_argument("--print-fingerprints", action="store_true", help="Print the current content fingerprints for date review")
+    args = parser.parse_args()
+    main(args.check, args.print_fingerprints)

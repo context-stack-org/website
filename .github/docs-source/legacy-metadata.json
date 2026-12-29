@@ -238,7 +238,6 @@
             "@id": "https://github.com/context-stack-org/contextboundary-gw#r1-r6-status",
             "@type": "CreativeWork",
             "name": "ContextBoundary gateway R1-R6 implementation status",
-            "dateModified": "2026-08-14",
             "about": {
               "@id": "https://github.com/context-stack-org/contextboundary-gw#software"
             },

@@ -1,5 +1,7 @@
 # website
 
+Current status: unversioned website source, with no tagged release. Official home: https://github.com/context-stack-org. Latest versions of all parts: https://context-stack.org/llms.txt
+
 Static source for **[context-stack.org](https://context-stack.org/)**, the public front door for the Context Stack projects.
 
 Published with GitHub Pages from `main`. No build step: the files in this repository are the files served.

@@ -1,0 +1,74 @@
+{
+  "/docs/": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "b06df4d37f5d1b0d3adb35932f9dbc4c97e07f1f3aa4bf351aa6d95e6390fc42"
+  },
+  "/docs/what-is-context-stack": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "ee678cf054b67ddb8279d837f468a670f600789460c7cc655cbdc187c980fa0e"
+  },
+  "/docs/every-team": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "65b416e7528cc193b97f3b3aa76ea447385c1558372fadaf6fc658ce2ab7718e"
+  },
+  "/docs/plan-a-trial": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "26285c540bf7109343eec614660940765006f4c8036a4b18ab453b3cc5972050"
+  },
+  "/docs/concepts": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "7db2da408eb14131904ea4d36966c76dd1c5604acf1e202854189cc8d670afa1"
+  },
+  "/docs/glossary": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "a7aed1d1902f461fdd2da72a01c289f7528ba6062637e340f3b3ddd587309f39"
+  },
+  "/docs/support-tickets": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "34d3959a071ec5ce0d40629c26f4c742f0e8046ac29a831de0f5ae926ab8bae7"
+  },
+  "/docs/run-the-tests": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "af6a46a37f430d9782bd6e55fe9b26e982f4255008ccdcd6ebd5796aa485dc17"
+  },
+  "/docs/connect-ai": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "b9182f8f8c5312e9cb7ae750550f92fd029c82ec6f08b8e153a6e9d1a6abb878"
+  },
+  "/docs/how-we-test": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "efe925ceeb37a4ba4667b1814dc0403db59775dd5623d9ca8460823244d4e724"
+  },
+  "/docs/known-limits": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "d85de31eb22c525a01c0356c378cd678e0a6ce5b6cc9a24695cd28f1e791ad0e"
+  },
+  "/": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "797408184ffe0be1d6ef6d71afe3cf31a51ad9a99510220d65743520291c24ea"
+  },
+  "/ai-governance-framework.html": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "34999150cb78fc48b204fe02d8f3ae296fe6ad4c16fa1a996a16bcffaae5edf4"
+  },
+  "/repositories.html": {
+    "lastmod": "2026-12-27",
+    "text_sha256": "e8eb1f6b9f942736c6f0ed2e204491c773849e3b676069c5b2f7837469523ccc"
+  },
+  "/mcp/": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "4dc3f15ae9a084c2fc2bf65dbf91485dd693f1031751004f97de8af158934885"
+  },
+  "/maintainer.html": {
+    "lastmod": "2026-12-29",
+    "text_sha256": "283303bc5c8df6553884a409f9e295859a490f2a10f238eccdacf8bdb05a791f"
+  },
+  "/hold-and-approve.html": {
+    "lastmod": "2026-12-28",
+    "text_sha256": "1832f5da53c98ec79be04b9e9995ae6955a5bebefaccd3631bb78529d8be0689"
+  },
+  "/which-ai-problem.html": {
+    "lastmod": "2026-12-28",
+    "text_sha256": "b000ee7cb51f8da72e13448ee5db6eb19e61726f31fabd8cf9144fa984e721d7"
+  }
+}

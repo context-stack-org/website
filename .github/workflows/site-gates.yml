@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -20,6 +22,10 @@ jobs:
         run: python3 -m pip install -r scripts/docs-requirements.txt
       - name: Check HTML and Markdown output
         run: python3 scripts/build_docs.py --check
+      - name: Verify content revision dates
+        env:
+          DATE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 scripts/verify_page_dates.py --base "$DATE_BASE"
       - name: Verify docs metadata and discovery links
         run: python3 scripts/verify_docs_discovery.py
       - name: Verify the load-bearing claims
