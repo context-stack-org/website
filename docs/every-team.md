@@ -1,6 +1,6 @@
-# Every team has its own AI. Who hangs the tag on the machine?
-
 For support leads
+
+# Every team has its own AI. Who hangs the tag on the machine?
 
 In a factory, a worker who repairs a machine hangs a tag on it. The next shift sees the tag, even if the two teams never speak. **The tag hangs on the machine, not on the worker.**
 
@@ -25,12 +25,11 @@ Keep your teams, tools and ways of working. Share one small set of rules for the
 
 [See a step being held](https://context-stack.org/hold-and-approve.html)
 
-## Where the picture stops
+## How it works in practice
 
 - A real tag stops the machine. Ours makes the next risky step wait for a person.
 - It works only for the pairs you list, and only within the time you set.
 - Both agents must go through the gateway and use the same name for Ravi.
-- It is early, open-source work. No company has told us yet that it uses it.
 
 ## Try it
 

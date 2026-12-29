@@ -3,15 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plan a safe AI trial | Context Stack</title>
-<meta name="description" content="Before a support team lets an AI helper reset passwords or draft replies, ask one question. What may it do alone, and what must wait for a person?">
+<title>Plan a safe AI trial for a support team | Context Stack</title>
+<meta name="description" content="A free 90-minute check for one AI helper in IT support. Leave with a do, ask or never list, open questions, and one named owner.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Context Stack Project">
+<meta name="keywords" content="AI boundary assessment, AI governance practitioner kit, egress assessment, engagement shapes, statement of work, scoring worksheet, vendor contract review, stakeholder approval playbook">
+<meta property="og:title" content="Plan a safe AI trial for a support team | Context Stack">
+<meta property="og:description" content="A free 90-minute check for one AI helper in IT support. Leave with a do, ask or never list, open questions, and one named owner.">
+<meta property="og:url" content="https://context-stack.org/docs/plan-a-trial">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://context-stack.org/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plan a safe AI trial for a support team | Context Stack">
+<meta name="twitter:description" content="A free 90-minute check for one AI helper in IT support. Leave with a do, ask or never list, open questions, and one named owner.">
+<meta name="twitter:image" content="https://context-stack.org/assets/og-image.png">
 <link rel="canonical" href="https://context-stack.org/docs/plan-a-trial">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" title="LLM discovery" href="/llms.txt">
 <link rel="alternate" type="text/markdown" href="/docs/plan-a-trial.md">
 <link rel="help" type="text/plain" href="/llms.txt">
 <link rel="stylesheet" href="/assets/site.css?v=efdcc8180809">
 <link rel="stylesheet" href="/assets/docs.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Plan a safe AI trial", "description": "Before a support team lets an AI helper reset passwords or draft replies, ask one question. What may it do alone, and what must wait for a person?", "url": "https://context-stack.org/docs/plan-a-trial", "dateModified": "2026-12-29", "publisher": {"@type": "Organization", "name": "Context Stack", "url": "https://context-stack.org"}}</script>
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Plan a safe AI trial", "description": "A free 90-minute check for one AI helper in IT support. Leave with a do, ask or never list, open questions, and one named owner.", "url": "https://context-stack.org/docs/plan-a-trial", "dateModified": "2026-12-29", "publisher": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "author": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "license": "https://www.apache.org/licenses/LICENSE-2.0", "inLanguage": "en", "disambiguatingDescription": "Context Stack is AARM-aligned. No conformance claim is made. AARM is a Cloud Security Alliance standard, not a Context Stack standard.", "keywords": ["AI boundary assessment", "ContextBoundary", "engagement shapes", "egress assessment", "vendor contract review", "stakeholder approval"]}</script>
 <script defer src="/assets/docs.js"></script>
 </head>
 <body class="editorial docs-page">
@@ -28,19 +44,20 @@
   </nav>
 </header>
 <div class="docs-layout">
-  <nav class="docs-sidebar" aria-label="Docs pages"><a class="docs-index" href="/docs/">Docs</a><label>Find a page<input type="search" class="docs-search" placeholder="Find a page" disabled></label><p class="docs-search-status" role="status"></p><section><h2>Start here</h2><ul><li data-page-link><a href="/docs/what-is-context-stack">What is Context Stack</a></li><li data-page-link><a href="/docs/every-team">Every team has its own AI</a></li><li data-page-link><a aria-current="page" href="/docs/plan-a-trial">Plan a safe AI trial</a></li><li data-page-link><a href="/hold-and-approve.html">See a step being held</a></li></ul></section><section><h2>Ideas</h2><ul><li data-page-link><a href="/docs/concepts">Words you will see</a></li><li data-page-link><a href="/docs/glossary">Glossary</a></li></ul></section><section><h2>Use it</h2><ul><li data-page-link><a href="/docs/support-tickets">Support tickets</a></li><li data-page-link><a href="/docs/run-the-tests">Run the tests yourself</a></li><li data-page-link><a href="/docs/connect-ai">Connect your AI assistant</a></li></ul></section><section><h2>Trust</h2><ul><li data-page-link><a href="/docs/how-we-test">How we test</a></li><li data-page-link><a href="/docs/known-limits">Known limits</a></li></ul></section><section><h2>Reference</h2><ul><li data-page-link><a href="https://github.com/context-stack-org/ContextOps">ContextOps</a></li><li data-page-link><a href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></li><li data-page-link><a href="https://github.com/context-stack-org/contextboundary-gw">contextboundary-gw</a></li><li data-page-link><a href="https://github.com/context-stack-org/Sthala">Sthala</a></li><li data-page-link><a href="https://github.com/context-stack-org/Griha">Griha</a></li></ul></section></nav>
-  <details class="docs-mobile"><summary>Docs pages</summary><nav aria-label="Docs pages"><label>Find a page<input type="search" class="docs-search" placeholder="Find a page" disabled></label><p class="docs-search-status" role="status"></p><section><h2>Start here</h2><ul><li data-page-link><a href="/docs/what-is-context-stack">What is Context Stack</a></li><li data-page-link><a href="/docs/every-team">Every team has its own AI</a></li><li data-page-link><a aria-current="page" href="/docs/plan-a-trial">Plan a safe AI trial</a></li><li data-page-link><a href="/hold-and-approve.html">See a step being held</a></li></ul></section><section><h2>Ideas</h2><ul><li data-page-link><a href="/docs/concepts">Words you will see</a></li><li data-page-link><a href="/docs/glossary">Glossary</a></li></ul></section><section><h2>Use it</h2><ul><li data-page-link><a href="/docs/support-tickets">Support tickets</a></li><li data-page-link><a href="/docs/run-the-tests">Run the tests yourself</a></li><li data-page-link><a href="/docs/connect-ai">Connect your AI assistant</a></li></ul></section><section><h2>Trust</h2><ul><li data-page-link><a href="/docs/how-we-test">How we test</a></li><li data-page-link><a href="/docs/known-limits">Known limits</a></li></ul></section><section><h2>Reference</h2><ul><li data-page-link><a href="https://github.com/context-stack-org/ContextOps">ContextOps</a></li><li data-page-link><a href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></li><li data-page-link><a href="https://github.com/context-stack-org/contextboundary-gw">contextboundary-gw</a></li><li data-page-link><a href="https://github.com/context-stack-org/Sthala">Sthala</a></li><li data-page-link><a href="https://github.com/context-stack-org/Griha">Griha</a></li></ul></section></nav></details>
+  <nav class="docs-sidebar" aria-label="Docs pages"><a class="docs-index" href="/docs/">Docs</a><div class="docs-find"><label for="docs-search">Find a page</label><input id="docs-search" type="search" class="docs-search" disabled><p class="docs-search-status" role="status"></p></div><section><h2>Start here</h2><ul><li data-page-link><a href="/docs/what-is-context-stack">What is Context Stack</a></li><li data-page-link><a href="/docs/every-team">Every team has its own AI</a></li><li data-page-link><a aria-current="page" href="/docs/plan-a-trial">Plan a safe AI trial</a></li><li data-page-link><a href="/hold-and-approve.html">See a step being held</a></li></ul></section><section><h2>Ideas</h2><ul><li data-page-link><a href="/docs/concepts">Words you will see</a></li><li data-page-link><a href="/docs/glossary">Glossary</a></li></ul></section><section><h2>Use it</h2><ul><li data-page-link><a href="/docs/support-tickets">Support tickets</a></li><li data-page-link><a href="/docs/run-the-tests">Run the tests yourself</a></li><li data-page-link><a href="/docs/connect-ai">Connect your AI assistant</a></li></ul></section><section><h2>Trust</h2><ul><li data-page-link><a href="/docs/how-we-test">How we test</a></li><li data-page-link><a href="/docs/known-limits">Known limits</a></li></ul></section><section><h2>Reference</h2><ul><li data-page-link><a href="https://github.com/context-stack-org/ContextOps">ContextOps</a></li><li data-page-link><a href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></li><li data-page-link><a href="https://github.com/context-stack-org/contextboundary-gw">contextboundary-gw</a></li><li data-page-link><a href="https://github.com/context-stack-org/Sthala">Sthala</a></li><li data-page-link><a href="https://github.com/context-stack-org/Griha">Griha</a></li></ul></section></nav>
+  <details class="docs-mobile"><summary>Docs pages</summary><nav aria-label="Docs pages"><section><h2>Start here</h2><ul><li data-page-link><a href="/docs/what-is-context-stack">What is Context Stack</a></li><li data-page-link><a href="/docs/every-team">Every team has its own AI</a></li><li data-page-link><a aria-current="page" href="/docs/plan-a-trial">Plan a safe AI trial</a></li><li data-page-link><a href="/hold-and-approve.html">See a step being held</a></li></ul></section><section><h2>Ideas</h2><ul><li data-page-link><a href="/docs/concepts">Words you will see</a></li><li data-page-link><a href="/docs/glossary">Glossary</a></li></ul></section><section><h2>Use it</h2><ul><li data-page-link><a href="/docs/support-tickets">Support tickets</a></li><li data-page-link><a href="/docs/run-the-tests">Run the tests yourself</a></li><li data-page-link><a href="/docs/connect-ai">Connect your AI assistant</a></li></ul></section><section><h2>Trust</h2><ul><li data-page-link><a href="/docs/how-we-test">How we test</a></li><li data-page-link><a href="/docs/known-limits">Known limits</a></li></ul></section><section><h2>Reference</h2><ul><li data-page-link><a href="https://github.com/context-stack-org/ContextOps">ContextOps</a></li><li data-page-link><a href="https://github.com/context-stack-org/ContextBoundary">ContextBoundary</a></li><li data-page-link><a href="https://github.com/context-stack-org/contextboundary-gw">contextboundary-gw</a></li><li data-page-link><a href="https://github.com/context-stack-org/Sthala">Sthala</a></li><li data-page-link><a href="https://github.com/context-stack-org/Griha">Griha</a></li></ul></section></nav></details>
   <main class="docs-paper" id="docs-content">
-    <nav class="docs-toc" aria-label="On this page">
-      <h2>On this page</h2><ul><li><a href="#start-with-one-90-minute-check">Start with one 90-minute check</a></li><li><a href="#see-the-control-working">See the control working</a></li><li><a href="#honest-limits">Honest limits</a></li><li><a href="#claim-limits">Claim limits</a></li></ul>
-    </nav>
+    <nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#start-with-one-90-minute-check">Start with one 90-minute check</a></li><li><a href="#see-the-control-working">See the control working</a></li><li><a href="#good-to-know">Good to know</a></li></ul></nav>
     <div class="docs-reading" data-markdown="/docs/plan-a-trial.md" data-mcp="https://mcp.context-stack.org/mcp">
       <div class="docs-meta">Start here <span>Last updated <time datetime="2026-12-29">2026-12-29</time></span></div>
-      <details class="docs-actions"><summary>Page actions</summary><div><button type="button" data-copy-page hidden>Copy page</button><a href="/docs/plan-a-trial.md">View as text</a><button type="button" data-copy-mcp hidden>Copy MCP address</button><a href="vscode:mcp/install?%7B%22name%22%3A%20%22context-stack%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fmcp.context-stack.org%2Fmcp%22%7D">Add to VS Code</a></div></details>
+      <div class="docs-action-bar">
+        <button type="button" data-copy-page hidden>Copy page</button>
+        <details class="docs-actions"><summary>Page actions</summary><div><a href="/docs/plan-a-trial.md">View as text</a><button type="button" data-copy-mcp hidden>Copy MCP address</button><a href="vscode:mcp/install?%7B%22name%22%3A%20%22context-stack%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fmcp.context-stack.org%2Fmcp%22%7D">Add to VS Code</a></div></details>
+      </div>
       <p class="docs-status" role="status"></p>
-      <article><h1>Plan a safe AI trial</h1>
+      <article><span id="standards-constraints"></span><span id="claim-ceiling"></span><h1>Plan a safe AI trial</h1><details class="docs-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li><a href="#start-with-one-90-minute-check">Start with one 90-minute check</a></li><li><a href="#see-the-control-working">See the control working</a></li><li><a href="#good-to-know">Good to know</a></li></ul></nav></details>
 <p>Before a support team lets an AI helper reset passwords or draft replies, ask one question. What may it do alone, and what must wait for a person?</p>
-<p>These free templates are for support leads and the advisers who help them. Nothing here is sold.</p>
+<p>These free templates are for support leads and the advisers who help them.</p>
 <h2 id="start-with-one-90-minute-check">Start with one 90-minute check</h2>
 <p>Most teams do not need a three-week review to test one AI helper. Meet for 90 minutes with three or four people:</p>
 <ul>
@@ -60,17 +77,12 @@
 <p>Want to watch real rules run locally? Try the open-source gateway on your own computer. It can hold a risky step. It lets a person approve that exact request once. It can also link two risky steps across agents and sessions.</p>
 <p>Gateway v2.5.0 passes 131 written tests. You need Node.js 22.19 or later, and a small policy tool called OPA. The gateway page explains both.</p>
 <p>Need a bigger review later? The kit includes optional templates for larger teams. You get a one-day workshop, a three-week review, and a half-day demo. Everything is open source under Apache-2.0 on GitHub.</p>
-<h2 id="honest-limits">Honest limits</h2>
-<p>This material is not legal advice, not a compliance certificate, and nothing here is for sale.</p>
-<span id="standards-constraints"></span><span id="claim-ceiling"></span><h2 id="claim-limits">Claim limits</h2>
+<h2 id="good-to-know">Good to know</h2>
 <ul>
-<li>AARM is a Cloud Security Alliance standard, not a Context Stack standard.</li>
-<li>Context Stack is AARM-aligned. No conformance claim is made.</li>
-<li>Not listed on the CSA Builder Registry.</li>
-<li>No independent conformance review has been undertaken.</li>
-<li>Griha is a reference implementation, not a product.</li>
+<li>These templates help you prepare. They do not replace legal advice.</li>
+<li>The legal checklist covers a US law today. Questions about India's data protection law are being added.</li>
+<li>Read the <a href="/docs/known-limits">known limits</a> before you plan your trial.</li>
 </ul>
-<p>No engagement has yet been delivered with this kit. The templates are a practitioner's best draft, not a record of past client work. The legal checklist covers a US law today. Questions about India's data protection law are being added.</p>
 </article>
       <nav class="docs-pagination" aria-label="Previous and next pages"><a href="/docs/every-team"><small>Previous</small>Every team has its own AI</a><a href="/docs/concepts"><small>Next</small>Words you will see</a></nav>
     </div>

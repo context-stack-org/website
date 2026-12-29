@@ -2,7 +2,7 @@
 
 Before a support team lets an AI helper reset passwords or draft replies, ask one question. What may it do alone, and what must wait for a person?
 
-These free templates are for support leads and the advisers who help them. Nothing here is sold.
+These free templates are for support leads and the advisers who help them.
 
 ## Start with one 90-minute check
 
@@ -29,10 +29,8 @@ Gateway v2.5.0 passes 131 written tests. You need Node.js 22.19 or later, and a 
 
 Need a bigger review later? The kit includes optional templates for larger teams. You get a one-day workshop, a three-week review, and a half-day demo. Everything is open source under Apache-2.0 on GitHub.
 
-## Honest limits
+## Good to know
 
-This material is not legal advice, not a compliance certificate, and nothing here is for sale.
-
-[CLAIM LIMITS: five lines, unchanged]
-
-No engagement has yet been delivered with this kit. The templates are a practitioner's best draft, not a record of past client work. The legal checklist covers a US law today. Questions about India's data protection law are being added.
+- These templates help you prepare. They do not replace legal advice.
+- The legal checklist covers a US law today. Questions about India's data protection law are being added.
+- Read the [known limits](https://context-stack.org/docs/known-limits) before you plan your trial.

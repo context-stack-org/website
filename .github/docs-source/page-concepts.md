@@ -31,10 +31,9 @@ Take one support ticket with a customer's details in it.
 - **Sthala:** On whose computers is this data while the AI works with it?
 - **Griha:** The same questions, for the data in a home.
 
-[CLAIM LIMITS: five lines, unchanged]
-
 ## Next
 
 - [LINK] See a risky step being held -> https://context-stack.org/hold-and-approve.html
 - [LINK] Support ticket example -> https://context-stack.org/use-case-ams-ticket-agent.html
+- [LINK] Known limits -> https://context-stack.org/docs/known-limits
 - [LINK] Repositories -> https://context-stack.org/repositories.html

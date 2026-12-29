@@ -33,11 +33,11 @@ You keep your own AI, tools and ways of working. You share one small set of rule
 - IT and security people who must say which steps need a person.
 - Developers who want to run the gateway and its tests.
 
-## What it is not
+## How you use it
 
-- Not a product, and not a hosted service.
-- Not an AI model, and not a tool for building agents.
-- Not Contentstack (a content management company) or the CSS term "stacking context".
+- It is open source, under Apache 2.0. You run it yourself.
+- It works next to the AI, agents and tools you already have.
+- Start with one job and one rule. Add more when you trust it.
 
 ## Start here
 

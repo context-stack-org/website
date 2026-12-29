@@ -38,16 +38,13 @@ CONSTRAINTS = [
     "Griha is a reference implementation, not a product.",
 ]
 # Every surface that is required to carry all five, byte-identically.
+# Concepts and Plan a safe AI trial send readers to Known limits for the five claims.
 CONSTRAINT_SURFACES = [
     "index.html",
-    "docs/concepts.html",
     "ai-governance-framework.html",
-    "docs/plan-a-trial.html",
     "llms.txt",
     "README.md",
     "docs/known-limits.html",
-    "docs/concepts.md",
-    "docs/plan-a-trial.md",
     "docs/known-limits.md",
 ]
 for surface in CONSTRAINT_SURFACES:

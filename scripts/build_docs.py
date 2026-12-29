@@ -15,6 +15,8 @@ SOURCE = ROOT / ".github/docs-source"
 SITE = "https://context-stack.org"
 MCP = "https://mcp.context-stack.org/mcp"
 TODAY = "2026-12-29"
+ROBOTS = "index,follow,max-snippet:-1,max-image-preview:large"
+IMAGE = SITE + "/assets/og-image.png"
 PAGES = [
     ("Start here", "what-is-context-stack", "What is Context Stack", "page-what-is.md"),
     ("Start here", "every-team", "Every team has its own AI", "page-every-team.md"),
@@ -76,7 +78,7 @@ def glossary_md(glossary):
         if term["also_called"]:
             lines += ["", "**Also called:** " + ", ".join(term["also_called"])]
         if term["limit"]:
-            lines += ["", term["limit"]]
+            lines += ["", "**Good to know:** " + term["limit"]]
         lines += ["", f'[Read more]({term["read_more"]})']
     return "\n".join(lines) + "\n"
 
@@ -102,7 +104,7 @@ What the gateway decided
 
 Held, not executed. Requires `role:run-lead-apac` to approve before anything runs.
 
-Sealed, and checkable by a stranger
+Sealed, and anyone can check it
 
 **policy** 8ec5c23a…502c7188
 
@@ -128,8 +130,8 @@ def prepare(raw):
     raw = re.sub(r"\[RECORD BLOCK — keep exact\].*?\[END RECORD BLOCK\]", lambda _: receipt_md(), raw, flags=re.S)
     if eyebrow:
         heading, body = raw.split("\n", 1)
-        raw = f"{heading}\n\n{eyebrow}\n\n{body.lstrip()}"
-    return raw.strip() + "\n"
+        raw = f"{eyebrow}\n\n{heading}\n\n{body.lstrip()}"
+    return raw.strip() + "\n", eyebrow
 
 
 class Words(HTMLParser):
@@ -145,7 +147,7 @@ class Words(HTMLParser):
         return " ".join(" ".join(self.words).split())
 
 
-def render(markdown, path):
+def render(markdown, path, eyebrow):
     tokens = MARKDOWN.parse(markdown)
     toc = []
     seen = set()
@@ -172,8 +174,10 @@ def render(markdown, path):
         assert Words(protected).text() == Words(ordinary).text(), "Receipt text differs"
         assert html.count(ordinary) == 1
         html = html.replace(ordinary, f'<div id="receipt-example">\n{protected}</div>\n')
+    if eyebrow:
+        html = html.replace("<p>", '<p class="docs-eyebrow">', 1)
     if path in ("concepts", "plan-a-trial"):
-        html = html.replace('<h2 id="claim-limits">', '<span id="standards-constraints"></span><span id="claim-ceiling"></span><h2 id="claim-limits">')
+        html = html.replace("<h1", '<span id="standards-constraints"></span><span id="claim-ceiling"></span><h1', 1)
     assert Words(html).text() == Words(MARKDOWN.render(markdown)).text(), path
     return re.sub(r"<table>(.*?)</table>", r'<div class="docs-table" tabindex="0" role="region" aria-label="Table"><table>\1</table></div>', html, flags=re.S), toc
 
@@ -188,17 +192,23 @@ def navigation(current):
     )
 
 
-def page_html(slug, group, markdown, glossary, header, footer):
+def page_html(slug, group, markdown, eyebrow, glossary, header, footer, metadata, legacy):
     uri = "/docs/" + slug if slug != "index" else "/docs/"
     md_path = "/docs/" + slug + ".md"
-    title = markdown.splitlines()[0].removeprefix("# ")
-    date = "2026-12-28" if slug == "how-we-test" else glossary["updated"] if slug == "glossary" else TODAY
-    description = next((line for line in markdown.splitlines()[1:] if line and not line.startswith("#")), "Context Stack documentation.")
-    description = Words(MARKDOWN.render(description)).text()
-    article, toc = render(markdown, slug)
-    schema = {"@context": "https://schema.org", "@type": "TechArticle", "headline": title,
+    heading = next(line[2:] for line in markdown.splitlines() if line.startswith("# "))
+    title, description = metadata
+    date = glossary["updated"] if slug == "glossary" else TODAY
+    article, toc = render(markdown, slug, eyebrow)
+    schema = {"@context": "https://schema.org", "@type": "TechArticle", "headline": heading,
               "description": description, "url": SITE + uri, "dateModified": date,
-              "publisher": {"@type": "Organization", "name": "Context Stack", "url": SITE}}
+              "publisher": {"@type": "Organization", "name": "Context Stack Project", "url": SITE},
+              "author": {"@type": "Organization", "name": "Context Stack Project", "url": SITE},
+              "license": "https://www.apache.org/licenses/LICENSE-2.0", "inLanguage": "en",
+              "disambiguatingDescription": CLAIMS[1] + " " + CLAIMS[0]}
+    legacy_keywords = legacy.get("keywords")
+    keywords_tag = f'<meta name="keywords" content="{escape(legacy_keywords, quote=True)}">\n' if legacy_keywords else ""
+    if legacy.get("articleKeywords"):
+        schema["keywords"] = legacy["articleKeywords"]
     if slug == "glossary":
         schema["@type"] = "DefinedTermSet"
         schema["name"] = title
@@ -208,12 +218,18 @@ def page_html(slug, group, markdown, glossary, header, footer):
              "alternateName": list(dict.fromkeys(filter(None, [term["technical_name"], term["shop_floor"], *term["also_called"]])))}
             for term in glossary["terms"]
         ]
-    structured = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
+    structured = "\n".join(
+        '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+        for data in [schema, *legacy.get("additionalStructuredData", [])]
+    )
     links = navigation(uri)
-    nav = f'<label>Find a page<input type="search" class="docs-search" placeholder="Find a page" disabled></label><p class="docs-search-status" role="status"></p>{links}'
+    search = '<div class="docs-find"><label for="docs-search">Find a page</label><input id="docs-search" type="search" class="docs-search" disabled><p class="docs-search-status" role="status"></p></div>'
     toc_html = "".join("<li>" + link(text, "#" + key) + "</li>" for key, text in toc)
+    desktop_toc = f'<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul>{toc_html}</ul></nav>'
+    if toc_html:
+        mobile_toc = f'<details class="docs-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul>{toc_html}</ul></nav></details>'
+        article = article.replace("</h1>", "</h1>" + mobile_toc, 1)
     page_actions = [
-        '<button type="button" data-copy-page hidden>Copy page</button>',
         link("View as text", md_path),
         '<button type="button" data-copy-mcp hidden>Copy MCP address</button>',
     ]
@@ -232,28 +248,44 @@ def page_html(slug, group, markdown, glossary, header, footer):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} | Context Stack</title>
 <meta name="description" content="{escape(description, quote=True)}">
+<meta name="robots" content="{ROBOTS}">
+<meta name="author" content="Context Stack Project">
+{keywords_tag}<meta property="og:title" content="{escape(title, quote=True)} | Context Stack">
+<meta property="og:description" content="{escape(description, quote=True)}">
+<meta property="og:url" content="{SITE}{uri}">
+<meta property="og:type" content="article">
+<meta property="og:image" content="{IMAGE}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{escape(title, quote=True)} | Context Stack">
+<meta name="twitter:description" content="{escape(description, quote=True)}">
+<meta name="twitter:image" content="{IMAGE}">
 <link rel="canonical" href="{SITE}{uri}">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" title="LLM discovery" href="/llms.txt">
 <link rel="alternate" type="text/markdown" href="{md_path}">
 <link rel="help" type="text/plain" href="/llms.txt">
 <link rel="stylesheet" href="/assets/site.css?v=efdcc8180809">
 <link rel="stylesheet" href="/assets/docs.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{structured}</script>
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+{structured}
 <script defer src="/assets/docs.js"></script>
 </head>
 <body class="editorial docs-page">
 <a class="docs-skip" href="#docs-content">Skip to content</a>
 {header}
 <div class="docs-layout">
-  <nav class="docs-sidebar" aria-label="Docs pages"><a class="docs-index" href="/docs/">Docs</a>{nav}</nav>
-  <details class="docs-mobile"><summary>Docs pages</summary><nav aria-label="Docs pages">{nav}</nav></details>
+  <nav class="docs-sidebar" aria-label="Docs pages"><a class="docs-index" href="/docs/">Docs</a>{search}{links}</nav>
+  <details class="docs-mobile"><summary>Docs pages</summary><nav aria-label="Docs pages">{links}</nav></details>
   <main class="docs-paper" id="docs-content">
-    <nav class="docs-toc" aria-label="On this page">
-      <h2>On this page</h2><ul>{toc_html}</ul>
-    </nav>
+    {desktop_toc}
     <div class="docs-reading" data-markdown="{md_path}" data-mcp="{MCP}">
       <div class="docs-meta">{escape(group)} <span>Last updated <time datetime="{date}">{date}</time></span></div>
-      <details class="docs-actions"><summary>Page actions</summary><div>{''.join(page_actions)}</div></details>
+      <div class="docs-action-bar">
+        <button type="button" data-copy-page hidden>Copy page</button>
+        <details class="docs-actions"><summary>Page actions</summary><div>{''.join(page_actions)}</div></details>
+      </div>
       <p class="docs-status" role="status"></p>
       <article>{article}</article>
       <nav class="docs-pagination" aria-label="Previous and next pages">{''.join(before)}</nav>
@@ -287,18 +319,22 @@ def main(check):
     header = re.search(r'<header class="site-header">.*?</header>', index, re.S)[0]
     footer = re.search(r'<footer class="site-footer">.*?</footer>', index, re.S)[0]
     glossary = json.loads(read(SOURCE / "glossary.json"))
-    assert len(glossary["terms"]) == 18
+    assert len(glossary["terms"]) == 19
+    metadata = {}
+    for line in read(SOURCE / "docs-meta.md").splitlines():
+        if line.startswith("| ") and not line.startswith("| Page "):
+            slug, title, description = (cell.strip() for cell in line.strip("|").split("|"))
+            metadata[slug] = (title, description)
+    assert metadata.keys() == {"index", *(slug for _, slug, _, _ in PAGES)}
+    legacy = json.loads(read(SOURCE / "legacy-metadata.json"))
     output = {}
     headers = []
     all_md = []
-    llms = ["# Context Stack", "", "> Open-source documentation for keeping AI agents within limits.",
-            "", "dateModified: " + TODAY, "", *CLAIMS]
     dates = {}
-    section = None
-    for group, slug, label, filename in [("Documentation", "index", "Docs", ""), *PAGES]:
+    for group, slug, _, filename in [("Documentation", "index", "Docs", ""), *PAGES]:
         source = glossary_md(glossary) if slug == "glossary" else index_md() if slug == "index" else read(SOURCE / filename)
-        markdown = prepare(source)
-        html, date = page_html(slug, group, markdown, glossary, header, footer)
+        markdown, eyebrow = prepare(source)
+        html, date = page_html(slug, group, markdown, eyebrow, glossary, header, footer, metadata[slug], legacy.get(slug, {}))
         output["docs/" + slug + ".html"] = html
         output["docs/" + slug + ".md"] = markdown
         uri = "/docs/" if slug == "index" else "/docs/" + slug
@@ -307,13 +343,9 @@ def main(check):
         headers += [uri, link_headers, "", md, "  Content-Type: text/markdown; charset=utf-8", ""]
         dates[uri] = date
         all_md.append((uri, markdown))
-        if group != section:
-            llms += ["", "## " + group, ""]
-            section = group
-        llms.append(f"- [{label}]({SITE}{md})")
-    llms += ["", "## Other resources", "", f"- [Stories for AI assistants]({SITE}/stories-for-assistants.txt)",
-             f"- [MCP endpoint]({MCP})", f"- [Full documentation]({SITE}/llms-full.txt)"]
-    output["llms.txt"] = "\n".join(llms) + "\n"
+    output["llms.txt"], count = re.subn(r"(?m)^dateModified: \d{4}-\d{2}-\d{2}$",
+                                      "dateModified: " + TODAY, read(SOURCE / "llms.txt"))
+    assert count == 1
     output["llms-full.txt"] = "\n\n---\n\n".join(
         re.sub(r"\]\((/[^)]+)\)", lambda match: "](" + SITE + match[1] + ")", markdown.strip())
         for _, markdown in all_md

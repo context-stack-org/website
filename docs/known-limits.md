@@ -1,6 +1,6 @@
 # Known limits
 
-These are the limits of the gateway today. Read them before you plan a trial.
+Every tool has limits. Here are ours in one place, so you can plan your trial around them.
 
 ## What it can and cannot see
 
@@ -27,6 +27,8 @@ These are the limits of the gateway today. Read them before you plan a trial.
 - You run it yourself. It is not a hosted service.
 - Using it for real work needs your own keys, settings and security review.
 - We wrote the tests ourselves. No outside company has tested the gateway.
+- Sthala is an early alpha. Griha is a proof of concept.
+- The trial templates are new. They have not been used in a client engagement yet.
 
 ## Claim limits
 

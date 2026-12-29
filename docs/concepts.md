@@ -1,6 +1,6 @@
-# Words you will see on this site
-
 Concepts
+
+# Words you will see on this site
 
 AI guesses; that is normal. The problem is letting a guess make a final decision.
 
@@ -31,16 +31,9 @@ Take one support ticket with a customer's details in it.
 - **Sthala:** On whose computers is this data while the AI works with it?
 - **Griha:** The same questions, for the data in a home.
 
-## Claim limits
-
-- AARM is a Cloud Security Alliance standard, not a Context Stack standard.
-- Context Stack is AARM-aligned. No conformance claim is made.
-- Not listed on the CSA Builder Registry.
-- No independent conformance review has been undertaken.
-- Griha is a reference implementation, not a product.
-
 ## Next
 
 - [See a risky step being held](https://context-stack.org/hold-and-approve.html)
 - [Support ticket example](https://context-stack.org/use-case-ams-ticket-agent.html)
+- [Known limits](https://context-stack.org/docs/known-limits)
 - [Repositories](https://context-stack.org/repositories.html)

@@ -2,22 +2,33 @@ const normalize = value => value.toLocaleLowerCase().trim();
 
 for (const search of document.querySelectorAll(".docs-search")) {
   search.disabled = false;
-  const scope = search.closest("nav");
-  const sections = [...scope.querySelectorAll("section")];
-  const status = scope.querySelector(".docs-search-status");
-  search.addEventListener("input", () => {
+  const find = search.closest(".docs-find");
+  const sidebar = search.closest("nav");
+  const mobile = document.querySelector(".docs-mobile nav");
+  const breakpoint = matchMedia("(max-width: 760px)");
+  const updateSearch = () => {
+    const sections = document.querySelectorAll(".docs-sidebar section, .docs-mobile section");
+    const status = find.querySelector(".docs-search-status");
     const query = normalize(search.value);
     let count = 0;
     for (const section of sections) {
       const entries = [...section.querySelectorAll("[data-page-link]")];
       for (const entry of entries) {
         entry.hidden = !normalize(entry.textContent).includes(query);
-        if (!entry.hidden) count++;
+        if (!entry.hidden && section.closest("nav") === find.parentElement) count++;
       }
       section.hidden = entries.every(entry => entry.hidden);
     }
     status.textContent = query ? `${count} matching pages and links` : "";
-  });
+  };
+  const moveSearch = () => {
+    if (breakpoint.matches) mobile.prepend(find);
+    else sidebar.querySelector(".docs-index").after(find);
+    updateSearch();
+  };
+  search.addEventListener("input", updateSearch);
+  breakpoint.addEventListener("change", moveSearch);
+  moveSearch();
 }
 
 const reading = document.querySelector(".docs-reading");

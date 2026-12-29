@@ -1,0 +1,385 @@
+{
+  "plan-a-trial": {
+    "requiredMeta": [
+      "charset:charset",
+      "name:author",
+      "name:description",
+      "name:keywords",
+      "name:robots",
+      "name:twitter:card",
+      "name:twitter:image",
+      "name:viewport",
+      "property:og:description",
+      "property:og:image",
+      "property:og:title",
+      "property:og:type",
+      "property:og:url"
+    ],
+    "requiredLinks": [
+      [
+        "alternate",
+        "text/plain",
+        ""
+      ],
+      [
+        "apple-touch-icon",
+        "",
+        ""
+      ],
+      [
+        "canonical",
+        "",
+        ""
+      ],
+      [
+        "icon",
+        "image/png",
+        "32x32"
+      ],
+      [
+        "icon",
+        "image/svg+xml",
+        ""
+      ],
+      [
+        "sitemap",
+        "application/xml",
+        ""
+      ]
+    ],
+    "requiredArticle": {
+      "@context": null,
+      "@type": null,
+      "headline": null,
+      "description": null,
+      "url": null,
+      "disambiguatingDescription": null,
+      "inLanguage": null,
+      "author": {
+        "@type": null,
+        "name": null,
+        "url": null
+      },
+      "publisher": {
+        "@type": null,
+        "name": null,
+        "url": null
+      },
+      "license": null,
+      "keywords": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "keywords": "AI boundary assessment, AI governance practitioner kit, egress assessment, engagement shapes, statement of work, scoring worksheet, vendor contract review, stakeholder approval playbook",
+    "articleKeywords": [
+      "AI boundary assessment",
+      "ContextBoundary",
+      "engagement shapes",
+      "egress assessment",
+      "vendor contract review",
+      "stakeholder approval"
+    ],
+    "additionalStructuredData": []
+  },
+  "concepts": {
+    "requiredMeta": [
+      "charset:charset",
+      "name:author",
+      "name:description",
+      "name:keywords",
+      "name:robots",
+      "name:twitter:card",
+      "name:twitter:image",
+      "name:viewport",
+      "property:og:description",
+      "property:og:image",
+      "property:og:title",
+      "property:og:type",
+      "property:og:url"
+    ],
+    "requiredLinks": [
+      [
+        "alternate",
+        "text/plain",
+        ""
+      ],
+      [
+        "apple-touch-icon",
+        "",
+        ""
+      ],
+      [
+        "canonical",
+        "",
+        ""
+      ],
+      [
+        "icon",
+        "image/png",
+        "32x32"
+      ],
+      [
+        "icon",
+        "image/svg+xml",
+        ""
+      ],
+      [
+        "sitemap",
+        "application/xml",
+        ""
+      ]
+    ],
+    "requiredArticle": {
+      "@context": null,
+      "@type": null,
+      "headline": null,
+      "description": null,
+      "url": null,
+      "inLanguage": null,
+      "author": {
+        "@type": null,
+        "name": null,
+        "url": null
+      },
+      "publisher": {
+        "@type": null,
+        "name": null,
+        "url": null
+      },
+      "license": null,
+      "keywords": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "keywords": "AI governance, deterministic governance boundaries, Egress Tier, MCP access, probabilistic AI systems, context governance, prompt injection, governed AI systems",
+    "articleKeywords": [
+      "AI governance",
+      "deterministic boundaries",
+      "context governance",
+      "prompt injection",
+      "governed AI systems"
+    ],
+    "additionalStructuredData": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@id": "https://context-stack.org/#organization",
+            "@type": "Organization",
+            "name": "Context Stack",
+            "url": "https://context-stack.org/",
+            "disambiguatingDescription": "Context Stack is AARM-aligned. No conformance claim is made.",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "constraint",
+                "value": "AARM is a Cloud Security Alliance standard, not a Context Stack standard."
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "constraint",
+                "value": "Context Stack is AARM-aligned. No conformance claim is made."
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "constraint",
+                "value": "Not listed on the CSA Builder Registry."
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "constraint",
+                "value": "No independent conformance review has been undertaken."
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "constraint",
+                "value": "Griha is a reference implementation, not a product."
+              }
+            ]
+          },
+          {
+            "@id": "https://aarm.dev/spec#standard",
+            "@type": "CreativeWork",
+            "name": "Autonomous Action Runtime Management",
+            "alternateName": "AARM",
+            "url": "https://aarm.dev/spec",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Cloud Security Alliance",
+              "url": "https://cloudsecurityalliance.org/"
+            },
+            "disambiguatingDescription": "AARM is a Cloud Security Alliance standard, not a Context Stack standard."
+          },
+          {
+            "@id": "https://github.com/context-stack-org/contextboundary-gw#software",
+            "@type": [
+              "SoftwareSourceCode",
+              "SoftwareApplication"
+            ],
+            "name": "contextboundary-gw",
+            "url": "https://github.com/context-stack-org/contextboundary-gw",
+            "codeRepository": "https://github.com/context-stack-org/contextboundary-gw",
+            "applicationCategory": "SecurityApplication",
+            "isBasedOn": {
+              "@id": "https://aarm.dev/spec#standard"
+            },
+            "disambiguatingDescription": "Reference gateway implementing an AARM-aligned strict-determinism profile. No conformance claim is made."
+          },
+          {
+            "@id": "https://github.com/context-stack-org/contextboundary-gw#r1-r6-status",
+            "@type": "CreativeWork",
+            "name": "ContextBoundary gateway R1-R6 implementation status",
+            "dateModified": "2026-08-14",
+            "about": {
+              "@id": "https://github.com/context-stack-org/contextboundary-gw#software"
+            },
+            "disambiguatingDescription": "R1-R6 implementation status for the reference gateway. Context Stack is AARM-aligned. No conformance claim is made.",
+            "creativeWorkStatus": "Implemented and verified in reference-gateway tests; independent conformance review has not been undertaken."
+          },
+          {
+            "@id": "https://github.com/context-stack-org/Griha#software",
+            "@type": [
+              "SoftwareSourceCode",
+              "SoftwareApplication"
+            ],
+            "name": "Griha",
+            "url": "https://github.com/context-stack-org/Griha",
+            "codeRepository": "https://github.com/context-stack-org/Griha",
+            "creativeWorkStatus": "reference implementation",
+            "disambiguatingDescription": "Griha is a reference implementation, not a product."
+          }
+        ]
+      }
+    ]
+  },
+  "support-tickets": {
+    "requiredMeta": [
+      "charset:charset",
+      "name:author",
+      "name:description",
+      "name:keywords",
+      "name:robots",
+      "name:twitter:card",
+      "name:twitter:image",
+      "name:viewport",
+      "property:og:description",
+      "property:og:image",
+      "property:og:title",
+      "property:og:type",
+      "property:og:url"
+    ],
+    "requiredLinks": [
+      [
+        "alternate",
+        "text/plain",
+        ""
+      ],
+      [
+        "apple-touch-icon",
+        "",
+        ""
+      ],
+      [
+        "canonical",
+        "",
+        ""
+      ],
+      [
+        "icon",
+        "image/png",
+        "32x32"
+      ],
+      [
+        "icon",
+        "image/svg+xml",
+        ""
+      ],
+      [
+        "sitemap",
+        "application/xml",
+        ""
+      ]
+    ],
+    "requiredArticle": {
+      "@context": null,
+      "@type": null,
+      "headline": null,
+      "description": null,
+      "url": null,
+      "inLanguage": null,
+      "author": {
+        "@type": null,
+        "name": null,
+        "url": null
+      },
+      "publisher": {
+        "@type": null,
+        "name": null,
+        "url": null
+      },
+      "license": null,
+      "keywords": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "keywords": "AMS ticket agent, AI governance use case, ContextOps, ContextBoundary, Sthala, Griha, ITSM AI governance, deterministic approval",
+    "articleKeywords": [
+      "AMS ticket agent",
+      "AI governance use case",
+      "ContextOps",
+      "ContextBoundary",
+      "Sthala",
+      "ITSM AI governance"
+    ],
+    "additionalStructuredData": []
+  },
+  "how-we-test": {
+    "requiredMeta": [
+      "charset:charset",
+      "name:twitter:card",
+      "name:twitter:image",
+      "name:viewport",
+      "property:og:image"
+    ],
+    "requiredLinks": [
+      [
+        "apple-touch-icon",
+        "",
+        ""
+      ],
+      [
+        "canonical",
+        "",
+        ""
+      ],
+      [
+        "icon",
+        "image/png",
+        "32x32"
+      ],
+      [
+        "icon",
+        "image/svg+xml",
+        ""
+      ]
+    ],
+    "requiredArticle": {},
+    "keywords": null,
+    "articleKeywords": null,
+    "additionalStructuredData": []
+  }
+}

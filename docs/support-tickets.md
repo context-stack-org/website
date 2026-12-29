@@ -1,6 +1,6 @@
-# AI helper for support tickets
-
 Example · Support teams
+
+# AI helper for support tickets
 
 Also called AMS (application management services).
 
@@ -8,7 +8,7 @@ An AI helper can summarize tickets, spot missing details, suggest the right team
 
 > AI suggests. Fixed rules and people check, approve, run, and record.
 
-*Example only, not a product or customer story. Works beside your existing service management.*
+*An example. It works beside your existing service management.*
 
 ## One short story
 
@@ -40,7 +40,7 @@ If you have a rule for this pair, the second step waits. A person looks at it an
 
 1. **ContextOps:** Every article has an owner and a date to check it again. This is a way of working. It does not block an old article by itself.
 2. **ContextBoundary:** Your rules say which ticket fields and tools the AI may use, what needs approval, what is refused, and what may leave.
-3. **Sthala:** Helps you decide where the AI should run, based on the data. It is an early alpha.
+3. **Sthala:** Helps you decide where the AI should run, based on the data.
 4. **Gateway:** Applies the ContextBoundary rules to each request and keeps a record. It controls only the requests that go through it.
 
 ## What the record looks like
@@ -61,7 +61,7 @@ What the gateway decided
 
 Held, not executed. Requires `role:run-lead-apac` to approve before anything runs.
 
-Sealed, and checkable by a stranger
+Sealed, and anyone can check it
 
 **policy** 8ec5c23a…502c7188
 

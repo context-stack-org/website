@@ -4,11 +4,9 @@ Context Stack glossary
 
 ## Context Stack
 
-Context Stack is an open-source project for keeping AI agents within limits. The AI suggests, fixed rules outside the AI decide, and risky steps wait for a person.
+Context Stack is an open-source project for keeping AI agents within limits. The AI suggests, fixed rules outside the AI decide, and risky steps wait for a person. It is open source.
 
-It is early work, not a product, and nobody outside the project has reviewed it. It is not Contentstack (a content management company), not the CSS term "stacking context", and not the general idea of layering a prompt.
-
-[Read more](https://context-stack.org/)
+[Read more](https://context-stack.org/docs/what-is-context-stack)
 
 ## ContextOps
 
@@ -16,7 +14,7 @@ ContextOps is the part of Context Stack about what an AI reads: who owns each do
 
 **Shop-floor name:** Latest drawing
 
-It is a way of working. It does not block an old document by itself.
+**Good to know:** It is a way of working. It does not block an old document by itself.
 
 [Read more](https://context-stack.org/ai-governance-framework.html#contextops)
 
@@ -24,7 +22,7 @@ It is a way of working. It does not block an old document by itself.
 
 ContextBoundary is the part of Context Stack that says which data may leave, which tools an AI agent may use, and which steps need a person's yes.
 
-It is a written specification. The gateway is the software that applies it.
+**Good to know:** It is a written specification. The gateway is the software that applies it.
 
 [Read more](https://context-stack.org/ai-governance-framework.html#contextboundary)
 
@@ -32,15 +30,11 @@ It is a written specification. The gateway is the software that applies it.
 
 Sthala is the part of Context Stack that helps you decide where an AI should run: on your own computers or somewhere else, depending on the data.
 
-It is an early alpha.
-
 [Read more](https://context-stack.org/ai-governance-framework.html#sthala)
 
 ## Griha
 
 Griha is a worked example of Context Stack in a home, built on Home Assistant.
-
-It is a proof of concept, not a product.
 
 [Read more](https://context-stack.org/ai-governance-framework.html#griha)
 
@@ -54,7 +48,7 @@ The gateway is a separate program between an AI agent and your systems. It check
 
 **Also called:** reference gateway, MCP gateway
 
-It controls only the requests that go through it.
+**Good to know:** It controls only the requests that go through it.
 
 [Read more](https://github.com/context-stack-org/contextboundary-gw)
 
@@ -66,21 +60,33 @@ A job card is the set of tasks an agent is given: the task, the allowed tools, h
 
 **Also called:** intent envelope, task list
 
-It is optional in the gateway today.
+**Good to know:** It is optional in the gateway today.
 
 [Read more](https://github.com/context-stack-org/contextboundary-gw)
+
+## Held step
+
+A held step is one that the gateway has stopped until a person decides. Nothing runs while it waits.
+
+**Technical name:** Step-up
+
+**Also called:** step_up, hold and approve, hold
+
+**Good to know:** Holding a step is not a yes. The approval is a separate, signed answer.
+
+[Read more](https://context-stack.org/hold-and-approve.html)
 
 ## Approval
 
 An approval is a person's yes to one risky step. It works once, for that exact request, for a limited time. The agent cannot approve itself.
 
-**Technical name:** Approval (step-up)
+**Technical name:** Signed approval
 
 **Shop-floor name:** Signature on the job card
 
-**Also called:** human in the loop, hold and approve, step-up
+**Also called:** human in the loop, signed grant, approval grant
 
-It shows whose key was used, not who was at the keyboard.
+**Good to know:** It shows whose key was used, not who was at the keyboard.
 
 [Read more](https://context-stack.org/hold-and-approve.html)
 
@@ -92,7 +98,7 @@ A session rule holds the second of two steps that are risky together, such as a 
 
 **Also called:** session rules, session sequence
 
-It covers only the pairs you list. A new session starts fresh.
+**Good to know:** It covers only the pairs you list. A new session starts fresh.
 
 [Read more](https://context-stack.org/hold-and-approve.html)
 
@@ -104,9 +110,9 @@ A subject rule follows the same user or supplier across different agents and ses
 
 **Also called:** subject rules, cross-agent rule, cross-session rule
 
-It covers only the pairs you list, within the time you set. Two different names for one person are not connected. A real lockout tag stops the machine; this one makes the next risky step wait.
+**Good to know:** It covers only the pairs you list, within the time you set. Two different names for one person are not connected. A real lockout tag stops the machine; this one makes the next risky step wait.
 
-[Read more](https://context-stack.org/how-we-test.html)
+[Read more](https://context-stack.org/docs/every-team)
 
 ## Record of a decision
 
@@ -118,9 +124,9 @@ For each decision it checks, the gateway writes a sealed record that is linked t
 
 **Also called:** audit record, audit receipt, receipt
 
-It shows that a record was changed. It cannot stop someone from changing or deleting a file.
+**Good to know:** It shows that a record was changed. It cannot stop someone from changing or deleting a file.
 
-[Read more](https://context-stack.org/how-we-test.html)
+[Read more](https://context-stack.org/docs/how-we-test)
 
 ## Data going out
 
@@ -134,11 +140,13 @@ Egress means data leaving your systems, for example a customer's details sent to
 
 ## Data level
 
-The Egress Tier says how freely data may leave. Tier I does not leave by default. Tier II may leave only without names or in totals, with consent or a contract. Tier III may leave when the call is explicitly allowed.
+The Egress Tier says how freely data may leave. Tier I does not leave by default. Tier II may leave only when it is anonymized or added up into totals, with consent or a contract. Tier III may leave when the call is explicitly allowed.
 
 **Technical name:** Egress Tier I, II, III
 
 **Also called:** egress tier
+
+**Good to know:** Removing names alone does not make data anonymous.
 
 [Read more](https://github.com/context-stack-org/ContextBoundary)
 
@@ -160,7 +168,7 @@ A fixed rule gives the same answer to the same question every time, like a calcu
 
 **Also called:** deterministic
 
-[Read more](https://context-stack.org/ai-governance.html)
+[Read more](https://context-stack.org/docs/concepts)
 
 ## Good guess
 
@@ -170,7 +178,7 @@ An AI model makes a good guess. Ask it the same thing twice, and the answer may 
 
 **Also called:** probabilistic
 
-[Read more](https://context-stack.org/ai-governance.html)
+[Read more](https://context-stack.org/docs/concepts)
 
 ## Tricking the AI
 
@@ -180,9 +188,9 @@ Prompt injection is hidden text that tries to give an AI new orders, such as "ig
 
 **Also called:** prompt injection
 
-Context Stack does not detect or prevent prompt injection. It limits what a fooled agent can do through the gateway.
+**Good to know:** Context Stack does not detect or prevent prompt injection. It limits what a fooled agent can do through the gateway.
 
-[Read more](https://context-stack.org/ai-governance.html)
+[Read more](https://context-stack.org/docs/concepts)
 
 ## AARM
 
@@ -191,7 +199,5 @@ AARM is a Cloud Security Alliance standard, not a Context Stack standard. Contex
 **Technical name:** AARM-aligned
 
 **Also called:** AARM
-
-No independent conformance review has been undertaken.
 
 [Read more](https://context-stack.org/ai-governance-framework.html)

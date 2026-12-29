@@ -68,11 +68,11 @@ You keep your own AI, tools and ways of working. You share one small set of rule
 - IT and security people who must say which steps need a person.
 - Developers who want to run the gateway and its tests.
 
-## What it is not
+## How you use it
 
-- Not a product, and not a hosted service.
-- Not an AI model, and not a tool for building agents.
-- Not Contentstack (a content management company) or the CSS term "stacking context".
+- It is open source, under Apache 2.0. You run it yourself.
+- It works next to the AI, agents and tools you already have.
+- Start with one job and one rule. Add more when you trust it.
 
 ## Start here
 
@@ -82,9 +82,9 @@ You keep your own AI, tools and ways of working. You share one small set of rule
 
 ---
 
-# Every team has its own AI. Who hangs the tag on the machine?
-
 For support leads
+
+# Every team has its own AI. Who hangs the tag on the machine?
 
 In a factory, a worker who repairs a machine hangs a tag on it. The next shift sees the tag, even if the two teams never speak. **The tag hangs on the machine, not on the worker.**
 
@@ -109,12 +109,11 @@ Keep your teams, tools and ways of working. Share one small set of rules for the
 
 [See a step being held](https://context-stack.org/hold-and-approve.html)
 
-## Where the picture stops
+## How it works in practice
 
 - A real tag stops the machine. Ours makes the next risky step wait for a person.
 - It works only for the pairs you list, and only within the time you set.
 - Both agents must go through the gateway and use the same name for Ravi.
-- It is early, open-source work. No company has told us yet that it uses it.
 
 ## Try it
 
@@ -130,7 +129,7 @@ Keep your teams, tools and ways of working. Share one small set of rules for the
 
 Before a support team lets an AI helper reset passwords or draft replies, ask one question. What may it do alone, and what must wait for a person?
 
-These free templates are for support leads and the advisers who help them. Nothing here is sold.
+These free templates are for support leads and the advisers who help them.
 
 ## Start with one 90-minute check
 
@@ -157,25 +156,17 @@ Gateway v2.5.0 passes 131 written tests. You need Node.js 22.19 or later, and a 
 
 Need a bigger review later? The kit includes optional templates for larger teams. You get a one-day workshop, a three-week review, and a half-day demo. Everything is open source under Apache-2.0 on GitHub.
 
-## Honest limits
+## Good to know
 
-This material is not legal advice, not a compliance certificate, and nothing here is for sale.
-
-## Claim limits
-
-- AARM is a Cloud Security Alliance standard, not a Context Stack standard.
-- Context Stack is AARM-aligned. No conformance claim is made.
-- Not listed on the CSA Builder Registry.
-- No independent conformance review has been undertaken.
-- Griha is a reference implementation, not a product.
-
-No engagement has yet been delivered with this kit. The templates are a practitioner's best draft, not a record of past client work. The legal checklist covers a US law today. Questions about India's data protection law are being added.
+- These templates help you prepare. They do not replace legal advice.
+- The legal checklist covers a US law today. Questions about India's data protection law are being added.
+- Read the [known limits](https://context-stack.org/docs/known-limits) before you plan your trial.
 
 ---
 
-# Words you will see on this site
-
 Concepts
+
+# Words you will see on this site
 
 AI guesses; that is normal. The problem is letting a guess make a final decision.
 
@@ -206,18 +197,11 @@ Take one support ticket with a customer's details in it.
 - **Sthala:** On whose computers is this data while the AI works with it?
 - **Griha:** The same questions, for the data in a home.
 
-## Claim limits
-
-- AARM is a Cloud Security Alliance standard, not a Context Stack standard.
-- Context Stack is AARM-aligned. No conformance claim is made.
-- Not listed on the CSA Builder Registry.
-- No independent conformance review has been undertaken.
-- Griha is a reference implementation, not a product.
-
 ## Next
 
 - [See a risky step being held](https://context-stack.org/hold-and-approve.html)
 - [Support ticket example](https://context-stack.org/use-case-ams-ticket-agent.html)
+- [Known limits](https://context-stack.org/docs/known-limits)
 - [Repositories](https://context-stack.org/repositories.html)
 
 ---
@@ -228,11 +212,9 @@ Context Stack glossary
 
 ## Context Stack
 
-Context Stack is an open-source project for keeping AI agents within limits. The AI suggests, fixed rules outside the AI decide, and risky steps wait for a person.
+Context Stack is an open-source project for keeping AI agents within limits. The AI suggests, fixed rules outside the AI decide, and risky steps wait for a person. It is open source.
 
-It is early work, not a product, and nobody outside the project has reviewed it. It is not Contentstack (a content management company), not the CSS term "stacking context", and not the general idea of layering a prompt.
-
-[Read more](https://context-stack.org/)
+[Read more](https://context-stack.org/docs/what-is-context-stack)
 
 ## ContextOps
 
@@ -240,7 +222,7 @@ ContextOps is the part of Context Stack about what an AI reads: who owns each do
 
 **Shop-floor name:** Latest drawing
 
-It is a way of working. It does not block an old document by itself.
+**Good to know:** It is a way of working. It does not block an old document by itself.
 
 [Read more](https://context-stack.org/ai-governance-framework.html#contextops)
 
@@ -248,7 +230,7 @@ It is a way of working. It does not block an old document by itself.
 
 ContextBoundary is the part of Context Stack that says which data may leave, which tools an AI agent may use, and which steps need a person's yes.
 
-It is a written specification. The gateway is the software that applies it.
+**Good to know:** It is a written specification. The gateway is the software that applies it.
 
 [Read more](https://context-stack.org/ai-governance-framework.html#contextboundary)
 
@@ -256,15 +238,11 @@ It is a written specification. The gateway is the software that applies it.
 
 Sthala is the part of Context Stack that helps you decide where an AI should run: on your own computers or somewhere else, depending on the data.
 
-It is an early alpha.
-
 [Read more](https://context-stack.org/ai-governance-framework.html#sthala)
 
 ## Griha
 
 Griha is a worked example of Context Stack in a home, built on Home Assistant.
-
-It is a proof of concept, not a product.
 
 [Read more](https://context-stack.org/ai-governance-framework.html#griha)
 
@@ -278,7 +256,7 @@ The gateway is a separate program between an AI agent and your systems. It check
 
 **Also called:** reference gateway, MCP gateway
 
-It controls only the requests that go through it.
+**Good to know:** It controls only the requests that go through it.
 
 [Read more](https://github.com/context-stack-org/contextboundary-gw)
 
@@ -290,21 +268,33 @@ A job card is the set of tasks an agent is given: the task, the allowed tools, h
 
 **Also called:** intent envelope, task list
 
-It is optional in the gateway today.
+**Good to know:** It is optional in the gateway today.
 
 [Read more](https://github.com/context-stack-org/contextboundary-gw)
+
+## Held step
+
+A held step is one that the gateway has stopped until a person decides. Nothing runs while it waits.
+
+**Technical name:** Step-up
+
+**Also called:** step_up, hold and approve, hold
+
+**Good to know:** Holding a step is not a yes. The approval is a separate, signed answer.
+
+[Read more](https://context-stack.org/hold-and-approve.html)
 
 ## Approval
 
 An approval is a person's yes to one risky step. It works once, for that exact request, for a limited time. The agent cannot approve itself.
 
-**Technical name:** Approval (step-up)
+**Technical name:** Signed approval
 
 **Shop-floor name:** Signature on the job card
 
-**Also called:** human in the loop, hold and approve, step-up
+**Also called:** human in the loop, signed grant, approval grant
 
-It shows whose key was used, not who was at the keyboard.
+**Good to know:** It shows whose key was used, not who was at the keyboard.
 
 [Read more](https://context-stack.org/hold-and-approve.html)
 
@@ -316,7 +306,7 @@ A session rule holds the second of two steps that are risky together, such as a 
 
 **Also called:** session rules, session sequence
 
-It covers only the pairs you list. A new session starts fresh.
+**Good to know:** It covers only the pairs you list. A new session starts fresh.
 
 [Read more](https://context-stack.org/hold-and-approve.html)
 
@@ -328,9 +318,9 @@ A subject rule follows the same user or supplier across different agents and ses
 
 **Also called:** subject rules, cross-agent rule, cross-session rule
 
-It covers only the pairs you list, within the time you set. Two different names for one person are not connected. A real lockout tag stops the machine; this one makes the next risky step wait.
+**Good to know:** It covers only the pairs you list, within the time you set. Two different names for one person are not connected. A real lockout tag stops the machine; this one makes the next risky step wait.
 
-[Read more](https://context-stack.org/how-we-test.html)
+[Read more](https://context-stack.org/docs/every-team)
 
 ## Record of a decision
 
@@ -342,9 +332,9 @@ For each decision it checks, the gateway writes a sealed record that is linked t
 
 **Also called:** audit record, audit receipt, receipt
 
-It shows that a record was changed. It cannot stop someone from changing or deleting a file.
+**Good to know:** It shows that a record was changed. It cannot stop someone from changing or deleting a file.
 
-[Read more](https://context-stack.org/how-we-test.html)
+[Read more](https://context-stack.org/docs/how-we-test)
 
 ## Data going out
 
@@ -358,11 +348,13 @@ Egress means data leaving your systems, for example a customer's details sent to
 
 ## Data level
 
-The Egress Tier says how freely data may leave. Tier I does not leave by default. Tier II may leave only without names or in totals, with consent or a contract. Tier III may leave when the call is explicitly allowed.
+The Egress Tier says how freely data may leave. Tier I does not leave by default. Tier II may leave only when it is anonymized or added up into totals, with consent or a contract. Tier III may leave when the call is explicitly allowed.
 
 **Technical name:** Egress Tier I, II, III
 
 **Also called:** egress tier
+
+**Good to know:** Removing names alone does not make data anonymous.
 
 [Read more](https://github.com/context-stack-org/ContextBoundary)
 
@@ -384,7 +376,7 @@ A fixed rule gives the same answer to the same question every time, like a calcu
 
 **Also called:** deterministic
 
-[Read more](https://context-stack.org/ai-governance.html)
+[Read more](https://context-stack.org/docs/concepts)
 
 ## Good guess
 
@@ -394,7 +386,7 @@ An AI model makes a good guess. Ask it the same thing twice, and the answer may 
 
 **Also called:** probabilistic
 
-[Read more](https://context-stack.org/ai-governance.html)
+[Read more](https://context-stack.org/docs/concepts)
 
 ## Tricking the AI
 
@@ -404,9 +396,9 @@ Prompt injection is hidden text that tries to give an AI new orders, such as "ig
 
 **Also called:** prompt injection
 
-Context Stack does not detect or prevent prompt injection. It limits what a fooled agent can do through the gateway.
+**Good to know:** Context Stack does not detect or prevent prompt injection. It limits what a fooled agent can do through the gateway.
 
-[Read more](https://context-stack.org/ai-governance.html)
+[Read more](https://context-stack.org/docs/concepts)
 
 ## AARM
 
@@ -416,15 +408,13 @@ AARM is a Cloud Security Alliance standard, not a Context Stack standard. Contex
 
 **Also called:** AARM
 
-No independent conformance review has been undertaken.
-
 [Read more](https://context-stack.org/ai-governance-framework.html)
 
 ---
 
-# AI helper for support tickets
-
 Example · Support teams
+
+# AI helper for support tickets
 
 Also called AMS (application management services).
 
@@ -432,7 +422,7 @@ An AI helper can summarize tickets, spot missing details, suggest the right team
 
 > AI suggests. Fixed rules and people check, approve, run, and record.
 
-*Example only, not a product or customer story. Works beside your existing service management.*
+*An example. It works beside your existing service management.*
 
 ## One short story
 
@@ -464,7 +454,7 @@ If you have a rule for this pair, the second step waits. A person looks at it an
 
 1. **ContextOps:** Every article has an owner and a date to check it again. This is a way of working. It does not block an old article by itself.
 2. **ContextBoundary:** Your rules say which ticket fields and tools the AI may use, what needs approval, what is refused, and what may leave.
-3. **Sthala:** Helps you decide where the AI should run, based on the data. It is an early alpha.
+3. **Sthala:** Helps you decide where the AI should run, based on the data.
 4. **Gateway:** Applies the ContextBoundary rules to each request and keeps a record. It controls only the requests that go through it.
 
 ## What the record looks like
@@ -485,7 +475,7 @@ What the gateway decided
 
 Held, not executed. Requires `role:run-lead-apac` to approve before anything runs.
 
-Sealed, and checkable by a stranger
+Sealed, and anyone can check it
 
 **policy** 8ec5c23a…502c7188
 
@@ -675,13 +665,13 @@ Context Stack puts a gateway between an AI agent and your systems. Every request
 - That nothing can go wrong. Tests show what we tried, not everything that exists.
 - That the AI gives good answers. We test the gateway, not the model.
 - Anything about requests that do not go through the gateway.
-- We wrote these tests ourselves. No outside company has tested the gateway yet.
+- We wrote these tests ourselves. You can run every one of them.
 
 ---
 
 # Known limits
 
-These are the limits of the gateway today. Read them before you plan a trial.
+Every tool has limits. Here are ours in one place, so you can plan your trial around them.
 
 ## What it can and cannot see
 
@@ -708,6 +698,8 @@ These are the limits of the gateway today. Read them before you plan a trial.
 - You run it yourself. It is not a hosted service.
 - Using it for real work needs your own keys, settings and security review.
 - We wrote the tests ourselves. No outside company has tested the gateway.
+- Sthala is an early alpha. Griha is a proof of concept.
+- The trial templates are new. They have not been used in a client engagement yet.
 
 ## Claim limits
 

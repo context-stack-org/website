@@ -43,4 +43,4 @@ Context Stack puts a gateway between an AI agent and your systems. Every request
 - That nothing can go wrong. Tests show what we tried, not everything that exists.
 - That the AI gives good answers. We test the gateway, not the model.
 - Anything about requests that do not go through the gateway.
-- We wrote these tests ourselves. No outside company has tested the gateway yet.
+- We wrote these tests ourselves. You can run every one of them.
