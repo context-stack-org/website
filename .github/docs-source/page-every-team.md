@@ -23,6 +23,10 @@ Keep your teams, tools and ways of working. Share one small set of rules for the
 4. **Signature.** A person looks and says yes or no. The yes is for this one step, once.
 5. **Logbook.** Each decision is written down. If someone changes the record later, the check finds it.
 
+## Can the gateway do this today?
+
+Yes, since version 2.5.0. The open-source gateway can connect two steps on the same account across different AI agents, teams and sessions. The second step waits until a person approves that exact request. The technical name is a **subject rule**.
+
 [BUTTON] See a step being held -> https://context-stack.org/hold-and-approve.html
 
 ## How it works in practice

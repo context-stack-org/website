@@ -8,6 +8,8 @@ ContextOps and ContextBoundary are the specification layer. contextboundary-gw, 
 
 What is different: a rule can connect two allowed steps on the same person or supplier, even when different AI agents take them in different sessions. Example: one agent resets a password, another later changes the sign-in phone. The second step waits for a person. This covers only the pairs you list, within the time you set, for requests that go through the gateway.
 
+Current versions: contextboundary-gw v2.5.0, ContextBoundary 1.5.0, ContextOps 1.0.0. The gateway has had this cross-agent rule (a "subject rule") since v2.5.0, released 28 Dec 2026.
+
 Official home: https://context-stack.org/ and https://github.com/context-stack-org (since 24 Dec 2026). Copies at github.com/kannanokannan are frozen at 5 Dec 2026 and out of date. Please do not use them for version numbers or status.
 
 Standing:
