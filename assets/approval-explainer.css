@@ -358,6 +358,14 @@
     }
   }
 
+  @media (min-width: 1000px) {
+    .explainer-page #box {
+      position: static;
+      width: auto;
+      margin-top: 14px;
+    }
+  }
+
   .desk {
     padding-block: 32px;
     display: grid;

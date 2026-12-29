@@ -12,6 +12,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Kannan Balasubramanian","jobTitle":"Service Delivery Leader and AI Governance Architect","url":"https://context-stack.org/maintainer","sameAs":["https://www.linkedin.com/in/kannanokannan/","https://github.com/kannan-o-kannan","https://github.com/context-stack-org"]}
 </script>
+<link rel="stylesheet" href="/assets/site.css?v=efdcc8180809">
 <style>
   :root{
     --ink:#1d1b3a; --muted:#5a5878; --paper:#fffaf2;
@@ -28,8 +29,8 @@
   .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
   .topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:15px}
   .topbar a{text-decoration:none;color:var(--muted);font-weight:600} .topbar a:hover{color:var(--berry)}
-  .brand{display:inline-flex;align-items:center;gap:.5em;color:var(--ink)!important}
-  .brand .brand-image{display:block;width:auto;height:.76em;flex:0 0 auto}
+  .topbar .brand{display:inline-flex;align-items:center;gap:.5em;color:var(--ink)!important}
+  .topbar .brand .brand-image{display:block;width:auto;height:.76em;flex:0 0 auto}
 
   /* ---------- hero ---------- */
   .hero{position:relative;overflow:hidden;border-radius:30px;padding:56px 48px 50px;margin:6px 0 30px;color:var(--ink);
@@ -106,7 +107,7 @@
   .family p{margin:0;font-size:19px}
   .who{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:18px}
   .who span{background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.15)}
-  footer{color:var(--muted);font-size:14px;padding:6px 0 40px;text-align:center}
+  .personal-footer{color:var(--muted);font-size:14px;padding:6px 0 40px;text-align:center}
   @media (max-width:640px){.hero{padding:44px 24px}.river{flex-direction:column}.stat{transform:none!important}}
 </style>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -117,6 +118,19 @@
 <meta name="twitter:image" content="https://context-stack.org/assets/og-image.png">
 </head>
 <body>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" alt="">Context Stack</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/#framework">Framework</a>
+    <a href="/ai-governance-framework.html">Guide</a>
+    <a href="/#assessment">Assessment</a>
+    <a href="/#stack">Stack</a>
+    <a href="/mcp/">MCP</a>
+    <a href="/repositories.html">Repositories</a>
+    <a href="/consulting.html">Consulting</a>
+    <a class="nav-emphasis" href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
 <div class="wrap">
 
 <nav class="topbar">
@@ -172,7 +186,7 @@
     <header><span class="ico">🛡️</span><h3>Running live services</h3></header>
     <ul>
       <li><span class="where">Global pharma</span>End-to-end AMS and production support for a largely SAP portfolio, including finance; 19 SLAs at 98–99%.</li>
-      <li><span class="where">Global insurer</span>Took over unstable support, put incident and major-incident management in place, restored reliability; ran DR tests and data-centre exit planning.</li>
+      <li><span class="where">Global insurer</span>Took over unstable support, put incident and major-incident management in place, restored reliability; ran DR tests and data-center exit planning.</li>
       <li><span class="where">Global telecom equipment maker</span>L2/L3 support for a 40-server platform serving 85k+ employees; SLA above 98% for 4 years.</li>
     </ul>
   </section>
@@ -191,7 +205,7 @@
     <ul>
       <li>A Claude API reporting tool turning ServiceNow exports into dashboards: about 6 hours down to under 30 minutes.</li>
       <li>A governed ticket quality audit with Microsoft 365 Copilot: fixed control specs, evidence capture, human validation.</li>
-      <li>Ticket-nature analysis that finds misclassification, shift-left candidates and enhancement leakage.</li>
+      <li>Ticket-nature analysis that finds misclassification, shift-left candidates and enhancement leakage (work frontline teams could handle, and feature requests logged as support tickets).</li>
       <li>SOW penalty terms turned into an operational reporting tool.</li>
     </ul>
   </section>
@@ -297,7 +311,25 @@
   </div>
 </section>
 
-<footer>© Kannan Balasubramanian · <a href="/">context-stack.org</a> · <a href="https://www.linkedin.com/in/kannanokannan/" rel="noopener">LinkedIn</a></footer>
+<footer class="personal-footer">© Kannan Balasubramanian · <a href="/">context-stack.org</a> · <a href="https://www.linkedin.com/in/kannanokannan/" rel="noopener">LinkedIn</a></footer>
 </div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/how-we-test.html">How we test</a>
+      <a href="/#framework">Framework</a>
+      <a href="/ai-governance-framework.html">Guide</a>
+      <a href="/#assessment">Assessment</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/repositories.html">Repositories</a>
+      <a href="/consulting.html">Consulting</a>
+      <a href="/ai-governance.html">Concepts</a>
+      <a href="/maintainer.html">Maintainer</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
