@@ -26,7 +26,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Run the tests yourself", "description": "Commands to run all 131 ContextBoundary gateway tests on your own computer, on Windows, Mac or Linux.", "url": "https://context-stack.org/docs/run-the-tests", "dateModified": "2026-12-29", "publisher": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "author": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "license": "https://www.apache.org/licenses/LICENSE-2.0", "inLanguage": "en", "disambiguatingDescription": "Context Stack is AARM-aligned. No conformance claim is made. AARM is a Cloud Security Alliance standard, not a Context Stack standard."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Run the tests yourself", "description": "Commands to run all 131 ContextBoundary gateway tests on your own computer, on Windows, Mac or Linux.", "url": "https://context-stack.org/docs/run-the-tests", "dateModified": "2026-12-30T09:10:02+05:30", "publisher": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "author": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "license": "https://www.apache.org/licenses/LICENSE-2.0", "inLanguage": "en", "disambiguatingDescription": "Context Stack is AARM-aligned. No conformance claim is made. AARM is a Cloud Security Alliance standard, not a Context Stack standard."}</script>
 <script defer src="/assets/docs.js"></script>
 </head>
 <body class="editorial docs-page">
@@ -48,14 +48,16 @@
   <main class="docs-paper" id="docs-content">
     <nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#get-the-gateway">Get the gateway</a></li><li><a href="#set-two-test-values">Set two test values</a></li><li><a href="#run-the-131-tests">Run the 131 tests</a></li></ul></nav>
     <div class="docs-reading" data-markdown="/docs/run-the-tests.md" data-mcp="https://mcp.context-stack.org/mcp">
-      <div class="docs-meta">Use it <span>Last updated <time datetime="2026-12-29">2026-12-29</time></span></div>
+      <div class="docs-meta">Use it <span>Last updated <time datetime="2026-12-30T09:10:02+05:30">2026-12-30</time></span></div>
       <div class="docs-action-bar">
         <button type="button" data-copy-page hidden>Copy page</button>
         <details class="docs-actions"><summary>Page actions</summary><div><a href="/docs/run-the-tests.md">View as text</a><button type="button" data-copy-mcp hidden>Copy MCP address</button><a href="vscode:mcp/install?%7B%22name%22%3A%20%22context-stack%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fmcp.context-stack.org%2Fmcp%22%7D">Add to VS Code</a></div></details>
       </div>
       <p class="docs-status" role="status"></p>
       <article><h1>Run the tests yourself</h1><details class="docs-toc-mobile"><summary>On this page</summary><nav aria-label="On this page"><ul><li><a href="#get-the-gateway">Get the gateway</a></li><li><a href="#set-two-test-values">Set two test values</a></li><li><a href="#run-the-131-tests">Run the 131 tests</a></li></ul></nav></details>
-<p>You need Git and Node.js 22.19 or later. The two values below are for local tests only. They are not real keys.</p>
+<p>You need Git, Node.js 22.19 or later, and <a href="https://www.openpolicyagent.org/docs/#1-download-opa">OPA</a>, a small policy tool. OPA must be on your PATH. The two values below are for local tests only. They are not real keys.</p>
+<pre><code>opa version
+</code></pre>
 <h2 id="get-the-gateway">Get the gateway</h2>
 <pre><code>git clone https://github.com/context-stack-org/contextboundary-gw.git
 cd contextboundary-gw

@@ -511,7 +511,11 @@ Produced locally from the reference gateway's AMS example — ephemeral test key
 
 # Run the tests yourself
 
-You need Git and Node.js 22.19 or later. The two values below are for local tests only. They are not real keys.
+You need Git, Node.js 22.19 or later, and [OPA](https://www.openpolicyagent.org/docs/#1-download-opa), a small policy tool. OPA must be on your PATH. The two values below are for local tests only. They are not real keys.
+
+```
+opa version
+```
 
 ## Get the gateway
 
