@@ -16,7 +16,7 @@ ContextOps is the part of Context Stack about what an AI reads: who owns each do
 
 **Good to know:** It is a way of working. It does not block an old document by itself.
 
-[Read more](https://context-stack.org/ai-governance-framework.html#contextops)
+[Read more](https://context-stack.org/ai-governance-framework#contextops)
 
 ## ContextBoundary
 
@@ -24,19 +24,19 @@ ContextBoundary is the part of Context Stack that says which data may leave, whi
 
 **Good to know:** It is a written specification. The gateway is the software that applies it.
 
-[Read more](https://context-stack.org/ai-governance-framework.html#contextboundary)
+[Read more](https://context-stack.org/ai-governance-framework#contextboundary)
 
 ## Sthala
 
 Sthala is the part of Context Stack that helps you decide where an AI should run: on your own computers or somewhere else, depending on the data.
 
-[Read more](https://context-stack.org/ai-governance-framework.html#sthala)
+[Read more](https://context-stack.org/ai-governance-framework#sthala)
 
 ## Griha
 
 Griha is a worked example of Context Stack in a home, built on Home Assistant.
 
-[Read more](https://context-stack.org/ai-governance-framework.html#griha)
+[Read more](https://context-stack.org/ai-governance-framework#griha)
 
 ## Gateway
 
@@ -74,7 +74,7 @@ A held step is one that the gateway has stopped until a person decides. Nothing 
 
 **Good to know:** Holding a step is not a yes. The approval is a separate, signed answer.
 
-[Read more](https://context-stack.org/hold-and-approve.html)
+[Read more](https://context-stack.org/hold-and-approve)
 
 ## Approval
 
@@ -88,7 +88,7 @@ An approval is a person's yes to one risky step. It works once, for that exact r
 
 **Good to know:** It shows whose key was used, not who was at the keyboard.
 
-[Read more](https://context-stack.org/hold-and-approve.html)
+[Read more](https://context-stack.org/hold-and-approve)
 
 ## Risky pair in one session
 
@@ -100,7 +100,7 @@ A session rule holds the second of two steps that are risky together, such as a 
 
 **Good to know:** It covers only the pairs you list. A new session starts fresh.
 
-[Read more](https://context-stack.org/hold-and-approve.html)
+[Read more](https://context-stack.org/hold-and-approve)
 
 ## Lockout tag
 
@@ -136,7 +136,7 @@ Egress means data leaving your systems, for example a customer's details sent to
 
 **Also called:** egress control
 
-[Read more](https://context-stack.org/ai-governance-framework.html#contextboundary)
+[Read more](https://context-stack.org/ai-governance-framework#contextboundary)
 
 ## Data level
 
@@ -200,4 +200,4 @@ AARM is a Cloud Security Alliance standard, not a Context Stack standard. Contex
 
 **Also called:** AARM
 
-[Read more](https://context-stack.org/ai-governance-framework.html)
+[Read more](https://context-stack.org/ai-governance-framework)

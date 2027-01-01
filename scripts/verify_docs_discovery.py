@@ -8,6 +8,8 @@ import re
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from build_docs import PAGES
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / ".github/docs-source"
 HOST = "context-stack.org"
@@ -45,7 +47,7 @@ def check_keys(actual, required, field):
 def check_metadata():
     legacy = json.loads((SOURCE / "legacy-metadata.json").read_text(encoding="utf-8"))
     pages = tuple((ROOT / "docs").glob("*.html"))
-    assert len(pages) == 11
+    assert {path.stem for path in pages} == {"index", *(slug for _, slug, _, _ in PAGES)}
     for path in pages:
         html = path.read_text(encoding="utf-8")
         head = Head(html)
@@ -64,7 +66,7 @@ def check_metadata():
         assert additional == prior.get("additionalStructuredData", []), path
         assert schema["inLanguage"] == "en" and schema["author"] and schema["license"], path
         assert "AARM is a Cloud Security Alliance standard, not a Context Stack standard." in schema["disambiguatingDescription"], path
-    print("PASS metadata for 11 docs pages, including retained metadata on all four moved pages.")
+    print(f"PASS metadata for {len(pages)} docs pages, including retained metadata on all four moved pages.")
 
 
 def check_link(address, preview):

@@ -16,7 +16,7 @@ An AI agent resets Ravi's password. Later, another agent, in another chat, wants
 
 If you have a rule for this pair, the second step waits. A person looks at it and says yes or no.
 
-**The limit:** these rules cover only the pairs you list. They match users by the name in the request, so two different names for the same person are not connected.
+**The limit:** these rules cover only the pairs you list. They match users by the user ID in the fields named in the rule, so two different IDs for the same person are not connected.
 
 ## What can run, and what waits
 
@@ -45,7 +45,7 @@ If you have a rule for this pair, the second step waits. A person looks at it an
 
 ## What the record looks like
 
-In this example, an agent asked to make a change. The gateway held it until the right person approves. It was made with test keys and an example policy.
+In this example, an agent asked to make a change, but its level was too low for that tool. The gateway held the step, and nothing ran. The record names the role that is responsible. It was made with test keys and an example policy.
 
 If someone changes the record later, the check finds it and says what is wrong.
 
@@ -73,6 +73,8 @@ Produced locally from the reference gateway's AMS example — ephemeral test key
 
 `node audit/verify-receipt.mjs examples/ams-ticket-change/receipts/sample-receipt.json --public-keys examples/ams-ticket-change/receipts/sample-public-keys.json` It prints `valid: true`, `code: intact`, `event_count: 3`.
 
+The gateway cannot release this kind of hold. A person makes the change, or the owner decides to give the agent a higher level. A single yes works for steps that the agent may take anyway: since version 2.6.0 you can mark such a step so that a person is asked every time.
+
 ## Questions before you start
 
 - Who owns each help article?
@@ -84,7 +86,7 @@ Produced locally from the reference gateway's AMS example — ephemeral test key
 
 ## Next steps
 
-- [Hold-and-approve story](https://context-stack.org/hold-and-approve.html)
-- [Find your AI problem](https://context-stack.org/which-ai-problem.html)
-- [AI governance guide](https://context-stack.org/ai-governance-framework.html)
-- [Repositories](https://context-stack.org/repositories.html)
+- [Hold-and-approve story](https://context-stack.org/hold-and-approve)
+- [Find your AI problem](https://context-stack.org/which-ai-problem)
+- [AI governance guide](https://context-stack.org/ai-governance-framework)
+- [Repositories](https://context-stack.org/repositories)

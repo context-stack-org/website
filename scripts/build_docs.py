@@ -22,6 +22,8 @@ PAGES = [
     ("Start here", "what-is-context-stack", "What is Context Stack", "page-what-is.md"),
     ("Start here", "every-team", "Every team has its own AI", "page-every-team.md"),
     ("Start here", "plan-a-trial", "Plan a safe AI trial", "page-consulting.md"),
+    ("Start here", "questions", "Questions teams ask first", "page-questions.md"),
+    ("Ideas", "contextual-governance", "What is AI contextual governance?", "page-contextual-governance.md"),
     ("Ideas", "concepts", "Words you will see", "page-concepts.md"),
     ("Ideas", "glossary", "Glossary", "glossary.json"),
     ("Use it", "support-tickets", "Support tickets", "page-ams.md"),
@@ -64,7 +66,7 @@ def groups():
     entries = {}
     for group, slug, label, _ in PAGES:
         entries.setdefault(group, []).append((label, "/docs/" + slug))
-    entries["Start here"].append(("See a step being held", "/hold-and-approve.html"))
+    entries["Start here"].append(("See a step being held", "/hold-and-approve"))
     entries["Reference"] = [(name, f"https://github.com/context-stack-org/{name}") for name in REPOS]
     return entries
 
@@ -167,8 +169,8 @@ def render(markdown, path, eyebrow):
                     child.attrSet("href", url.removeprefix(SITE))
     html = MARKDOWN.renderer.render(tokens, MARKDOWN.options, {})
     if path == "every-team":
-        html = html.replace('<a href="/hold-and-approve.html">See a step being held</a>',
-                            '<a class="docs-button" href="/hold-and-approve.html">See a step being held</a>',1)
+        html = html.replace('<a href="/hold-and-approve">See a step being held</a>',
+                            '<a class="docs-button" href="/hold-and-approve">See a step being held</a>',1)
     if path == "support-tickets":
         protected = read(SOURCE / "ams-record.html")
         ordinary = MARKDOWN.render(receipt_md())
@@ -371,8 +373,13 @@ def main(check, fingerprints_only=False):
         print(json.dumps({page: digest(value) for page, value in fingerprints.items()}, indent=2))
         return
     check_fingerprints(registry, fingerprints)
-    output["llms.txt"] = read(SOURCE / "llms.txt")
-    output["llms-full.txt"] = "\n\n---\n\n".join(
+    llms = read(SOURCE / "llms.txt")
+    output["llms.txt"] = llms
+    version_notice = "\n\n".join(
+        paragraph for paragraph in llms.split("\n\n")
+        if paragraph.startswith(("dateModified:", "Latest versions,", "Official home:"))
+    )
+    output["llms-full.txt"] = version_notice + "\n\n---\n\n" + "\n\n---\n\n".join(
         re.sub(r"\]\((/[^)]+)\)", lambda match: "](" + SITE + match[1] + ")", markdown.strip())
         for _, markdown in all_md
     ) + "\n"
@@ -390,6 +397,17 @@ def main(check, fingerprints_only=False):
              "digest": "sha256:" + sha256(skill).hexdigest()}
         ]}, indent=2, ensure_ascii=False) + "\n"
     headers += [skill_url, "  Content-Type: text/markdown; charset=utf-8", ""]
+    catalog = (SOURCE / "ai-catalog.json").read_bytes()
+    for name in ("ai-catalog.json", "ard.json"):
+        url = "/.well-known/" + name
+        output[url.lstrip("/")] = catalog
+        headers += [url, "  Content-Type: application/ai-catalog+json", ""]
+    headers += [
+        "/",
+        '  Link: </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", '
+        '</llms.txt>; rel="help"; type="text/plain", </docs/>; rel="documentation"',
+        "",
+    ]
     output["_headers"] = "\n".join(headers)
     sitemap = read(SOURCE / "sitemap-base.xml")
     for old in REDIRECTS:

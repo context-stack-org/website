@@ -22,7 +22,7 @@ def problem_cards(data, home):
             if story['v'] != group:
                 continue
             key, title = escape(story['k']), escape(story['card'])
-            href = ('/which-ai-problem.html' if home else '') + '#' + key
+            href = ('/which-ai-problem' if home else '') + '#' + key
             picture = story['pic']
             result.append(
                 f'<a class="problem-card" href="{href}">{picture}<span>{title}</span></a>'
@@ -40,7 +40,7 @@ def fallbacks(data):
             f'  <p>{escape(story["prob"])}</p>\n'
             f'  <p><strong>{escape(story["fix"][0])}.</strong> {escape(story["fix"][1])}</p>\n'
             f'  <p>{escape(story["rule"])}</p>\n'
-            f'  <p><a href="/ai-governance-framework.html#{escape(story["fw"].lower())}">{escape(story["fw"])}</a></p>\n'
+            f'  <p><a href="/ai-governance-framework#{escape(story["fw"].lower())}">{escape(story["fw"])}</a></p>\n'
             f'  <a href="{escape(story["secu"])}">{escape(story["fw"])}'
             f' · {escape(story["sec"])}</a>\n'
             '</article>'

@@ -170,7 +170,7 @@
       if (!f) {
         f = mode === "fix" ? c.fix : c.gap;
         k = mode === "fix" ? "fix" : "gap";
-        if (mode === "fix") t = `<a class="step-framework" href="/ai-governance-framework.html#${c.fw.toLowerCase()}">${c.fw}</a>`;
+        if (mode === "fix") t = `<a class="step-framework" href="/ai-governance-framework#${c.fw.toLowerCase()}">${c.fw}</a>`;
       }
       const button = `<button class="nd ${k}" data-n="${i}" aria-pressed="false"><i>${i + 1}</i>${f[0]}</button>`;
       return t ? `<div class="step-with-framework">${button}${t}</div>` : button;

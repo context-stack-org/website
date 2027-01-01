@@ -19,13 +19,15 @@ You keep your own AI, tools and ways of working. You share one small set of rule
 
 ## The parts
 
+ContextOps and ContextBoundary are the specification layer. contextboundary-gw, Sthala and Griha are reference implementations that apply it.
+
 | Part | The question it answers | What it is today |
 |---|---|---|
-| **ContextOps** | Is this information right, up to date, and does someone own it? | A written framework |
+| **ContextOps** | Is this information right, up to date, and does someone own it? | A written specification |
 | **ContextBoundary** | What may leave, and who must say yes? | A written specification |
-| **contextboundary-gw** | Is this request allowed right now? | A gateway you can run on your own computer |
-| **Sthala** | Where should the AI run? | Early alpha |
-| **Griha** | How does this look in a home? | Proof of concept |
+| **contextboundary-gw** | Is this request allowed right now? | Reference gateway you can run on your own computer |
+| **Sthala** | Where should the AI run? | Reference implementation, early alpha |
+| **Griha** | How does this look in a home? | Reference implementation, proof of concept |
 
 ## Who it is for
 

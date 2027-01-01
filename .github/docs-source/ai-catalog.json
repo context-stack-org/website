@@ -1,0 +1,43 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:context-stack.org:server/context-stack-mcp",
+      "displayName": "context-stack-mcp",
+      "type": "application/mcp-server-card+json",
+      "version": "0.1.0",
+      "description": "Look up Context Stack projects, terms and documentation through a read-only MCP server.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "org.context-stack/context-stack-mcp",
+        "title": "context-stack-mcp",
+        "version": "0.1.0",
+        "description": "Read-only MCP server for finding Context Stack projects and documentation.",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://mcp.context-stack.org/mcp",
+            "supportedProtocolVersions": ["2026-07-28", "2025-06-18"]
+          }
+        ]
+      },
+      "representativeQueries": [
+        "Which Context Stack project governs what data an AI agent can send out?",
+        "Where can I find the Context Stack glossary?",
+        "Which parts of Context Stack can I run locally?"
+      ]
+    },
+    {
+      "identifier": "urn:air:context-stack.org:skill/context-stack",
+      "displayName": "Context Stack",
+      "type": "application/agent-skills+md",
+      "url": "https://context-stack.org/.well-known/agent-skills/context-stack/SKILL.md",
+      "description": "Guide for explaining Context Stack and finding its current docs and source repositories.",
+      "representativeQueries": [
+        "How do I explain Context Stack to a team lead?",
+        "Where are the current versions and known limits?",
+        "How can I start a safe AI trial?"
+      ]
+    }
+  ]
+}

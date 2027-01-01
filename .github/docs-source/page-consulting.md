@@ -6,18 +6,18 @@ These free templates are for support leads and the advisers who help them.
 
 ## Start with one 90-minute check
 
-Most teams do not need a three-week review to test one AI helper. Meet for 90 minutes with three or four people:
+Most teams do not need a three-week review to test one AI helper.
 
-- the support lead who owns the ticket queue
-- an IT admin who knows which tools and fields the helper touches
-- a risk, privacy, or legal contact (even for the last 20 minutes)
-- an adviser, if one is helping you
-
-Pick one ticket job. Use the six questions on the [support tickets page](https://context-stack.org/use-case-ams-ticket-agent.html). Leave with one page:
-
-- A **do, ask, or never** list for that helper.
-- Three to five questions for IT, your vendor, or your lawyer.
-- One named owner and a clear go, wait, or stop note.
+1. Meet for 90 minutes with three or four people:
+   - the support lead who owns the ticket queue
+   - an IT admin who knows which tools and fields the helper touches
+   - a risk, privacy, or legal contact (even for the last 20 minutes)
+   - an adviser, if one is helping you
+2. Pick one ticket job. Use the six questions on the [support tickets page](/docs/support-tickets).
+3. Leave with one page:
+   - A **do, ask, or never** list for that helper.
+   - Three to five questions for IT, your vendor, or your lawyer.
+   - One named owner and a clear go, wait, or stop note.
 
 You can preview the hold-and-approve flow in your browser first, with nothing to install.
 
@@ -25,7 +25,7 @@ You can preview the hold-and-approve flow in your browser first, with nothing to
 
 Want to watch real rules run locally? Try the open-source gateway on your own computer. It can hold a risky step. It lets a person approve that exact request once. It can also link two risky steps across agents and sessions.
 
-Gateway v2.5.0 passes 131 written tests. You need Node.js 22.19 or later, and a small policy tool called OPA. The gateway page explains both.
+You need Node.js 22.19 or later, and a small policy tool called OPA. [Run the tests yourself](/docs/run-the-tests).
 
 Need a bigger review later? The kit includes optional templates for larger teams. You get a one-day workshop, a three-week review, and a half-day demo. Everything is open source under Apache-2.0 on GitHub.
 

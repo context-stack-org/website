@@ -126,7 +126,7 @@ try:
             rel = "index.html"
         if rel.endswith("/"):
             rel = rel + "index.html"
-        if re.fullmatch(r"docs/[a-z-]+", rel):
+        if not os.path.splitext(rel)[1]:
             rel += ".html"
         if not os.path.exists(rel):
             dangling.append(loc)

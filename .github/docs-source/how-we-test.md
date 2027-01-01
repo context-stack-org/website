@@ -7,11 +7,17 @@ Context Stack puts a gateway between an AI agent and your systems. Every request
 ## What we believe
 
 1. **Test what must never happen.** It is easy to show that good requests pass. The real question is whether a bad one can.
-2. **Assume the AI can be fooled.** Of the 131 tests, 25 are marked as attacks: false claims, fake approvals, guessed tool names, hidden passwords.
+2. **Assume the AI can be fooled.** Of the 131 scenarios, 25 are marked as attacks: false claims, fake approvals, guessed tool names, hidden passwords.
 3. **A second pair of eyes, always.** One AI builds. Another checks the work. A person approves every release.
 4. **Test the tests.** We switch off a safety check and see if the tests notice. A test that cannot fail proves nothing.
 5. **Test cases we didn't plan.** A program sends random requests all night. A second version of the rules, written separately, must agree on what to stop.
 6. **You're welcome to try it.** Every test comes with the command to run it.
+
+## New in gateway v2.6.0
+
+All 131 scenarios still pass. New tests check three more things: a person can approve one single step, an agent can only act on the accounts or addresses on its job card, and the first use of a new address waits for a person.
+
+[Run the tests yourself](/docs/run-the-tests)
 
 ## The numbers, for gateway v2.5.0
 

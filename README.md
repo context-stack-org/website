@@ -4,26 +4,38 @@ Current status: unversioned website source, with no tagged release. Official hom
 
 Static source for **[context-stack.org](https://context-stack.org/)**, the public front door for the Context Stack projects.
 
-Published with GitHub Pages from `main`. No build step: the files in this repository are the files served.
+The host serves the checked-in files. Run the generators locally when you change their sources.
 
 ## What is here
 
-| Path | Serves |
+| Public address | Serves |
 |---|---|
-| `index.html` | Landing page and guided assessment |
-| `which-ai-problem.html` | Five stories that link to exact framework sections |
-| `ai-governance.html` | AI governance concepts reference |
-| `ai-governance-framework.html` | Framework guide, including AARM standards alignment |
-| `repositories.html` | Repository map |
-| `consulting.html` | ContextBoundary consulting enablement entry point |
-| `use-case-ams-ticket-agent.html` | Public AMS ticket agent use case |
-| `maintainer.html` | Who maintains the project, and the delivery background behind it |
-| `mcp/` | MCP access page |
-| `llms.txt` | Machine-readable discovery file |
-| `sitemap.xml`, `robots.txt` | Crawler directives |
-| `assets/` | Shared styles and explainer assets |
+| `/` | Landing page and guided assessment |
+| `/which-ai-problem` | Five stories that link to framework sections |
+| `/ai-governance-framework` | Framework guide, including AARM standards alignment |
+| `/repositories` | Repository map |
+| `/hold-and-approve` | Interactive example of a step held for approval |
+| `/maintainer` | Project maintainer |
+| `/mcp/` | MCP access |
+| `/docs/` | Documentation index |
+| `/docs/what-is-context-stack` | Project overview |
+| `/docs/every-team` | Rules across agents and teams |
+| `/docs/plan-a-trial` | Safe trial plan |
+| `/docs/questions` | Questions teams ask first |
+| `/docs/contextual-governance` | AI contextual governance |
+| `/docs/concepts` | Governance concepts |
+| `/docs/glossary` | Glossary |
+| `/docs/support-tickets` | IT support ticket example |
+| `/docs/run-the-tests` | Local test instructions |
+| `/docs/connect-ai` | Assistant setup |
+| `/docs/how-we-test` | Test coverage |
+| `/docs/known-limits` | Known limits |
+| `/llms.txt`, `/llms-full.txt` | Assistant discovery and full docs text |
+| `/.well-known/ai-catalog.json`, `/.well-known/ard.json` | MCP server and skill catalog |
+| `/sitemap.xml`, `/robots.txt` | Crawler directives |
+| `/assets/` | Shared styles and explainer assets |
 
-Story copy lives in `scripts/ai-problem-stories.json`. After editing it, run `python scripts/build_ai_problem_pages.py` and commit the refreshed HTML.
+Docs sources live in `.github/docs-source/`. Install the build dependencies with `python -m pip install -r scripts/docs-requirements.txt` and run `python scripts/build_docs.py` after editing those sources. After editing the stories in `scripts/ai-problem-stories.json`, run `python scripts/build_ai_problem_pages.py`.
 
 ## Constraints
 

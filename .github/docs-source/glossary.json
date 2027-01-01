@@ -17,7 +17,7 @@
       "technical_name": "ContextOps",
       "meaning": "ContextOps is the part of Context Stack about what an AI reads: who owns each document, and when it must be checked again.",
       "limit": "It is a way of working. It does not block an old document by itself.",
-      "read_more": "https://context-stack.org/ai-governance-framework.html#contextops",
+      "read_more": "https://context-stack.org/ai-governance-framework#contextops",
       "also_called": []
     },
     {
@@ -26,7 +26,7 @@
       "technical_name": "ContextBoundary",
       "meaning": "ContextBoundary is the part of Context Stack that says which data may leave, which tools an AI agent may use, and which steps need a person's yes.",
       "limit": "It is a written specification. The gateway is the software that applies it.",
-      "read_more": "https://context-stack.org/ai-governance-framework.html#contextboundary",
+      "read_more": "https://context-stack.org/ai-governance-framework#contextboundary",
       "also_called": []
     },
     {
@@ -35,7 +35,7 @@
       "technical_name": "Sthala",
       "meaning": "Sthala is the part of Context Stack that helps you decide where an AI should run: on your own computers or somewhere else, depending on the data.",
       "limit": "",
-      "read_more": "https://context-stack.org/ai-governance-framework.html#sthala",
+      "read_more": "https://context-stack.org/ai-governance-framework#sthala",
       "also_called": []
     },
     {
@@ -44,7 +44,7 @@
       "technical_name": "Griha",
       "meaning": "Griha is a worked example of Context Stack in a home, built on Home Assistant.",
       "limit": "",
-      "read_more": "https://context-stack.org/ai-governance-framework.html#griha",
+      "read_more": "https://context-stack.org/ai-governance-framework#griha",
       "also_called": []
     },
     {
@@ -77,7 +77,7 @@
       "technical_name": "Step-up",
       "meaning": "A held step is one that the gateway has stopped until a person decides. Nothing runs while it waits.",
       "limit": "Holding a step is not a yes. The approval is a separate, signed answer.",
-      "read_more": "https://context-stack.org/hold-and-approve.html",
+      "read_more": "https://context-stack.org/hold-and-approve",
       "also_called": [
         "step_up",
         "hold and approve",
@@ -90,7 +90,7 @@
       "technical_name": "Signed approval",
       "meaning": "An approval is a person's yes to one risky step. It works once, for that exact request, for a limited time. The agent cannot approve itself.",
       "limit": "It shows whose key was used, not who was at the keyboard.",
-      "read_more": "https://context-stack.org/hold-and-approve.html",
+      "read_more": "https://context-stack.org/hold-and-approve",
       "also_called": [
         "human in the loop",
         "signed grant",
@@ -103,7 +103,7 @@
       "technical_name": "Session rule",
       "meaning": "A session rule holds the second of two steps that are risky together, such as a password reset followed by a change of sign-in phone, when both happen in one session.",
       "limit": "It covers only the pairs you list. A new session starts fresh.",
-      "read_more": "https://context-stack.org/hold-and-approve.html",
+      "read_more": "https://context-stack.org/hold-and-approve",
       "also_called": [
         "session rules",
         "session sequence"
@@ -141,7 +141,7 @@
       "technical_name": "Egress",
       "meaning": "Egress means data leaving your systems, for example a customer's details sent to another company's AI.",
       "limit": "",
-      "read_more": "https://context-stack.org/ai-governance-framework.html#contextboundary",
+      "read_more": "https://context-stack.org/ai-governance-framework#contextboundary",
       "also_called": [
         "egress control"
       ]
@@ -208,7 +208,7 @@
       "technical_name": "AARM-aligned",
       "meaning": "AARM is a Cloud Security Alliance standard, not a Context Stack standard. Context Stack is AARM-aligned. No conformance claim is made.",
       "limit": "",
-      "read_more": "https://context-stack.org/ai-governance-framework.html",
+      "read_more": "https://context-stack.org/ai-governance-framework",
       "also_called": [
         "AARM"
       ]

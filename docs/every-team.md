@@ -27,18 +27,20 @@ Keep your teams, tools and ways of working. Share one small set of rules for the
 
 Yes, since version 2.5.0. The open-source gateway can connect two steps on the same account across different AI agents, teams and sessions. The second step waits until a person approves that exact request. The technical name is a **subject rule**.
 
-[See a step being held](https://context-stack.org/hold-and-approve.html)
+[See a step being held](https://context-stack.org/hold-and-approve)
+
+The demo shows one session only.
 
 ## How it works in practice
 
 - A real tag stops the machine. Ours makes the next risky step wait for a person.
 - It works only for the pairs you list, and only within the time you set.
-- Both agents must go through the gateway and use the same name for Ravi.
+- Both agents must go through the gateway and use the same user ID for Ravi.
 
 ## Try it
 
-- [All 131 tests, in plain words](https://context-stack.org/how-we-test.html)
-- [AI helper for support tickets](https://context-stack.org/use-case-ams-ticket-agent.html)
+- [How we test, in plain words](https://context-stack.org/docs/how-we-test)
+- [AI helper for support tickets](https://context-stack.org/docs/support-tickets)
 - [The gateway](https://github.com/context-stack-org/contextboundary-gw)
 
 **One question for you:** which two steps in your work should never happen without a person looking? [Tell us](https://github.com/context-stack-org/ContextBoundary/issues)
