@@ -58,6 +58,11 @@ a:hover {
   text-decoration: underline;
 }
 
+main :is(p, li, dd) a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
 .site-header {
   position: sticky;
   top: 0;

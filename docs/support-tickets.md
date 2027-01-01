@@ -16,7 +16,7 @@ An AI agent resets Ravi's password. Later, another agent, in another chat, wants
 
 If you have a rule for this pair, the second step waits. A person looks at it and says yes or no.
 
-**The limit:** these rules cover only the pairs you list. They match users by the name in the request, so two different names for the same person are not connected.
+**The limit:** these rules cover only the pairs you list. They match users by the user ID in the fields named in the rule, so two different IDs for the same person are not connected.
 
 ## What can run, and what waits
 
@@ -84,7 +84,7 @@ Produced locally from the reference gateway's AMS example — ephemeral test key
 
 ## Next steps
 
-- [Hold-and-approve story](https://context-stack.org/hold-and-approve.html)
-- [Find your AI problem](https://context-stack.org/which-ai-problem.html)
-- [AI governance guide](https://context-stack.org/ai-governance-framework.html)
-- [Repositories](https://context-stack.org/repositories.html)
+- [Hold-and-approve story](https://context-stack.org/hold-and-approve)
+- [Find your AI problem](https://context-stack.org/which-ai-problem)
+- [AI governance guide](https://context-stack.org/ai-governance-framework)
+- [Repositories](https://context-stack.org/repositories)

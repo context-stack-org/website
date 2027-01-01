@@ -13,12 +13,12 @@ REGISTRY = ".github/docs-source/page-dates.json"
 SITE = "https://context-stack.org"
 LEGACY_ROUTES = {
     "/": "index.html",
-    "/ai-governance-framework.html": "ai-governance-framework.html",
-    "/repositories.html": "repositories.html",
+    "/ai-governance-framework": "ai-governance-framework.html",
+    "/repositories": "repositories.html",
     "/mcp/": "mcp/index.html",
-    "/maintainer.html": "maintainer.html",
-    "/hold-and-approve.html": "hold-and-approve.html",
-    "/which-ai-problem.html": "which-ai-problem.html",
+    "/maintainer": "maintainer.html",
+    "/hold-and-approve": "hold-and-approve.html",
+    "/which-ai-problem": "which-ai-problem.html",
 }
 BLOCKS = {
     "address", "article", "aside", "blockquote", "br", "dd", "details", "div", "dl", "dt", "fieldset",
@@ -74,8 +74,10 @@ def revision_value(value):
 
 
 def check_transition(before, after):
-    for path in before.keys() & after.keys():
-        old, new = before[path], after[path]
+    for path, new in after.items():
+        old = before.get(path) or before.get(path + ".html")
+        if old is None:
+            continue
         text_changed = old["text_sha256"] != new["text_sha256"]
         date_changed = old["lastmod"] != new["lastmod"]
         if text_changed and not date_changed:

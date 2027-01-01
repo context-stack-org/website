@@ -1,57 +1,65 @@
 {
   "/docs/": {
-    "lastmod": "2026-12-29",
-    "text_sha256": "b06df4d37f5d1b0d3adb35932f9dbc4c97e07f1f3aa4bf351aa6d95e6390fc42"
+    "lastmod": "2027-01-01",
+    "text_sha256": "c7c65ef2811fd115a5ab472d17988430d830a33b528473d26b0e0a2456203aaa"
   },
   "/docs/what-is-context-stack": {
-    "lastmod": "2026-12-29",
-    "text_sha256": "ee678cf054b67ddb8279d837f468a670f600789460c7cc655cbdc187c980fa0e"
+    "lastmod": "2027-01-01",
+    "text_sha256": "a202c95844a8f3101a365ecc4e4e8f3cd224039f6e56a37c28f2c85c151066c7"
   },
   "/docs/every-team": {
-    "lastmod": "2026-12-29",
-    "text_sha256": "65b416e7528cc193b97f3b3aa76ea447385c1558372fadaf6fc658ce2ab7718e"
+    "lastmod": "2027-01-01",
+    "text_sha256": "d2bf6c05196a1628b7b11c1b640a13489fa5f5147507d7675bad2f5b692a5fa7"
   },
   "/docs/plan-a-trial": {
-    "lastmod": "2026-12-29",
-    "text_sha256": "26285c540bf7109343eec614660940765006f4c8036a4b18ab453b3cc5972050"
+    "lastmod": "2027-01-01",
+    "text_sha256": "e73f479cb6a4d2065d55f90bc73bc38600f7ac9f64097e25f1d6755a0367074f"
+  },
+  "/docs/questions": {
+    "lastmod": "2027-01-01",
+    "text_sha256": "885f50f6af5e2fb272052aadcc186c3e7a3d465dbbdba7999d6b5462568cbdc3"
+  },
+  "/docs/contextual-governance": {
+    "lastmod": "2027-01-01",
+    "text_sha256": "d9cc60642a254135d7be5578e22fcb6f423c4d8a7d7919d10b8a91c2a4f76c1f"
   },
   "/docs/concepts": {
-    "lastmod": "2026-12-29",
-    "text_sha256": "7db2da408eb14131904ea4d36966c76dd1c5604acf1e202854189cc8d670afa1"
+    "lastmod": "2027-01-01",
+    "text_sha256": "36c2975c19001450b1ecaacab0fd6595eb8dcdf609b783c3baf53dc4ed0060ec"
   },
   "/docs/glossary": {
     "lastmod": "2026-12-29",
     "text_sha256": "a7aed1d1902f461fdd2da72a01c289f7528ba6062637e340f3b3ddd587309f39"
   },
   "/docs/support-tickets": {
-    "lastmod": "2026-12-29",
-    "text_sha256": "34d3959a071ec5ce0d40629c26f4c742f0e8046ac29a831de0f5ae926ab8bae7"
+    "lastmod": "2027-01-01",
+    "text_sha256": "ff852d77b932e7319fbae0ca61eaf8923599d9efbdb4312f7ccf92ac8fabcb59"
   },
   "/docs/run-the-tests": {
-    "lastmod": "2026-12-30T09:10:02+05:30",
-    "text_sha256": "3dd5e54c3ceb9b7595c7c16fb6d1f41ad13110004abf67000d06962de290998b"
+    "lastmod": "2027-01-01",
+    "text_sha256": "b7e947c0d4d68a80583cb2f4c027bf3438b67c5f24fee0be8576fca0de167977"
   },
   "/docs/connect-ai": {
     "lastmod": "2026-12-29",
     "text_sha256": "b9182f8f8c5312e9cb7ae750550f92fd029c82ec6f08b8e153a6e9d1a6abb878"
   },
   "/docs/how-we-test": {
-    "lastmod": "2026-12-29",
-    "text_sha256": "efe925ceeb37a4ba4667b1814dc0403db59775dd5623d9ca8460823244d4e724"
+    "lastmod": "2027-01-01",
+    "text_sha256": "d97ff43eadf7dbecd1268e31005f09065b22b541068f6b33e0759c32ed8973d2"
   },
   "/docs/known-limits": {
-    "lastmod": "2026-12-29",
-    "text_sha256": "d85de31eb22c525a01c0356c378cd678e0a6ce5b6cc9a24695cd28f1e791ad0e"
+    "lastmod": "2027-01-01",
+    "text_sha256": "69ca9eb6304e06c643a533a7d4006e310538f6d7e6f30b955f4b8c360f32dbf4"
   },
   "/": {
-    "lastmod": "2026-12-30T09:10:02+05:30",
-    "text_sha256": "292ed5ee6ab52d07cc75e646c551dc99f0c997dcae0f4eabcca1e8b070e994dd"
+    "lastmod": "2027-01-01",
+    "text_sha256": "a2b7b085c3b9edebfe92b68f30f28bab5f99216c8310e8399d3cc3dccedb6b43"
   },
-  "/ai-governance-framework.html": {
-    "lastmod": "2026-12-29",
-    "text_sha256": "34999150cb78fc48b204fe02d8f3ae296fe6ad4c16fa1a996a16bcffaae5edf4"
+  "/ai-governance-framework": {
+    "lastmod": "2027-01-01",
+    "text_sha256": "882c3b1ed3e72204fbedbb61e69b53851ed61c474dbd00b87e974378c6e77531"
   },
-  "/repositories.html": {
+  "/repositories": {
     "lastmod": "2026-12-27",
     "text_sha256": "e8eb1f6b9f942736c6f0ed2e204491c773849e3b676069c5b2f7837469523ccc"
   },
@@ -59,15 +67,15 @@
     "lastmod": "2026-12-29",
     "text_sha256": "4dc3f15ae9a084c2fc2bf65dbf91485dd693f1031751004f97de8af158934885"
   },
-  "/maintainer.html": {
+  "/maintainer": {
     "lastmod": "2026-12-30T09:16:21+05:30",
     "text_sha256": "869a5a264cd055900741008f1e60273a77b317ee6bab3a63975ee28f625d2b27"
   },
-  "/hold-and-approve.html": {
+  "/hold-and-approve": {
     "lastmod": "2026-12-28",
     "text_sha256": "1832f5da53c98ec79be04b9e9995ae6955a5bebefaccd3631bb78529d8be0689"
   },
-  "/which-ai-problem.html": {
+  "/which-ai-problem": {
     "lastmod": "2026-12-28",
     "text_sha256": "b000ee7cb51f8da72e13448ee5db6eb19e61726f31fabd8cf9144fa984e721d7"
   }

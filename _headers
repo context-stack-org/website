@@ -22,6 +22,18 @@
 /docs/plan-a-trial.md
   Content-Type: text/markdown; charset=utf-8
 
+/docs/questions
+  Link: </docs/questions.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/questions.md
+  Content-Type: text/markdown; charset=utf-8
+
+/docs/contextual-governance
+  Link: </docs/contextual-governance.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
+
+/docs/contextual-governance.md
+  Content-Type: text/markdown; charset=utf-8
+
 /docs/concepts
   Link: </docs/concepts.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="help"; type="text/plain"
 
@@ -66,3 +78,12 @@
 
 /.well-known/agent-skills/context-stack/SKILL.md
   Content-Type: text/markdown; charset=utf-8
+
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json
+
+/.well-known/ard.json
+  Content-Type: application/ai-catalog+json
+
+/
+  Link: </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="help"; type="text/plain", </docs/>; rel="documentation"

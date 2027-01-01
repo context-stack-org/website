@@ -5,10 +5,12 @@
 - [What is Context Stack](/docs/what-is-context-stack)
 - [Every team has its own AI](/docs/every-team)
 - [Plan a safe AI trial](/docs/plan-a-trial)
-- [See a step being held](/hold-and-approve.html)
+- [Questions teams ask first](/docs/questions)
+- [See a step being held](/hold-and-approve)
 
 ## Ideas
 
+- [What is AI contextual governance?](/docs/contextual-governance)
 - [Words you will see](/docs/concepts)
 - [Glossary](/docs/glossary)
 

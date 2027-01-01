@@ -8,12 +8,12 @@
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta name="author" content="Context Stack Project">
 <meta name="keywords" content="AI governance framework, enterprise AI governance, context engineering, MCP access, AI operating model, context governance, AI egress governance">
-<link rel="canonical" href="https://context-stack.org/ai-governance-framework.html">
+<link rel="canonical" href="https://context-stack.org/ai-governance-framework">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="alternate" type="text/plain" title="LLM discovery" href="/llms.txt">
 <meta property="og:title" content="AI Governance Framework | Context Stack">
 <meta property="og:description" content="Open-source framework for governing AI context ownership, data egress, runtime placement, and delivery decisions.">
-<meta property="og:url" content="https://context-stack.org/ai-governance-framework.html">
+<meta property="og:url" content="https://context-stack.org/ai-governance-framework">
 <meta property="og:type" content="article">
 <script type="application/ld+json">
 {
@@ -21,7 +21,7 @@
   "@type": "TechArticle",
   "headline": "AI Governance Framework",
   "description": "Context Stack is an open-source AI governance framework for enterprise AI context, data egress, runtime placement, and governed delivery.",
-  "url": "https://context-stack.org/ai-governance-framework.html",
+  "url": "https://context-stack.org/ai-governance-framework",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -54,13 +54,13 @@
 <meta property="og:image" content="https://context-stack.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://context-stack.org/assets/og-image.png">
-<script type="application/ld+json" id="page-revision">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://context-stack.org/ai-governance-framework.html", "dateModified": "2026-12-29"}</script>
+<script type="application/ld+json" id="page-revision">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://context-stack.org/ai-governance-framework", "dateModified": "2027-01-01"}</script>
 </head>
 <body class="editorial editorial-subpage">
 <header class="site-header">
-  <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" alt="">Context Stack</a>
+  <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" width="70" height="50" alt="">Context Stack</a>
   <nav class="site-nav" aria-label="Primary">
-    <a href="/ai-governance-framework.html">Framework</a>
+    <a href="/ai-governance-framework">Framework</a>
     <a href="/#assessment">Assessment</a>
     <a href="/#stack">Stack</a>
     <a href="/docs/plan-a-trial">Consulting</a>
@@ -75,7 +75,7 @@
       <div class="framework-intro">
         <p class="editorial-kicker">Guide</p>
         <h1><span>Treat AI like a new colleague.</span> <span>Trust it a little more each week.</span></h1>
-        <p class="framework-lede">Give it the right papers, a clear list of what needs a yes, and a proper place to work. Check what it did. Then give it a little more. Context Stack is a free set of rules and working examples to help you do that.</p>
+        <p class="framework-lede">Give it the right papers, a clear list of what needs a yes, and a proper place to work. Check what it did. Then give it a little more. Context Stack is a free set of rules and working examples to help you do that. <a href="/docs/contextual-governance">What is AI contextual governance?</a></p>
       </div>
       <figure class="framework-diagram">
         <figcaption class="sr-only">Someone asks, and ContextOps checks whether the information the AI uses is still true. The AI suggests an action, and ContextBoundary checks whether the action is allowed. The action can go ahead, be held for a person or be stopped. The decision is recorded. Sthala addresses where the AI runs.</figcaption>
@@ -111,7 +111,7 @@
             <p>Every document you register for AI needs a named owner and a rule for when to check it again.</p>
             <p class="framework-limit"><b>Limit:</b> It is a way of working for people. It does not block an old document by itself.</p>
             <div class="framework-card-links">
-              <a href="/which-ai-problem.html#context">See the story: an old document</a>
+              <a href="/which-ai-problem#context">See the story: an old document</a>
               <a class="editorial-button primary" href="https://github.com/context-stack-org/ContextOps">Open ContextOps</a>
             </div>
           </div>
@@ -127,7 +127,7 @@
             <p>Written rules decide what may leave and which actions run, wait for a person, or stop. An open-source gateway applies them.</p>
             <p class="framework-limit"><b>Limit:</b> It covers only what passes through it, and only the rules you write.</p>
             <div class="framework-card-links">
-              <a href="/which-ai-problem.html#action">See the story: an action nobody approved</a>
+              <a href="/which-ai-problem#action">See the story: an action nobody approved</a>
               <a class="editorial-button primary" href="https://github.com/context-stack-org/ContextBoundary">Open ContextBoundary</a>
             </div>
           </div>
@@ -143,7 +143,7 @@
             <p>Helps you choose the place for each job: on your own machine, in your building or in the cloud.</p>
             <p class="framework-limit"><b>Limit:</b> Early alpha. It cannot stop someone copying a record into another tool.</p>
             <div class="framework-card-links">
-              <a href="/which-ai-problem.html#runtime">See the story: where should it run?</a>
+              <a href="/which-ai-problem#runtime">See the story: where should it run?</a>
               <a class="editorial-button primary" href="https://github.com/context-stack-org/Sthala">Open Sthala</a>
             </div>
           </div>
@@ -191,8 +191,8 @@
       <div>
         <p class="editorial-kicker">Check it yourself</p>
         <h2>Proof from our internal tests</h2>
-        <p>Clone the gateway, install it and run the tests on your own machine. At v2.5.0 there are 131 test scenarios. No AI model makes the decisions, and every audited decision leaves a sealed record.</p>
-        <a class="editorial-button" href="https://github.com/context-stack-org/contextboundary-gw/tree/v2.5.0#quickstart">Run the gateway tests</a>
+        <p>Clone the gateway, install it and run the tests on your own machine. Gateway v2.6.0 adds a suite for step approvals and job card targets. No AI model makes the decisions, and every audited decision leaves a sealed record.</p>
+        <a class="editorial-button" href="/docs/run-the-tests">Run the gateway tests</a>
       </div>
       <div class="framework-callout">
         <h3>Two limits worth stating plainly</h3>
@@ -249,15 +249,15 @@
   <div class="footer-inner">
     <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
     <nav class="footer-links" aria-label="Footer">
-      <a href="/how-we-test.html">How we test</a>
+      <a href="/docs/how-we-test">How we test</a>
       <a href="/#framework">Framework</a>
-      <a href="/ai-governance-framework.html">Guide</a>
+      <a href="/ai-governance-framework">Guide</a>
       <a href="/#assessment">Assessment</a>
       <a href="/mcp/">MCP</a>
-      <a href="/repositories.html">Repositories</a>
-      <a href="/consulting.html">Consulting</a>
-      <a href="/ai-governance.html">Concepts</a>
-      <a href="/maintainer.html">Maintainer</a>
+      <a href="/repositories">Repositories</a>
+      <a href="/docs/plan-a-trial">Consulting</a>
+      <a href="/docs/concepts">Concepts</a>
+      <a href="/maintainer">Maintainer</a>
       <a href="/llms.txt">llms.txt</a>
       <a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
     </nav>
