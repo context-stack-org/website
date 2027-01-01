@@ -26,7 +26,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Run the tests yourself", "description": "Commands to run the ContextBoundary gateway v2.6.0 tests on your own computer, on Windows, Mac or Linux.", "url": "https://context-stack.org/docs/run-the-tests", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "author": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "license": "https://www.apache.org/licenses/LICENSE-2.0", "inLanguage": "en", "disambiguatingDescription": "Context Stack is AARM-aligned. No conformance claim is made. AARM is a Cloud Security Alliance standard, not a Context Stack standard."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Run the tests yourself", "description": "Commands to run the ContextBoundary gateway v2.6.0 tests on your own computer, on Windows, Mac or Linux.", "url": "https://context-stack.org/docs/run-the-tests", "dateModified": "2027-01-01T21:36:46+05:30", "publisher": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "author": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "license": "https://www.apache.org/licenses/LICENSE-2.0", "inLanguage": "en", "disambiguatingDescription": "Context Stack is AARM-aligned. No conformance claim is made. AARM is a Cloud Security Alliance standard, not a Context Stack standard."}</script>
 <script defer src="/assets/docs.js"></script>
 </head>
 <body class="editorial docs-page">
@@ -48,7 +48,7 @@
   <main class="docs-paper" id="docs-content">
     <nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#get-gateway-v2-6-0">Get gateway v2.6.0</a></li><li><a href="#set-two-test-values">Set two test values</a></li><li><a href="#run-the-tests">Run the tests</a></li></ul></nav>
     <div class="docs-reading" data-markdown="/docs/run-the-tests.md" data-mcp="https://mcp.context-stack.org/mcp">
-      <div class="docs-meta">Use it <span>Last updated <time datetime="2027-01-01">2027-01-01</time></span></div>
+      <div class="docs-meta">Use it <span>Last updated <time datetime="2027-01-01T21:36:46+05:30">2027-01-01</time></span></div>
       <div class="docs-action-bar">
         <button type="button" data-copy-page hidden>Copy page</button>
         <details class="docs-actions"><summary>Page actions</summary><div><a href="/docs/run-the-tests.md">View as text</a><button type="button" data-copy-mcp hidden>Copy MCP address</button><a href="vscode:mcp/install?%7B%22name%22%3A%20%22context-stack%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fmcp.context-stack.org%2Fmcp%22%7D">Add to VS Code</a></div></details>
@@ -86,7 +86,68 @@ npm run test:r6
 npm run test:r8
 npm run test:server-discover
 </code></pre>
-<p>The release lists 131 legacy conformance scenarios. The step approval suite also checks single-step approval, job card targets and remembered targets. See <a href="/docs/how-we-test">How we test</a> for the release's counts and what they cover.</p>
+<div class="docs-table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Coverage</th>
+<th>Local execution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test:conformance</code></td>
+<td>65 scenarios for the core rules and 18 optional scenarios for sequences of actions in one session</td>
+<td>Two separate gateways on your computer</td>
+</tr>
+<tr>
+<td><code>test:session-rules</code></td>
+<td>Runs the scenarios for sequences of actions in one session on their own</td>
+<td>Gateway on your computer</td>
+</tr>
+<tr>
+<td><code>test:step-approvals</code></td>
+<td>Checks approval of individual steps, who or what a job card allows, which targets the gateway remembers, what the approver sees, and how decisions are recorded and checked later</td>
+<td>Local gateway and a stand-in tool server that records what it receives</td>
+</tr>
+<tr>
+<td><code>test:interception</code></td>
+<td>93 assertions check which tools an agent can see, how calls and their replies are checked, and whether unsupported requests are blocked</td>
+<td>Local gateway and a stand-in tool server that records what it receives</td>
+</tr>
+<tr>
+<td><code>test:receipts</code></td>
+<td>10 assertions check that decision records link in order and can be verified with public keys</td>
+<td>Node.js</td>
+</tr>
+<tr>
+<td><code>test:intent-envelope</code></td>
+<td>28 assertions check that the written limits for a job stay fixed once the job starts</td>
+<td>Gateway on your computer</td>
+</tr>
+<tr>
+<td><code>test:r4</code></td>
+<td>Checks when a result is changed or a step is held until it can proceed, and whether the gateway keeps count of the actions allowed for the job</td>
+<td>Local gateway and a stand-in tool server that records what it receives</td>
+</tr>
+<tr>
+<td><code>test:r6</code></td>
+<td>17 assertions check signed requests, key changes, repeated requests and verification with public keys</td>
+<td>Gateway on your computer</td>
+</tr>
+<tr>
+<td><code>test:r8</code></td>
+<td>10 assertions check that OpenTelemetry sends monitoring data</td>
+<td>Node.js with a local program that collects the data</td>
+</tr>
+<tr>
+<td><code>test:server-discover</code></td>
+<td>15 assertions check that the gateway answers discovery requests itself and uses the rules to decide what to show</td>
+<td>Local gateway and a stand-in tool server that records what it receives</td>
+</tr>
+</tbody>
+</table></div>
+<p>The release lists 131 scenarios. The step approval suite also checks single-step approval, job card targets and remembered targets. See <a href="/docs/how-we-test">How we test</a> for the release's counts and what they cover.</p>
 </article>
       <nav class="docs-pagination" aria-label="Previous and next pages"><a href="/docs/support-tickets"><small>Previous</small>Support tickets</a><a href="/docs/connect-ai"><small>Next</small>Connect your AI assistant</a></nav>
     </div>

@@ -15,19 +15,19 @@ Every tool has limits. Here are ours in one place, so you can plan your trial ar
 ## Rules for risky pairs
 
 - They cover only the pairs you list, within the time you set.
-- Tools that act on the same person or supplier must use the same identifier in the fields named in the rule.
+- Every tool must use the same ID for the same person or supplier, in the fields that the rule names.
 - They work inside one gateway setup.
 
 ## Job card targets
 
 - A job card can list the addresses or accounts for a job. The gateway compares them in the fields that your rules name. It does not see a second recipient in another field, in the text or behind a link.
+- One approval for a new address opens that address for the same tool, for 90 days unless you choose otherwise. It counts for every agent with the same responsible role, with any content. To be asked each time, use the setting for every call.
 
 ## Approvals and records
 
 - An approval shows whose key was used, not who was at the keyboard.
 - On one laptop, one person can hold every key.
 - A changed record can be detected. Nothing stops someone from deleting a file.
-- One approval for a new address opens that address for the same tool, for 90 days unless you choose otherwise. It counts for every agent with the same responsible role, with any content. To be asked each time, use the setting for every call.
 - The record does not show short values in plain text, but somebody can guess them by trying. So an exported record is not anonymous. Requests held by the older way still store their content.
 - Whoever holds the gateway's own signing key can write a new history. Keep a copy of the record in another place.
 

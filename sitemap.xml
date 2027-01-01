@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://context-stack.org/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-01T21:36:46+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -72,11 +72,11 @@
   </url>
   <url>
     <loc>https://context-stack.org/docs/support-tickets</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-01T21:36:46+05:30</lastmod>
   </url>
   <url>
     <loc>https://context-stack.org/docs/run-the-tests</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-01T21:36:46+05:30</lastmod>
   </url>
   <url>
     <loc>https://context-stack.org/docs/connect-ai</loc>
@@ -84,10 +84,10 @@
   </url>
   <url>
     <loc>https://context-stack.org/docs/how-we-test</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-01T21:36:46+05:30</lastmod>
   </url>
   <url>
     <loc>https://context-stack.org/docs/known-limits</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-01T21:36:46+05:30</lastmod>
   </url>
 </urlset>

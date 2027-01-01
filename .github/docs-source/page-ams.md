@@ -44,7 +44,7 @@ If you have a rule for this pair, the second step waits. A person looks at it an
 
 ## What the record looks like
 
-In this example, an agent asked to make a change. The gateway held it until the right person approves. It was made with test keys and an example policy.
+In this example, an agent asked to make a change, but its level was too low for that tool. The gateway held the step, and nothing ran. The record names the role that is responsible. It was made with test keys and an example policy.
 
 If someone changes the record later, the check finds it and says what is wrong.
 
@@ -61,6 +61,8 @@ node audit/verify-receipt.mjs examples/ams-ticket-change/receipts/sample-receipt
 [OUTPUT]
 valid: true, code: intact, event_count: 3.
 [END RECORD BLOCK]
+
+The gateway cannot release this kind of hold. A person makes the change, or the owner decides to give the agent a higher level. A single yes works for steps that the agent may take anyway: since version 2.6.0 you can mark such a step so that a person is asked every time.
 
 ## Questions before you start
 

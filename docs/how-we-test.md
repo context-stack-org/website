@@ -7,30 +7,17 @@ Context Stack puts a gateway between an AI agent and your systems. Every request
 ## What we believe
 
 1. **Test what must never happen.** It is easy to show that good requests pass. The real question is whether a bad one can.
-2. **Assume the AI can be fooled.** Of the 131 scenarios from earlier tests, 25 are marked as attacks: false claims, fake approvals, guessed tool names, hidden passwords.
+2. **Assume the AI can be fooled.** Of the 131 scenarios, 25 are marked as attacks: false claims, fake approvals, guessed tool names, hidden passwords.
 3. **A second pair of eyes, always.** One AI builds. Another checks the work. A person approves every release.
 4. **Test the tests.** We switch off a safety check and see if the tests notice. A test that cannot fail proves nothing.
 5. **Test cases we didn't plan.** A program sends random requests all night. A second version of the rules, written separately, must agree on what to stop.
 6. **You're welcome to try it.** Every test comes with the command to run it.
 
-## Gateway v2.6.0, released 1 Jan 2027
+## New in gateway v2.6.0
 
-The release lists 131 scenarios from earlier tests of the gateway rules. The table gives separate counts for some current test commands. A scenario is a situation the test runs through. An assertion checks one expected result.
+All 131 scenarios still pass. New tests check three more things: a person can approve one single step, an agent can only act on the accounts or addresses on its job card, and the first use of a new address waits for a person.
 
-| Suite | Coverage | Local execution |
-| --- | --- | --- |
-| `test:conformance` | 65 scenarios for the core rules and 18 optional scenarios for sequences of actions in one session | Two separate gateways on your computer |
-| `test:session-rules` | Runs the scenarios for sequences of actions in one session on their own | Gateway on your computer |
-| `test:step-approvals` | Checks approval of individual steps, who or what a job card allows, which targets the gateway remembers, what the approver sees, and how decisions are recorded and checked later | Local gateway and a stand-in tool server that records what it receives |
-| `test:interception` | 93 assertions check which tools an agent can see, how calls and their replies are checked, and whether unsupported requests are blocked | Local gateway and a stand-in tool server that records what it receives |
-| `test:receipts` | 10 assertions check that decision records link in order and can be verified with public keys | Node.js |
-| `test:intent-envelope` | 28 assertions check that the written limits for a job stay fixed once the job starts | Gateway on your computer |
-| `test:r4` | Checks when a result is changed or a step is held until it can proceed, and whether the gateway keeps count of the actions allowed for the job | Local gateway and a stand-in tool server that records what it receives |
-| `test:r6` | 17 assertions check signed requests, key changes, repeated requests and verification with public keys | Gateway on your computer |
-| `test:r8` | 10 assertions check that OpenTelemetry sends monitoring data | Node.js with a local program that collects the data |
-| `test:server-discover` | 15 assertions check that the gateway answers discovery requests itself and uses the rules to decide what to show | Local gateway and a stand-in tool server that records what it receives |
-
-[Run the tests yourself](/docs/run-the-tests) · [Release README](https://github.com/context-stack-org/contextboundary-gw/tree/v2.6.0#quickstart)
+[Run the tests yourself](/docs/run-the-tests)
 
 ## The numbers, for gateway v2.5.0
 

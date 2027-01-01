@@ -26,7 +26,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Known limits", "description": "What the Context Stack gateway cannot see or check today, and what you need before using it for real work.", "url": "https://context-stack.org/docs/known-limits", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "author": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "license": "https://www.apache.org/licenses/LICENSE-2.0", "inLanguage": "en", "disambiguatingDescription": "Context Stack is AARM-aligned. No conformance claim is made. AARM is a Cloud Security Alliance standard, not a Context Stack standard."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Known limits", "description": "What the Context Stack gateway cannot see or check today, and what you need before using it for real work.", "url": "https://context-stack.org/docs/known-limits", "dateModified": "2027-01-01T21:36:46+05:30", "publisher": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "author": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "license": "https://www.apache.org/licenses/LICENSE-2.0", "inLanguage": "en", "disambiguatingDescription": "Context Stack is AARM-aligned. No conformance claim is made. AARM is a Cloud Security Alliance standard, not a Context Stack standard."}</script>
 <script defer src="/assets/docs.js"></script>
 </head>
 <body class="editorial docs-page">
@@ -48,7 +48,7 @@
   <main class="docs-paper" id="docs-content">
     <nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-it-can-and-cannot-see">What it can and cannot see</a></li><li><a href="#rules-for-risky-pairs">Rules for risky pairs</a></li><li><a href="#job-card-targets">Job card targets</a></li><li><a href="#approvals-and-records">Approvals and records</a></li><li><a href="#how-ready-it-is">How ready it is</a></li><li><a href="#claim-limits">Claim limits</a></li><li><a href="#found-another-one">Found another one?</a></li></ul></nav>
     <div class="docs-reading" data-markdown="/docs/known-limits.md" data-mcp="https://mcp.context-stack.org/mcp">
-      <div class="docs-meta">Trust <span>Last updated <time datetime="2027-01-01">2027-01-01</time></span></div>
+      <div class="docs-meta">Trust <span>Last updated <time datetime="2027-01-01T21:36:46+05:30">2027-01-01</time></span></div>
       <div class="docs-action-bar">
         <button type="button" data-copy-page hidden>Copy page</button>
         <details class="docs-actions"><summary>Page actions</summary><div><a href="/docs/known-limits.md">View as text</a><button type="button" data-copy-mcp hidden>Copy MCP address</button><a href="vscode:mcp/install?%7B%22name%22%3A%20%22context-stack%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fmcp.context-stack.org%2Fmcp%22%7D">Add to VS Code</a></div></details>
@@ -69,19 +69,19 @@
 <h2 id="rules-for-risky-pairs">Rules for risky pairs</h2>
 <ul>
 <li>They cover only the pairs you list, within the time you set.</li>
-<li>Tools that act on the same person or supplier must use the same identifier in the fields named in the rule.</li>
+<li>Every tool must use the same ID for the same person or supplier, in the fields that the rule names.</li>
 <li>They work inside one gateway setup.</li>
 </ul>
 <h2 id="job-card-targets">Job card targets</h2>
 <ul>
 <li>A job card can list the addresses or accounts for a job. The gateway compares them in the fields that your rules name. It does not see a second recipient in another field, in the text or behind a link.</li>
+<li>One approval for a new address opens that address for the same tool, for 90 days unless you choose otherwise. It counts for every agent with the same responsible role, with any content. To be asked each time, use the setting for every call.</li>
 </ul>
 <h2 id="approvals-and-records">Approvals and records</h2>
 <ul>
 <li>An approval shows whose key was used, not who was at the keyboard.</li>
 <li>On one laptop, one person can hold every key.</li>
 <li>A changed record can be detected. Nothing stops someone from deleting a file.</li>
-<li>One approval for a new address opens that address for the same tool, for 90 days unless you choose otherwise. It counts for every agent with the same responsible role, with any content. To be asked each time, use the setting for every call.</li>
 <li>The record does not show short values in plain text, but somebody can guess them by trying. So an exported record is not anonymous. Requests held by the older way still store their content.</li>
 <li>Whoever holds the gateway's own signing key can write a new history. Keep a copy of the record in another place.</li>
 </ul>

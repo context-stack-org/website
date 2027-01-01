@@ -27,7 +27,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI helper for support tickets", "description": "What an AI helper may do with IT support tickets, what must wait for a person, and what the decision record looks like.", "url": "https://context-stack.org/docs/support-tickets", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "author": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "license": "https://www.apache.org/licenses/LICENSE-2.0", "inLanguage": "en", "disambiguatingDescription": "Context Stack is AARM-aligned. No conformance claim is made. AARM is a Cloud Security Alliance standard, not a Context Stack standard.", "keywords": ["AMS ticket agent", "AI governance use case", "ContextOps", "ContextBoundary", "Sthala", "ITSM AI governance"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI helper for support tickets", "description": "What an AI helper may do with IT support tickets, what must wait for a person, and what the decision record looks like.", "url": "https://context-stack.org/docs/support-tickets", "dateModified": "2027-01-01T21:36:46+05:30", "publisher": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "author": {"@type": "Organization", "name": "Context Stack Project", "url": "https://context-stack.org"}, "license": "https://www.apache.org/licenses/LICENSE-2.0", "inLanguage": "en", "disambiguatingDescription": "Context Stack is AARM-aligned. No conformance claim is made. AARM is a Cloud Security Alliance standard, not a Context Stack standard.", "keywords": ["AMS ticket agent", "AI governance use case", "ContextOps", "ContextBoundary", "Sthala", "ITSM AI governance"]}</script>
 <script defer src="/assets/docs.js"></script>
 </head>
 <body class="editorial docs-page">
@@ -49,7 +49,7 @@
   <main class="docs-paper" id="docs-content">
     <nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#one-short-story">One short story</a></li><li><a href="#what-can-run-and-what-waits">What can run, and what waits</a></li><li><a href="#how-one-ticket-moves">How one ticket moves</a></li><li><a href="#what-the-record-looks-like">What the record looks like</a></li><li><a href="#questions-before-you-start">Questions before you start</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav>
     <div class="docs-reading" data-markdown="/docs/support-tickets.md" data-mcp="https://mcp.context-stack.org/mcp">
-      <div class="docs-meta">Use it <span>Last updated <time datetime="2027-01-01">2027-01-01</time></span></div>
+      <div class="docs-meta">Use it <span>Last updated <time datetime="2027-01-01T21:36:46+05:30">2027-01-01</time></span></div>
       <div class="docs-action-bar">
         <button type="button" data-copy-page hidden>Copy page</button>
         <details class="docs-actions"><summary>Page actions</summary><div><a href="/docs/support-tickets.md">View as text</a><button type="button" data-copy-mcp hidden>Copy MCP address</button><a href="vscode:mcp/install?%7B%22name%22%3A%20%22context-stack%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fmcp.context-stack.org%2Fmcp%22%7D">Add to VS Code</a></div></details>
@@ -94,7 +94,7 @@
 <li><strong>Gateway:</strong> Applies the ContextBoundary rules to each request and keeps a record. It controls only the requests that go through it.</li>
 </ol>
 <h2 id="what-the-record-looks-like">What the record looks like</h2>
-<p>In this example, an agent asked to make a change. The gateway held it until the right person approves. It was made with test keys and an example policy.</p>
+<p>In this example, an agent asked to make a change, but its level was too low for that tool. The gateway held the step, and nothing ran. The record names the role that is responsible. It was made with test keys and an example policy.</p>
 <p>If someone changes the record later, the check finds it and says what is wrong.</p>
 <div id="receipt-example">
 <div class="receipt-panel">
@@ -125,6 +125,7 @@
       </div>
     </div>
 </div>
+<p>The gateway cannot release this kind of hold. A person makes the change, or the owner decides to give the agent a higher level. A single yes works for steps that the agent may take anyway: since version 2.6.0 you can mark such a step so that a person is asked every time.</p>
 <h2 id="questions-before-you-start">Questions before you start</h2>
 <ul>
 <li>Who owns each help article?</li>

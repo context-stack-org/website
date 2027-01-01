@@ -553,7 +553,7 @@ If you have a rule for this pair, the second step waits. A person looks at it an
 
 ## What the record looks like
 
-In this example, an agent asked to make a change. The gateway held it until the right person approves. It was made with test keys and an example policy.
+In this example, an agent asked to make a change, but its level was too low for that tool. The gateway held the step, and nothing ran. The record names the role that is responsible. It was made with test keys and an example policy.
 
 If someone changes the record later, the check finds it and says what is wrong.
 
@@ -580,6 +580,8 @@ Sealed, and anyone can check it
 Produced locally from the reference gateway's AMS example — ephemeral test keys, example policy. Alter the agent signature, any payload field, the hash chain or the gateway seal and each fails with a different named code. Verify it yourself, from a clean clone of the reference gateway:
 
 `node audit/verify-receipt.mjs examples/ams-ticket-change/receipts/sample-receipt.json --public-keys examples/ams-ticket-change/receipts/sample-public-keys.json` It prints `valid: true`, `code: intact`, `event_count: 3`.
+
+The gateway cannot release this kind of hold. A person makes the change, or the owner decides to give the agent a higher level. A single yes works for steps that the agent may take anyway: since version 2.6.0 you can mark such a step so that a person is asked every time.
 
 ## Questions before you start
 
@@ -649,7 +651,20 @@ npm run test:r8
 npm run test:server-discover
 ```
 
-The release lists 131 legacy conformance scenarios. The step approval suite also checks single-step approval, job card targets and remembered targets. See [How we test](https://context-stack.org/docs/how-we-test) for the release's counts and what they cover.
+| Suite | Coverage | Local execution |
+| --- | --- | --- |
+| `test:conformance` | 65 scenarios for the core rules and 18 optional scenarios for sequences of actions in one session | Two separate gateways on your computer |
+| `test:session-rules` | Runs the scenarios for sequences of actions in one session on their own | Gateway on your computer |
+| `test:step-approvals` | Checks approval of individual steps, who or what a job card allows, which targets the gateway remembers, what the approver sees, and how decisions are recorded and checked later | Local gateway and a stand-in tool server that records what it receives |
+| `test:interception` | 93 assertions check which tools an agent can see, how calls and their replies are checked, and whether unsupported requests are blocked | Local gateway and a stand-in tool server that records what it receives |
+| `test:receipts` | 10 assertions check that decision records link in order and can be verified with public keys | Node.js |
+| `test:intent-envelope` | 28 assertions check that the written limits for a job stay fixed once the job starts | Gateway on your computer |
+| `test:r4` | Checks when a result is changed or a step is held until it can proceed, and whether the gateway keeps count of the actions allowed for the job | Local gateway and a stand-in tool server that records what it receives |
+| `test:r6` | 17 assertions check signed requests, key changes, repeated requests and verification with public keys | Gateway on your computer |
+| `test:r8` | 10 assertions check that OpenTelemetry sends monitoring data | Node.js with a local program that collects the data |
+| `test:server-discover` | 15 assertions check that the gateway answers discovery requests itself and uses the rules to decide what to show | Local gateway and a stand-in tool server that records what it receives |
+
+The release lists 131 scenarios. The step approval suite also checks single-step approval, job card targets and remembered targets. See [How we test](https://context-stack.org/docs/how-we-test) for the release's counts and what they cover.
 
 ---
 
@@ -733,30 +748,17 @@ Context Stack puts a gateway between an AI agent and your systems. Every request
 ## What we believe
 
 1. **Test what must never happen.** It is easy to show that good requests pass. The real question is whether a bad one can.
-2. **Assume the AI can be fooled.** Of the 131 scenarios from earlier tests, 25 are marked as attacks: false claims, fake approvals, guessed tool names, hidden passwords.
+2. **Assume the AI can be fooled.** Of the 131 scenarios, 25 are marked as attacks: false claims, fake approvals, guessed tool names, hidden passwords.
 3. **A second pair of eyes, always.** One AI builds. Another checks the work. A person approves every release.
 4. **Test the tests.** We switch off a safety check and see if the tests notice. A test that cannot fail proves nothing.
 5. **Test cases we didn't plan.** A program sends random requests all night. A second version of the rules, written separately, must agree on what to stop.
 6. **You're welcome to try it.** Every test comes with the command to run it.
 
-## Gateway v2.6.0, released 1 Jan 2027
+## New in gateway v2.6.0
 
-The release lists 131 scenarios from earlier tests of the gateway rules. The table gives separate counts for some current test commands. A scenario is a situation the test runs through. An assertion checks one expected result.
+All 131 scenarios still pass. New tests check three more things: a person can approve one single step, an agent can only act on the accounts or addresses on its job card, and the first use of a new address waits for a person.
 
-| Suite | Coverage | Local execution |
-| --- | --- | --- |
-| `test:conformance` | 65 scenarios for the core rules and 18 optional scenarios for sequences of actions in one session | Two separate gateways on your computer |
-| `test:session-rules` | Runs the scenarios for sequences of actions in one session on their own | Gateway on your computer |
-| `test:step-approvals` | Checks approval of individual steps, who or what a job card allows, which targets the gateway remembers, what the approver sees, and how decisions are recorded and checked later | Local gateway and a stand-in tool server that records what it receives |
-| `test:interception` | 93 assertions check which tools an agent can see, how calls and their replies are checked, and whether unsupported requests are blocked | Local gateway and a stand-in tool server that records what it receives |
-| `test:receipts` | 10 assertions check that decision records link in order and can be verified with public keys | Node.js |
-| `test:intent-envelope` | 28 assertions check that the written limits for a job stay fixed once the job starts | Gateway on your computer |
-| `test:r4` | Checks when a result is changed or a step is held until it can proceed, and whether the gateway keeps count of the actions allowed for the job | Local gateway and a stand-in tool server that records what it receives |
-| `test:r6` | 17 assertions check signed requests, key changes, repeated requests and verification with public keys | Gateway on your computer |
-| `test:r8` | 10 assertions check that OpenTelemetry sends monitoring data | Node.js with a local program that collects the data |
-| `test:server-discover` | 15 assertions check that the gateway answers discovery requests itself and uses the rules to decide what to show | Local gateway and a stand-in tool server that records what it receives |
-
-[Run the tests yourself](https://context-stack.org/docs/run-the-tests) · [Release README](https://github.com/context-stack-org/contextboundary-gw/tree/v2.6.0#quickstart)
+[Run the tests yourself](https://context-stack.org/docs/run-the-tests)
 
 ## The numbers, for gateway v2.5.0
 
@@ -809,19 +811,19 @@ Every tool has limits. Here are ours in one place, so you can plan your trial ar
 ## Rules for risky pairs
 
 - They cover only the pairs you list, within the time you set.
-- Tools that act on the same person or supplier must use the same identifier in the fields named in the rule.
+- Every tool must use the same ID for the same person or supplier, in the fields that the rule names.
 - They work inside one gateway setup.
 
 ## Job card targets
 
 - A job card can list the addresses or accounts for a job. The gateway compares them in the fields that your rules name. It does not see a second recipient in another field, in the text or behind a link.
+- One approval for a new address opens that address for the same tool, for 90 days unless you choose otherwise. It counts for every agent with the same responsible role, with any content. To be asked each time, use the setting for every call.
 
 ## Approvals and records
 
 - An approval shows whose key was used, not who was at the keyboard.
 - On one laptop, one person can hold every key.
 - A changed record can be detected. Nothing stops someone from deleting a file.
-- One approval for a new address opens that address for the same tool, for 90 days unless you choose otherwise. It counts for every agent with the same responsible role, with any content. To be asked each time, use the setting for every call.
 - The record does not show short values in plain text, but somebody can guess them by trying. So an exported record is not anonymous. Requests held by the older way still store their content.
 - Whoever holds the gateway's own signing key can write a new history. Keep a copy of the record in another place.
 
