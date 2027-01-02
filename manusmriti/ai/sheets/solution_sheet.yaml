@@ -25,7 +25,7 @@ agents: []
 blocks: []                          # from Tailoring
 blocks_left_out:                    # which one, why, two signatures, or none
 data_levels: { Restricted: [], Controlled: [], Open: [] }
-supervisor:                         # rules and who decides a clash, or none
+supervisor:                         # rules and who decides a conflict, or none
 proof_before_start:                 # 6.1
   error_is:
   correct_in_a_row:                 # lowest number from the damage level

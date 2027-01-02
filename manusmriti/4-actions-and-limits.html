@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/docs.css">
 <link rel="stylesheet" href="/assets/manusmriti.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/4-actions-and-limits", "headline": "Domain 4: Actions and limits", "dateModified": "2027-01-02T14:46:50+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/4-actions-and-limits", "headline": "Domain 4: Actions and limits", "dateModified": "2027-01-02T14:55:37+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
 <script src="/assets/manusmriti.js" defer></script>
 </head>
 <body class="editorial docs-page standard-page">
@@ -192,7 +192,7 @@
 <tbody>
 <tr>
 <th scope="row">Purpose</th>
-<td>Require human approval where an error is hard to undo and there is time to ask</td>
+<td>Require human approval where an error is hard to undo and there is time for an approval</td>
 </tr>
 <tr>
 <th scope="row">Phase</th>
@@ -212,7 +212,7 @@
 </tr>
 <tr class="mandatory-row">
 <th scope="row">Rule</th>
-<td><div class="rule-line"><span class="rule-id">4.3-R1</span> The approver must see the change, the old value, the new value, the person or object affected and the reason for the approval.</div><div class="rule-line"><span class="rule-id">4.3-R2</span> One approval is valid for one exact step and must not be passed to another agent.</div><div class="rule-line"><span class="rule-id">4.3-R3</span> Amounts must be added up for each target and period, so that a large step cannot be split to avoid approval.</div><div class="rule-line"><span class="rule-id">4.3-R4</span> Nobody may approve a job that they requested.</div><div class="rule-line"><span class="rule-id">4.3-R5</span> Nobody may approve both steps of a risky pair, including as a substitute.</div><div class="rule-line"><span class="rule-id">4.3-R6</span> If no answer is received in time, the step must not be executed.</div><div class="rule-line"><span class="rule-id">4.3-R7</span> Before a step that is hard to undo, two independent sources must confirm the underlying fact.</div><div class="rule-line"><span class="rule-id">4.3-R8</span> If the sources differ, a person must decide.</div><div class="rule-line"><span class="rule-id">4.3-R9</span> If a step can be split, the reversible part must be executed first and the final part only after a waiting time.</div><div class="rule-line"><span class="rule-id">4.3-R10</span> A fact used by several agents must be kept in one place.</div><div class="rule-line"><span class="rule-id">4.3-R11</span> If this fact is withdrawn, all these agents must wait.</div><div class="rule-line"><span class="rule-id">4.3-R12</span> If systems use different numbers for the same person, supplier or object, one shared number must connect them.</div><div class="rule-line"><span class="rule-id">4.3-R13</span> If a rule blocks the correct step, owner and security may jointly approve an exception for one step, once, signed and recorded.</div><div class="rule-line"><span class="rule-id">4.3-R14</span> An agent may request an exception but must never approve one</div></td>
+<td><div class="rule-line"><span class="rule-id">4.3-R1</span> The approver must see the change, the old value, the new value, the person or object affected and the reason for the approval.</div><div class="rule-line"><span class="rule-id">4.3-R2</span> One approval is valid for one exact step and must not be passed to another agent.</div><div class="rule-line"><span class="rule-id">4.3-R3</span> Amounts must be added up for each target and period, so that a large step cannot be split to avoid approval.</div><div class="rule-line"><span class="rule-id">4.3-R4</span> Nobody may approve a job that they requested.</div><div class="rule-line"><span class="rule-id">4.3-R5</span> Nobody may approve both steps of a risky pair, including as a substitute.</div><div class="rule-line"><span class="rule-id">4.3-R6</span> If no answer is received in time, the step must not be executed.</div><div class="rule-line"><span class="rule-id">4.3-R7</span> Before a step that is hard to undo, two independent sources must confirm the underlying fact.</div><div class="rule-line"><span class="rule-id">4.3-R8</span> If the sources differ, a person must decide.</div><div class="rule-line"><span class="rule-id">4.3-R9</span> If a step can be split, the reversible part must be executed first and the final part only after a waiting time.</div><div class="rule-line"><span class="rule-id">4.3-R10</span> A fact used by several agents must be kept in one place.</div><div class="rule-line"><span class="rule-id">4.3-R10</span> If this fact is withdrawn, all these agents must wait.</div><div class="rule-line"><span class="rule-id">4.3-R11</span> If systems use different numbers for the same person, supplier or object, one shared number must connect them.</div><div class="rule-line"><span class="rule-id">4.3-R12</span> If a rule blocks the correct step, owner and security may jointly approve an exception for one step, once, signed and recorded.</div><div class="rule-line"><span class="rule-id">4.3-R13</span> An agent may request an exception but must never approve one</div></td>
 </tr>
 <tr>
 <th scope="row">Output</th>
@@ -220,7 +220,7 @@
 </tr>
 <tr>
 <th scope="row">Evidence</th>
-<td>Each yes and no in the record, with name and time</td>
+<td>Each approval and each rejection in the record, with name and time</td>
 </tr>
 <tr>
 <th scope="row">Enforced by</th>
@@ -239,7 +239,7 @@
 <tbody>
 <tr>
 <th scope="row">Purpose</th>
-<td>Limit damage where there is no time for human approval</td>
+<td>Limit damage where there is no time for human approval. This process covers safety, not spending limits</td>
 </tr>
 <tr>
 <th scope="row">Phase</th>

@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/docs.css">
 <link rel="stylesheet" href="/assets/manusmriti.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/sheets", "headline": "Solution sheet", "dateModified": "2027-01-02T14:46:50+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/sheets", "headline": "Solution sheet", "dateModified": "2027-01-02T14:55:37+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
 <script src="/assets/manusmriti.js" defer></script>
 </head>
 <body class="editorial docs-page standard-page">
@@ -77,7 +77,7 @@ agents: []
 blocks: []                          # from Tailoring
 blocks_left_out:                    # which one, why, two signatures, or none
 data_levels: { Restricted: [], Controlled: [], Open: [] }
-supervisor:                         # rules and who decides a clash, or none
+supervisor:                         # rules and who decides a conflict, or none
 proof_before_start:                 # 6.1
   error_is:
   correct_in_a_row:                 # lowest number from the damage level
@@ -137,7 +137,7 @@ if_no_answer: not done, tell the owner
 result_with_proof: []               # what must be true in the target system
 confirm: { reads: , after: , holding_time: }   # by the checker, 6.5
 undo: { how: , old_value: , restores: , checks: }
-safe_to_repeat:                     # yes or no. Only yes allows one repair
+safe_to_repeat:                     # yes or no. Only yes allows one repetition
 </code></pre>
 <p>The words pattern and enum come from JSON Schema, which tools already use to describe their fields.</p>
 <p>For numbers, use minimum and maximum.</p>
@@ -152,7 +152,7 @@ handover:                                                      # 5.2
   passed_on:
   deadline:
   most_handovers:
-  owner_of_the_record_in_a_clash:
+  owner_of_the_data_in_a_conflict:
 </code></pre>
 </article>
 <aside class="standard-comment" aria-label="Comment on this draft">

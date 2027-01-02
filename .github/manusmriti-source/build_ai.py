@@ -16,7 +16,7 @@ def rules_of(s):
     """A sentence that starts with a pronoun belongs to the rule before it, so that each rule can be read alone."""
     out = []
     for x in sentences(s):
-        if out and re.match(r"(It|They|If they|If it|This|These|Both) ", x) and not x.startswith("This process"): out[-1] += " " + x
+        if out and re.match(r"(It|They|If they|If it|If this|This|These|Both|Exception:?|Exception for) ", x) and not x.startswith("This process"): out[-1] += " " + x
         else: out.append(x)
     return out
 def section(title, level):
@@ -50,8 +50,9 @@ for p in processes:
         "only with a block: " + "; ".join(b["question"] for b in blocks if p["id"] in b["process"]) if p["id"] in opt else "always"
 data = {"name": "Manusmriti Standard", "draft": "0.9", "source_hash": version,
   "note": "Generated. Rule numbers can still change until version 1.0.",
-  "follows_when": "four things are true, see 'how_to_read'",
+  "follows_when": "four conditions are met, see 'compliance'",
   "how_to_read": clean(re.search(r"\*\*How to read it\.\*\*.*", main)[0]),
+  "compliance": clean(re.search(r"\*\*Compliance\.\*\*.*", main)[0]),
   "for_ai_assistants": numbered(section("Rules for AI assistants", 3)),
   "principles": [{"id": f"P{i}", "text": s} for i, s in enumerate(numbered(section("Principles", 2)), 1)],
   "role_rules": [{"id": f"ROLE-R{i}", "text": s} for i, s in enumerate(numbered(section("Rules for the roles", 3)), 1)],

@@ -23,7 +23,7 @@ from verify_page_dates import ROOT, SITE, load_registry, visible_text
 SOURCE = ROOT / ".github/manusmriti-source"
 DOCUMENT = SOURCE / "manusmriti.md"
 OUTPUT = ROOT / "manusmriti"
-SOURCE_HASH = "424c50c69f30cf3558e2694c3ecfe1cc9de8369e25cf7868812525148af02977"
+SOURCE_HASH = "72ab3243b19d904f420eaf2e03e97b0ed6c4c6efdd8e08bf78e25b9d974009a0"
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 TITLE = "Manusmriti Standard: rules for AI agents at work | Context Stack"
 DESCRIPTION = ("An open rule book for AI agents in an organisation: who decides, what an agent may do, "

@@ -15,4 +15,4 @@ if_no_answer: not done, tell the owner
 result_with_proof: []               # what must be true in the target system
 confirm: { reads: , after: , holding_time: }   # by the checker, 6.5
 undo: { how: , old_value: , restores: , checks: }
-safe_to_repeat:                     # yes or no. Only yes allows one repair
+safe_to_repeat:                     # yes or no. Only yes allows one repetition

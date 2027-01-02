@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/docs.css">
 <link rel="stylesheet" href="/assets/manusmriti.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/3-model-and-data", "headline": "Domain 3: Model and data", "dateModified": "2027-01-02T14:46:50+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/3-model-and-data", "headline": "Domain 3: Model and data", "dateModified": "2027-01-02T14:55:37+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
 <script src="/assets/manusmriti.js" defer></script>
 </head>
 <body class="editorial docs-page standard-page">
@@ -82,7 +82,7 @@
 </tr>
 <tr class="mandatory-row">
 <th scope="row">Rule</th>
-<td><div class="rule-line"><span class="rule-id">3.1-R1</span> The exact model version must be recorded.</div><div class="rule-line"><span class="rule-id">3.1-R2</span> “Latest” is not a version.</div><div class="rule-line"><span class="rule-id">3.1-R3</span> Exception: if the supplier cannot name the exact version or does not announce new ones, record “version not known”, the name in use and the date, and repeat the test list at fixed dates.</div><div class="rule-line"><span class="rule-id">3.1-R4</span> Every change to one of the five lines must go through process <a href="/manusmriti/7-change-and-end#7-1">7.1</a>.</div><div class="rule-line"><span class="rule-id">3.1-R5</span> A replacement model must protect the data at least as well as the original.</div><div class="rule-line"><span class="rule-id">3.1-R6</span> If no replacement is available, the agent must be stopped</div></td>
+<td><div class="rule-line"><span class="rule-id">3.1-R1</span> The exact model version must be recorded.</div><div class="rule-line"><span class="rule-id">3.1-R2</span> “Latest” is not a version.</div><div class="rule-line"><span class="rule-id">3.1-R2</span> Exception: if the supplier cannot name the exact version or does not announce new ones, record “version not known”, the name in use and the date, and repeat the test list at fixed dates, at least once a quarter.</div><div class="rule-line"><span class="rule-id">3.1-R3</span> Every change to one of the five lines must go through process <a href="/manusmriti/7-change-and-end#7-1">7.1</a>.</div><div class="rule-line"><span class="rule-id">3.1-R4</span> A replacement model must protect the data at least as well as the original.</div><div class="rule-line"><span class="rule-id">3.1-R5</span> If no replacement is available, the agent must be stopped</div></td>
 </tr>
 <tr>
 <th scope="row">Output</th>
@@ -130,7 +130,7 @@
 </tr>
 <tr class="mandatory-row">
 <th scope="row">Rule</th>
-<td><div class="rule-line"><span class="rule-id">3.2-R1</span> Data must not be sent to a place that is not approved for its level.</div><div class="rule-line"><span class="rule-id">3.2-R2</span> Personal data, health data, personal financial data and secrets must be classified as Restricted at the start.</div><div class="rule-line"><span class="rule-id">3.2-R3</span> Unclassified data must be treated as Restricted</div></td>
+<td><div class="rule-line"><span class="rule-id">3.2-R1</span> Data must not be sent to a place that is not approved for its level.</div><div class="rule-line"><span class="rule-id">3.2-R2</span> Personal data, health data, personal financial data and secrets must be classified as Restricted at the start.</div><div class="rule-line"><span class="rule-id">3.2-R3</span> Unknown or unclassified data must be treated as Restricted</div></td>
 </tr>
 <tr>
 <th scope="row">Output</th>
@@ -157,7 +157,7 @@
 <tbody>
 <tr>
 <td>Restricted</td>
-<td>Stays inside your own systems. Leaves only when it has been made unrecognisable, or when a law allows it</td>
+<td>Stays inside the systems of the organisation. Leaves only when it has been made unrecognisable, or when a law allows it</td>
 <td>Tier I</td>
 </tr>
 <tr>
@@ -203,7 +203,7 @@
 </tr>
 <tr class="mandatory-row">
 <th scope="row">Rule</th>
-<td><div class="rule-line"><span class="rule-id">3.3-R1</span> An agent must not keep anything that the agent sheet does not list.</div><div class="rule-line"><span class="rule-id">3.3-R2</span> Any text that an agent writes and a later job reads counts as kept.</div><div class="rule-line"><span class="rule-id">3.3-R3</span> Information from outside must not become a rule for later jobs unless a person has checked it and it has passed process <a href="/manusmriti/7-change-and-end#7-1">7.1</a></div></td>
+<td><div class="rule-line"><span class="rule-id">3.3-R1</span> An agent must not keep anything that the agent sheet does not list.</div><div class="rule-line"><span class="rule-id">3.3-R2</span> Any text that an agent writes, in any system, and that a later job reads counts as kept.</div><div class="rule-line"><span class="rule-id">3.3-R3</span> Information from outside must not become a rule for later jobs unless a person has checked it and it has passed process <a href="/manusmriti/7-change-and-end#7-1">7.1</a></div></td>
 </tr>
 <tr>
 <th scope="row">Output</th>

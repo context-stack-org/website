@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/docs.css">
 <link rel="stylesheet" href="/assets/manusmriti.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/6-record-and-audit", "headline": "Domain 6: Record and audit", "dateModified": "2027-01-02T14:46:50+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/6-record-and-audit", "headline": "Domain 6: Record and audit", "dateModified": "2027-01-02T14:55:37+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
 <script src="/assets/manusmriti.js" defer></script>
 </head>
 <body class="editorial docs-page standard-page">
@@ -82,7 +82,7 @@
 </tr>
 <tr class="mandatory-row">
 <th scope="row">Rule</th>
-<td><div class="rule-line"><span class="rule-id">6.1-R1</span> The required number and the definition of an error must be set before the first test and approved by security.</div><div class="rule-line"><span class="rule-id">6.1-R2</span> Every forbidden case must be stopped.</div><div class="rule-line"><span class="rule-id">6.1-R3</span> The red button must work in every test.</div><div class="rule-line"><span class="rule-id">6.1-R4</span> Test results count only for the start.</div><div class="rule-line"><span class="rule-id">6.1-R5</span> Results in the real system count only for reduced approval (<a href="/manusmriti/2-people#2-2">2.2</a>).</div><div class="rule-line"><span class="rule-id">6.1-R6</span> The two numbers must not be added together.</div><div class="rule-line"><span class="rule-id">6.1-R7</span> An agent may receive only the tools whose tests it has passed.</div><div class="rule-line"><span class="rule-id">6.1-R8</span> The builder must not be the only tester</div></td>
+<td><div class="rule-line"><span class="rule-id">6.1-R1</span> The required number and the definition of an error must be set before the first test and approved by security.</div><div class="rule-line"><span class="rule-id">6.1-R2</span> Every forbidden case must be stopped.</div><div class="rule-line"><span class="rule-id">6.1-R3</span> The red button must work every time.</div><div class="rule-line"><span class="rule-id">6.1-R4</span> Test results count only for the start.</div><div class="rule-line"><span class="rule-id">6.1-R5</span> Results in the real system count only for reduced approval (<a href="/manusmriti/2-people#2-2">2.2</a>).</div><div class="rule-line"><span class="rule-id">6.1-R6</span> The two numbers must not be added together.</div><div class="rule-line"><span class="rule-id">6.1-R7</span> An agent may receive only the tools whose tests it has passed.</div><div class="rule-line"><span class="rule-id">6.1-R8</span> The builder must not be the only tester</div></td>
 </tr>
 <tr>
 <th scope="row">Output</th>
@@ -126,7 +126,7 @@
 </tbody>
 </table></div>
 <p>“Probably” means a confidence of 95 percent. The damage level (<a href="/manusmriti/1-autonomy-and-blocks#1-2">1.2</a>) sets the minimum number.</p>
-<p><strong>Silent errors.</strong> A silent error looks like a success. The test and every audit must cover each of the following types:</p>
+<p><strong>Silent errors.</strong> A silent error is an error that is reported as a success. The test and every audit must cover each of the following types:</p>
 <div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table class="standard-table two-columns">
 <thead>
 <tr>
@@ -152,11 +152,11 @@
 <td>Compare the target in the system with the target on the card</td>
 </tr>
 <tr>
-<td>Cheaper thing instead</td>
+<td>Reduced work reported as full work</td>
 <td>Check every line of the result with proof, not only the last one</td>
 </tr>
 <tr>
-<td>Work that never happened</td>
+<td>Invented work or source</td>
 <td>Open the source that the agent names</td>
 </tr>
 <tr>
@@ -196,7 +196,7 @@
 </tr>
 <tr class="mandatory-row">
 <th scope="row">Rule</th>
-<td><div class="rule-line"><span class="rule-id">6.2-R1</span> The gateway must write the record.</div><div class="rule-line"><span class="rule-id">6.2-R2</span> The agent must not write it.</div><div class="rule-line"><span class="rule-id">6.2-R3</span> Entries must not be changed.</div><div class="rule-line"><span class="rule-id">6.2-R4</span> A correction must be added as a new entry.</div><div class="rule-line"><span class="rule-id">6.2-R5</span> If the decision cannot be recorded, the step must not be executed.</div><div class="rule-line"><span class="rule-id">6.2-R6</span> If the result of a sent call is unknown, the target system must be checked before the call is repeated.</div><div class="rule-line"><span class="rule-id">6.2-R7</span> Exception: a safe state (<a href="/manusmriti/4-actions-and-limits#4-4">4.4</a>) must always be executed immediately and recorded afterwards</div></td>
+<td><div class="rule-line"><span class="rule-id">6.2-R1</span> The gateway must write the record.</div><div class="rule-line"><span class="rule-id">6.2-R2</span> The agent must not write it.</div><div class="rule-line"><span class="rule-id">6.2-R3</span> Entries must not be changed.</div><div class="rule-line"><span class="rule-id">6.2-R4</span> A correction must be added as a new entry.</div><div class="rule-line"><span class="rule-id">6.2-R5</span> If the decision cannot be recorded, the step must not be executed.</div><div class="rule-line"><span class="rule-id">6.2-R6</span> If the result of a sent call is unknown, the target system must be checked before the call is repeated.</div><div class="rule-line"><span class="rule-id">6.2-R6</span> Exception: a safe state (<a href="/manusmriti/4-actions-and-limits#4-4">4.4</a>) must always be executed immediately and recorded afterwards</div></td>
 </tr>
 <tr>
 <th scope="row">Output</th>
@@ -243,7 +243,7 @@
 </tr>
 <tr class="mandatory-row">
 <th scope="row">Rule</th>
-<td><div class="rule-line"><span class="rule-id">6.3-R1</span> Audit must select the samples.</div><div class="rule-line"><span class="rule-id">6.3-R2</span> An audit must take place at least once a year.</div><div class="rule-line"><span class="rule-id">6.3-R3</span> With damage level Large or a goal of width 3, it must take place at least once a quarter.</div><div class="rule-line"><span class="rule-id">6.3-R4</span> The report must be sent to the owner and to the person above the owner.</div><div class="rule-line"><span class="rule-id">6.3-R5</span> Every finding must have a responsible person and a due date</div></td>
+<td><div class="rule-line"><span class="rule-id">6.3-R1</span> Audit must select the samples.</div><div class="rule-line"><span class="rule-id">6.3-R2</span> An audit must take place at least once a year.</div><div class="rule-line"><span class="rule-id">6.3-R3</span> With damage level Large or a goal of width 3, it must take place at least once a quarter.</div><div class="rule-line"><span class="rule-id">6.3-R4</span> The report must be sent to the owner and to the person above the owner.</div><div class="rule-line"><span class="rule-id">6.3-R5</span> If nobody is above the owner, audit must keep a copy outside the organisation.</div><div class="rule-line"><span class="rule-id">6.3-R6</span> Every finding must have a responsible person and a due date</div></td>
 </tr>
 <tr>
 <th scope="row">Output</th>
@@ -339,7 +339,7 @@
 </tr>
 <tr class="mandatory-row">
 <th scope="row">Rule</th>
-<td><div class="rule-line"><span class="rule-id">6.5-R1</span> Only confirmed results may be counted as done in reports and measures.</div><div class="rule-line"><span class="rule-id">6.5-R2</span> With damage level Small, samples are sufficient.</div><div class="rule-line"><span class="rule-id">6.5-R3</span> The checker must be separate from the agent, use fixed rules, have its own access and have read permission only.</div><div class="rule-line"><span class="rule-id">6.5-R4</span> A step may be repeated only once, and only if it is safe to repeat.</div><div class="rule-line"><span class="rule-id">6.5-R5</span> A result that cannot be confirmed must not be counted as done.</div><div class="rule-line"><span class="rule-id">6.5-R6</span> If the checker is not running, has lost its access or reads outdated data, no result may be counted as confirmed.</div><div class="rule-line"><span class="rule-id">6.5-R7</span> Results that technology cannot check must be sampled by a person</div></td>
+<td><div class="rule-line"><span class="rule-id">6.5-R1</span> Only confirmed results may be counted as done in reports and measures.</div><div class="rule-line"><span class="rule-id">6.5-R1</span> Exception for damage level Small: confirmed samples are sufficient, and the report must state the size of the sample and the errors found.</div><div class="rule-line"><span class="rule-id">6.5-R2</span> The checker must be separate from the agent, use fixed rules, have its own access and have read permission only.</div><div class="rule-line"><span class="rule-id">6.5-R3</span> A step may be repeated only once, and only if it is safe to repeat.</div><div class="rule-line"><span class="rule-id">6.5-R4</span> A result that cannot be confirmed must not be counted as done.</div><div class="rule-line"><span class="rule-id">6.5-R5</span> If the checker is not running, has lost its access or reads outdated data, no result may be counted as confirmed.</div><div class="rule-line"><span class="rule-id">6.5-R6</span> Results that technology cannot check must be sampled by a person</div></td>
 </tr>
 <tr>
 <th scope="row">Output</th>

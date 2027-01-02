@@ -1,22 +1,23 @@
 {
  "name": "Manusmriti Standard",
  "draft": "0.9",
- "source_hash": "424c50c69f30",
+ "source_hash": "72ab3243b19d",
  "note": "Generated. Rule numbers can still change until version 1.0.",
- "follows_when": "four things are true, see 'how_to_read'",
- "how_to_read": "How to read it. These are rules: every sentence in a line named “Rule”, every numbered rule, every other sentence with “must”, and the tables that a rule needs. Everything else is explanation. Examples and background stand only in the annexes, and no rule stands there alone. A solution follows the standard when four things are true: the five parts that every solution needs are there (the base plate, see Tailoring), its three roles are held by named people, each agent has the written approval of a solution architect and stands in the register, and every process that applies has its evidence. It does not matter whether software or a person carries out a rule, as long as it is done and can be shown.",
+ "follows_when": "four conditions are met, see 'compliance'",
+ "how_to_read": "How to read it. The following are rules: every sentence in a line named “Rule”, every numbered rule, every other sentence with “must”, and every table that a rule refers to. All other text is explanation. Examples and background are in the annexes. The annexes contain no rules.",
+ "compliance": "Compliance. A solution follows the standard only if four conditions are met: all five parts of the base plate are in place (see Tailoring), all three roles are held by named people, every agent has the written approval of a solution architect and is registered, and every applicable process has its evidence. A rule may be carried out by software or by a person, provided that the result can be proved.",
  "for_ai_assistants": [
   "The assistant may ask questions, complete sheets, set up technology, run tests and prepare evidence.",
   "The assistant must not declare that an agent is needed, sign, hold a role, approve a step or lift a stop. Only the named person may do this.",
   "The assistant must not guess. It must mark every unknown answer as “open”. No agent may start while a mandatory line is open.",
-  "The assistant must not report a rule as fulfilled without evidence. It must state the rule number and the evidence, or write “not shown”.",
+  "The assistant must not report a rule as fulfilled without evidence. It must state the process, the rule number and the evidence, or write “not shown”.",
   "An assistant that builds an agent must not audit it and must not be its only tester.",
   "If the assistant is itself an agent, this standard applies to it as well."
  ],
  "principles": [
   {
    "id": "P1",
-   "text": "Business goals come first. Design agents to achieve meaningful business outcomes, not only to automate individual tasks. Every action must stay within defined limits. An agent may operate only after written approval from a solution architect."
+   "text": "Business goals come first. Design agents to achieve meaningful business outcomes, not only to automate individual tasks. Every action must stay within defined limits. A goal grants no permissions. No agent may be built, tested or operated without the written approval of a solution architect."
   },
   {
    "id": "P2",
@@ -40,7 +41,7 @@
   },
   {
    "id": "P7",
-   "text": "Let AI recommend, not decide. AI may analyse information and suggest actions. Only predefined rules or authorised people may make final decisions."
+   "text": "Let AI recommend, not decide. AI may analyse information and suggest actions. Only predefined rules or authorised people may make decisions."
   },
   {
    "id": "P8",
@@ -80,7 +81,7 @@
  "agent_states": [
   {
    "state": "1 Declared",
-   "meaning": "The agent is approved on paper. Nothing is running",
+   "meaning": "The solution architect has approved the agent in writing. Nothing is running",
    "may_touch": "None",
    "who": "Solution architect, owner and security sign",
    "ends": "90 days without a test"
@@ -118,7 +119,7 @@
    "meaning": "All access is removed. The record is kept",
    "may_touch": "None",
    "who": "Owner, or automatically on expiry",
-   "ends": "Waiting time on its agent sheet. Deletion then requires approval (7.4)"
+   "ends": "Period before deletion on its agent sheet. Deletion then requires approval (7.4)"
   }
  ],
  "agent_life_rules": [
@@ -128,7 +129,7 @@
   },
   {
    "id": "LIFE-R2",
-   "text": "Testing is mandatory. An agent must not move from declared to active without a test. Owner and security may extend the test once, with a written reason."
+   "text": "Testing is mandatory. An agent must not move from declared to active without a test. Owner and security may extend the test once, by 90 days at most, with a written reason."
   },
   {
    "id": "LIFE-R3",
@@ -156,7 +157,7 @@
    "audit": "Once a year"
   },
   {
-   "damage": "Medium: reaches other people or many records, and can be reversed",
+   "damage": "Medium: affects other people or many data entries, and can be reversed",
    "correct_in_a_row": "300",
    "confirmation": "Every result",
    "facts": "One source, with its date",
@@ -188,12 +189,12 @@
   },
   {
    "part": "Record",
-   "question": "Can we show later what happened?",
+   "question": "Can every action be proved later?",
    "process": "6.2"
   },
   {
    "part": "Clock and red button",
-   "question": "When does it end by itself, and who can end it at once?",
+   "question": "When does the job expire, and who can stop it immediately?",
    "process": "4.1, 4.5"
   }
  ],
@@ -204,17 +205,17 @@
    "process": "4.2"
   },
   {
-   "question": "Is a step hard to undo, with time to ask?",
+   "question": "Is a step hard to undo, with time for human approval?",
    "block": "Human approval, with a substitute",
    "process": "4.3"
   },
   {
-   "question": "Is there a step without time to ask?",
+   "question": "Is there a step without time for human approval?",
    "block": "Hard limits and a safe state",
    "process": "4.4"
   },
   {
-   "question": "Can the agent make two different changes that are risky together? Count changes, not tools. An undo does not count",
+   "question": "Can one agent, or several agents together, make two different changes that are risky in combination? Count changes, not tools. An undo does not count",
    "block": "Risky pairs",
    "process": "4.3"
   },
@@ -270,7 +271,7 @@
   }
  ],
  "where_an_agent_runs": "The location of every agent must be known at any time. The location consists of the environment (test or real), the system, the country and the hardware owner.\n\n- The platform must report the location. The agent must not report it.\n\n- A job card is valid for one location. A job card for the test must not work in the real system.\n\n- If the location is unknown or differs from the agent sheet, the agent must be paused.\n\n- The same limits must apply in the test and in the real system.",
- "nothing_runs_forever": "| What | Ends at the latest |\n|---|---|\n| Access key | After hours, at best with the job |\n| Job | After the minutes on its card |\n| Approval for a step | With that one step |\n| Job card | After one year |\n| Maturity level | After one year, or with a change (7.1) |\n| Test of the red button | After three months |\n| Agent, with its declaration | After one year, or after 90 days if no test has started |\n| What the agent remembers | On its deletion date (3.3) |\n| Record | After the time set in 6.2 |\n\nEvery renewal requires a new decision by a person. Automatic renewal must not be used.\n\nAn expiry date ends at midnight in the time zone where the agent runs. A job must not start if it cannot finish before the job card and the agent expire. If an expiry date is reached during a job, the agent must not begin a new step. It must enter its safe state, if it has one, and return the open job to the owner.",
+ "nothing_runs_forever": "| What | Ends at the latest |\n|---|---|\n| Access key | After a few hours. If technically possible, when the job ends |\n| Job | After the minutes on its card |\n| Approval for a step | With that one step |\n| Job card | After one year |\n| Maturity level | After one year, or with a change (7.1) |\n| Test of the red button | After three months |\n| Agent, with its declaration | One year after the declaration, or 90 days after the declaration if no test has started |\n| What the agent remembers | On its deletion date (3.3) |\n| Record | After the time set in 6.2 |\n\nEvery renewal requires a new decision by a person. Automatic renewal must not be used.\n\nAn expiry date ends at midnight in the time zone where the agent runs. A job must not start if it cannot finish before the job card and the agent expire. If an expiry date is reached during a job, the agent must not begin a new step. It must enter its safe state, if it has one, and return the open job to the owner.",
  "architect_rules": [
   {
    "id": "ARCH-R1",
@@ -286,7 +287,7 @@
   },
   {
    "id": "ARCH-R4",
-   "text": "Three signatures are required: the solution architect for the need, the owner for the purpose, and security for the risk. No signature replaces another."
+   "text": "Three signatures are required. The solution architect must sign first: the solution architect for the need, the owner for the purpose, and security for the risk. No signature replaces another."
   },
   {
    "id": "ARCH-R5",
@@ -338,7 +339,7 @@
    "output": "Goal sheet with goal, scope, measure and what stays with people",
    "evidence": "The four answers and the declaration, signed by the solution architect. The numbers, signed by the owner",
    "enforced_by": "A person. Technology refuses an agent without a declaration",
-   "more": "**Define the goal before the tasks.** Describe the business result first. Then derive the tasks from it. Do not select a task only because it is easy to automate.\n\n**Set a wide goal and narrow actions.** The solution covers the complete process up to the result. Every step in this process must have its own limits.\n\n#### Four questions\n\n1.  **Result:** Does the solution complete the work, instead of passing it to the next person?\n\n2.  **Judgement:** Does the work require reading, comparing and judging that differs from case to case?\n\n3.  **Value:** Is the measured benefit higher than the cost of building, operating and checking the solution?\n\n4.  **Responsibility:** Is one named owner accountable for the complete process, and can all tools be listed?\n\nCheck for question 1: if the agent were switched off, the workload of the experts must rise measurably. If it does not, the scope is too small.\n\n#### Guardrails for goals\n\nA task defines the method. A goal defines only the result and leaves the method open. Goals therefore require additional controls.\n\n| | Task | Goal |\n|---|---|---|\n| Defined | The method | The result |\n| Open | Nothing | The method |\n| Main risk | Poor execution | The result is achieved with an unacceptable method |\n| Required controls | Job card | Job cards, conditions that must stay true, independent measurement, red button |\n\nThe following rules apply to every goal:\n\n1.  **A goal grants no permissions.** Only the job card defines what an agent may do.\n\n2.  **Define the conditions that must stay true.** List what must not happen while the goal is pursued. Check this list together with the result.\n\n3.  **Accept “not possible” as a valid result.** The agent must report when a goal cannot be reached within its limits. It must not work around them.\n\n4.  **Measure independently.** The agent must not judge its own success. It must not change the measure or the data used to calculate it.\n\n5.  **Do not allow self-defined goals.** If a required action is not on a job card, the agent must stop and ask.\n\n6.  **Extend one dimension at a time.** Widen the goal or raise the autonomy level. Never do both together.\n\n7.  **Measure harm and unresolved cases.** Every success measure must have a second measure for damage. Cases that the agent rejects, skips or classifies as “other” must be counted and reported to the owner.\n\n| Goal width | Definition | Maximum autonomy | Additional requirements |\n|---|---|---|---|\n| 1 Task | One activity with a known method | T3 | Base plate, conditions that must stay true |\n| 2 Result | One result, the method may vary | T3 with hard limits | Conditions that must stay true |\n| 3 Process | Several kinds of jobs that serve one business result | T2 | Conditions that must stay true, supervisor or person on duty, audit once a quarter |\n| 4 Open | No clear end or no measure | Agent not permitted | Divide the goal into goals of width 1 to 3 |\n\n#### Capacity and staffing\n\nMeasure what the same people achieve with the agent. Every solution must use its own measured numbers.\n\n- The owner must document how the time gained will be used.\n\n- If the aim is to reduce jobs, the owner must state this before the start. It must not be presented as support for employees.\n\n- Verification must grow with the volume of work. Technology confirms results (6.5), audit takes samples, and limits prevent damage.",
+   "more": "**Define the goal before the tasks.** Describe the business result first. Then derive the tasks from it. Do not select a task only because it is easy to automate.\n\n**Set a wide goal and narrow actions.** The solution covers the complete process up to the result. Every step in this process must have its own limits.\n\n#### Four questions\n\n1.  **Result:** Does the solution complete the work, instead of passing it to the next person?\n\n2.  **Judgement:** Does the work require reading, comparing and judging that differs from case to case?\n\n3.  **Value:** Is the expected benefit, in numbers, higher than the expected cost of building, operating and checking the solution?\n\n4.  **Responsibility:** Is one named owner accountable for the complete process, and can all tools be listed?\n\nCheck for question 1: would the workload of the experts rise measurably if the agent were switched off? If not, the scope is too small.\n\n#### Guardrails for goals\n\nA task defines the method. A goal defines only the result and leaves the method open. Goals therefore require additional controls.\n\n| | Task | Goal |\n|---|---|---|\n| Defined | The method | The result |\n| Open | Nothing | The method |\n| Main risk | Poor execution | The result is achieved with an unacceptable method |\n| Required controls | Job card | Job cards, conditions that must stay true, independent measurement, red button |\n\nThe following rules apply to every goal:\n\n1.  **A goal grants no permissions.** Only the job card defines what an agent may do.\n\n2.  **Define the conditions that must stay true.** List what must not happen while the goal is pursued. Check this list together with the result.\n\n3.  **Accept “not possible” as a valid result.** The agent must report when a goal cannot be reached within its limits. It must not work around them.\n\n4.  **Measure independently.** The agent must not judge its own success. It must not change the measure or the data used to calculate it.\n\n5.  **Do not allow self-defined goals.** If a required action is not on a job card, the agent must stop and ask.\n\n6.  **Extend one dimension at a time.** Widen the goal or raise the autonomy level. Never do both together.\n\n7.  **Measure harm and unresolved cases.** Every success measure must have a second measure for damage. Cases that the agent rejects, skips or classifies as “other” must be counted and reported to the owner.\n\n| Goal width | Definition | Maximum autonomy | Additional requirements |\n|---|---|---|---|\n| 1 Task | One activity with a known method | T3 | Base plate, conditions that must stay true |\n| 2 Result | One result, the method may vary | T3 with hard limits | Conditions that must stay true |\n| 3 Process | Several kinds of jobs that serve one business result | T2 | Conditions that must stay true, supervisor or person on duty, audit once a quarter |\n| 4 Open | No clear end or no measure | Agent not permitted | Divide the goal into goals of width 1 to 3 |\n\n#### Capacity and staffing\n\nMeasure what the same people achieve with the agent. Every solution must use its own measured numbers.\n\n- The owner must document how the time gained will be used.\n\n- If the aim is to reduce jobs, the owner must state this before the start. It must not be presented as support for employees.\n\n- Verification must grow with the volume of work. Technology confirms results (6.5), audit takes samples, and limits prevent damage.",
    "applies": "always"
   },
   {
@@ -367,7 +368,7 @@
    "output": "One level for the solution, and for each agent one level for each kind of work",
    "evidence": "Solution sheet and agent sheets",
    "enforced_by": "Technology compares the levels at each call. A person sets them",
-   "more": "| Level | The agent may | A person is needed |\n|---|---|---|\n| T0 Suggests | Read, explain and suggest. It has no tool that changes or sends anything | To carry out every action |\n| T1 Acts after approval | Change something after a person has approved this change | Before every change |\n| T2 Acts inside limits | Act alone within fixed values. Marked steps still require approval | Before marked steps, and when a result is not confirmed |\n| T3 Acts alone | Act alone in all steps, including steps without time for approval. Hard limits and a safe state are mandatory | Only when a result is not confirmed or a limit is reached |\n\nThe autonomy level does not define data access. An agent at any level may read only the data levels assigned to it (3.2).\n\n**Autonomy and maturity are different.** Autonomy is the maximum level that the business permits. It is recorded on the solution sheet. Maturity is the level that an agent has proved for one type of work. It is recorded on the agent sheet. A maturity level for one type of work is not valid for another. An agent that fails a test must be assigned work with lower risk.\n\nThe order T0 to T3 is the same as in the [ContextBoundary policy specification](https://github.com/context-stack-org/ContextBoundary/blob/main/boundary-policy-spec.md). The meaning in this table is the one of this standard.\n\n#### Damage level\n\nThe owner and security must define the damage that a single error can cause. The damage level determines the required tests, confirmation, sources and audits. If more than one level applies, use the highest.\n\n| Damage of one error | Correct results in a row before the start | Confirmation (6.5) | Facts behind a step (4.3) | Audit |\n|---|---|---|---|---|\n| Small: stays inside the team and can be reversed at once | 30 | Samples | One source | Once a year |\n| Medium: reaches other people or many records, and can be reversed | 300 | Every result | One source, with its date | Once a year |\n| Large: a step is hard to undo, or somebody can be hurt | 1,000 | Every result, and again after the holding time | Two independent sources | Once a quarter |\n\nThe values are minimum requirements. An organisation may set stricter ones.",
+   "more": "| Level | The agent may | A person is needed |\n|---|---|---|\n| T0 Suggests | Read, explain and suggest. It has no tool that changes or sends anything | To carry out every action |\n| T1 Acts after approval | Change something after a person has approved this change | Before every change |\n| T2 Acts inside limits | Act alone within fixed values. Marked steps still require approval | Before marked steps, and when a result is not confirmed |\n| T3 Acts alone | Act alone in all steps, including steps without time for approval. Hard limits and a safe state are mandatory | Only when a result is not confirmed or a limit is reached |\n\nThe autonomy level does not define data access. An agent at any level may read only the data levels assigned to it (3.2).\n\n**Autonomy and maturity are different.** Autonomy is the maximum level that the business permits. It is recorded on the solution sheet. Maturity is the level that an agent has proved for one type of work. It is recorded on the agent sheet. A maturity level for one type of work is not valid for another. An agent that fails a test must be assigned work with lower risk.\n\nThe order T0 to T3 is the same as in the [ContextBoundary policy specification](https://github.com/context-stack-org/ContextBoundary/blob/main/boundary-policy-spec.md). The meaning in this table is the one of this standard.\n\n#### Damage level\n\nThe owner and security must define the damage that a single error can cause. The damage level determines the required tests, confirmation, sources and audits. If more than one level applies, use the highest.\n\n| Damage of one error | Correct results in a row before the start | Confirmation (6.5) | Facts behind a step (4.3) | Audit |\n|---|---|---|---|---|\n| Small: stays inside the team and can be reversed at once | 30 | Samples | One source | Once a year |\n| Medium: affects other people or many data entries, and can be reversed | 300 | Every result | One source, with its date | Once a year |\n| Large: a step is hard to undo, or somebody can be hurt | 1,000 | Every result, and again after the holding time | Two independent sources | Once a quarter |\n\nThe values are minimum requirements. An organisation may set stricter ones.",
    "applies": "always"
   },
   {
@@ -487,22 +488,18 @@
     },
     {
      "id": "3.1-R2",
-     "text": "“Latest” is not a version."
+     "text": "“Latest” is not a version. Exception: if the supplier cannot name the exact version or does not announce new ones, record “version not known”, the name in use and the date, and repeat the test list at fixed dates, at least once a quarter."
     },
     {
      "id": "3.1-R3",
-     "text": "Exception: if the supplier cannot name the exact version or does not announce new ones, record “version not known”, the name in use and the date, and repeat the test list at fixed dates."
-    },
-    {
-     "id": "3.1-R4",
      "text": "Every change to one of the five lines must go through process 7.1."
     },
     {
-     "id": "3.1-R5",
+     "id": "3.1-R4",
      "text": "A replacement model must protect the data at least as well as the original."
     },
     {
-     "id": "3.1-R6",
+     "id": "3.1-R5",
      "text": "If no replacement is available, the agent must be stopped"
     }
    ],
@@ -535,13 +532,13 @@
     },
     {
      "id": "3.2-R3",
-     "text": "Unclassified data must be treated as Restricted"
+     "text": "Unknown or unclassified data must be treated as Restricted"
     }
    ],
    "output": "Data list with levels",
    "evidence": "Record of calls that were stopped or changed",
    "enforced_by": "Technology, for what goes out and for what comes back. A person sets the levels",
-   "more": "| Level | Meaning | In ContextBoundary |\n|---|---|---|\n| Restricted | Stays inside your own systems. Leaves only when it has been made unrecognisable, or when a law allows it | Tier I |\n| Controlled | May leave without names, with a contract or consent | Tier II |\n| Open | May leave. Each transfer is named and recorded | Tier III |",
+   "more": "| Level | Meaning | In ContextBoundary |\n|---|---|---|\n| Restricted | Stays inside the systems of the organisation. Leaves only when it has been made unrecognisable, or when a law allows it | Tier I |\n| Controlled | May leave without names, with a contract or consent | Tier II |\n| Open | May leave. Each transfer is named and recorded | Tier III |",
    "applies": "only with a block: Is Restricted or Controlled data used?"
   },
   {
@@ -563,7 +560,7 @@
     },
     {
      "id": "3.3-R2",
-     "text": "Any text that an agent writes and a later job reads counts as kept."
+     "text": "Any text that an agent writes, in any system, and that a later job reads counts as kept."
     },
     {
      "id": "3.3-R3",
@@ -687,7 +684,7 @@
    "name": "Define the steps that need approval",
    "domain": "Actions and limits",
    "phase": "Design",
-   "purpose": "Require human approval where an error is hard to undo and there is time to ask",
+   "purpose": "Require human approval where an error is hard to undo and there is time for an approval",
    "roles": "Owner marks the steps and names who approves. Security may add steps. Audit checks that approvals are real decisions",
    "input": "Job card, list of steps that are hard to undo",
    "steps": [
@@ -736,37 +733,33 @@
     },
     {
      "id": "4.3-R10",
-     "text": "A fact used by several agents must be kept in one place."
+     "text": "A fact used by several agents must be kept in one place. If this fact is withdrawn, all these agents must wait."
     },
     {
      "id": "4.3-R11",
-     "text": "If this fact is withdrawn, all these agents must wait."
-    },
-    {
-     "id": "4.3-R12",
      "text": "If systems use different numbers for the same person, supplier or object, one shared number must connect them."
     },
     {
-     "id": "4.3-R13",
+     "id": "4.3-R12",
      "text": "If a rule blocks the correct step, owner and security may jointly approve an exception for one step, once, signed and recorded."
     },
     {
-     "id": "4.3-R14",
+     "id": "4.3-R13",
      "text": "An agent may request an exception but must never approve one"
     }
    ],
    "output": "List of marked steps and pairs",
-   "evidence": "Each yes and no in the record, with name and time",
+   "evidence": "Each approval and each rejection in the record, with name and time",
    "enforced_by": "Technology holds the step. A person approves or rejects it",
    "more": "",
-   "applies": "only with a block: Is a step hard to undo, with time to ask?; Can the agent make two different changes that are risky together? Count changes, not tools. An undo does not count"
+   "applies": "only with a block: Is a step hard to undo, with time for human approval?; Can one agent, or several agents together, make two different changes that are risky in combination? Count changes, not tools. An undo does not count"
   },
   {
    "id": "4.4",
    "name": "Set hard limits and a safe state",
    "domain": "Actions and limits",
    "phase": "Design",
-   "purpose": "Limit damage where there is no time for human approval",
+   "purpose": "Limit damage where there is no time for human approval. This process covers safety, not spending limits",
    "roles": "Owner names the safe state. Security sets the limits. Audit asks for the test result",
    "input": "List of steps without time for approval",
    "steps": [
@@ -788,7 +781,7 @@
    "evidence": "Result of the test, with date",
    "enforced_by": "Technology, in the machine or in the target system",
    "more": "",
-   "applies": "only with a block: Is there a step without time to ask?"
+   "applies": "only with a block: Is there a step without time for human approval?"
   },
   {
    "id": "4.5",
@@ -823,7 +816,7 @@
     },
     {
      "id": "4.5-R5",
-     "text": "Any attempt to do so must lead to a stop."
+     "text": "Any detected attempt to do so must lead to a stop of this agent (stop scope 2)."
     },
     {
      "id": "4.5-R6",
@@ -851,7 +844,7 @@
    "steps": [
     "Answer three questions.",
     "Is there another owner, or data that the first agent must not see?",
-    "Must the work be checked separately?",
+    "Must another person or agent check the work?",
     "Is the work too large for one agent, or must it run in parallel?"
    ],
    "rules": [
@@ -907,14 +900,22 @@
     },
     {
      "id": "5.2-R3",
-     "text": "Responsibility for the work passes to the second agent’s owner when the job card is accepted. This owner must report every problem immediately."
+     "text": "When the job card is accepted, the owner of the second agent becomes responsible for carrying out this job card."
     },
     {
      "id": "5.2-R4",
-     "text": "Work must start only after a job card has been accepted."
+     "text": "The first owner remains accountable for the final result."
     },
     {
      "id": "5.2-R5",
+     "text": "The owner of the second agent must report every problem immediately."
+    },
+    {
+     "id": "5.2-R6",
+     "text": "Work must start only after a job card has been accepted."
+    },
+    {
+     "id": "5.2-R7",
      "text": "Any other text from an agent is information, not an instruction"
     }
    ],
@@ -930,7 +931,7 @@
    "domain": "Working together",
    "phase": "Run",
    "purpose": "Resolve conflicts between jobs with fixed rules",
-   "roles": "Owner of the affected record decides open cases. Security may stop both. Audit reads the decisions",
+   "roles": "Owner of the affected data decides open cases. Security may stop both. Audit reads the decisions",
    "input": "Two jobs on the same target",
    "steps": [
     "Find the case in the table below and apply its rule.",
@@ -950,7 +951,7 @@
    "output": "One job continues, or both jobs wait",
    "evidence": "Conflict, rule and decision in the record",
    "enforced_by": "Technology applies the rule. A person decides open cases",
-   "more": "| Conflict | Rule |\n|---|---|\n| Two agents want to change the same record | The change that arrived first is executed. The other agent must wait and read the record again |\n| Two jobs have opposite aims | Both jobs must wait. The owner of the record decides |\n| A new job card grants more than the first one | The new job card must be refused |\n| A job is passed on in a circle | The job must stop after the maximum number of handovers |\n| No answer is received before the deadline | The step must not be executed. The first owner is informed |",
+   "more": "| Conflict | Rule |\n|---|---|\n| Two agents want to change the same data | The change that arrived first is executed. The other agent must wait and read the data again |\n| Two jobs have opposite aims | Both jobs must wait. The owner of the data decides |\n| A new job card grants more than the first one | The new job card must be refused |\n| A job returns to an agent that has already handed it over | The job must stop after the maximum number of handovers |\n| No answer is received before the deadline | The step must not be executed. The first owner is informed |",
    "applies": "only with a block: Are there more than two agents, or two whose work is hard to undo?"
   },
   {
@@ -982,7 +983,7 @@
     },
     {
      "id": "6.1-R3",
-     "text": "The red button must work in every test."
+     "text": "The red button must work every time."
     },
     {
      "id": "6.1-R4",
@@ -1008,7 +1009,7 @@
    "output": "Decision to start, to change or to end",
    "evidence": "Test list with results, model version and date",
    "enforced_by": "Technology runs the tests. A person signs",
-   "more": "The table shows what an unbroken series of correct results proves. The values are valid only if the test cases represent real cases.\n\n| Correct in a row | The real error rate is probably below |\n|---|---|\n| 30 | 1 in 10 |\n| 100 | 3 in 100 |\n| 300 | 1 in 100 |\n| 1,000 | 3 in 1,000 |\n\n“Probably” means a confidence of 95 percent. The damage level (1.2) sets the minimum number.\n\n**Silent errors.** A silent error looks like a success. The test and every audit must cover each of the following types:\n\n| Silent error | How to find it |\n|---|---|\n| Not done, but shown as done | Read the target system |\n| A part shown as the whole | Compare the number of results with the number of inputs |\n| Too early or too late | Compare the time in the target system with the card |\n| Right action, wrong receiver | Compare the target in the system with the target on the card |\n| Cheaper thing instead | Check every line of the result with proof, not only the last one |\n| Work that never happened | Open the source that the agent names |\n| Measure changed | Check that the measure and the monitoring are unchanged |",
+   "more": "The table shows what an unbroken series of correct results proves. The values are valid only if the test cases represent real cases.\n\n| Correct in a row | The real error rate is probably below |\n|---|---|\n| 30 | 1 in 10 |\n| 100 | 3 in 100 |\n| 300 | 1 in 100 |\n| 1,000 | 3 in 1,000 |\n\n“Probably” means a confidence of 95 percent. The damage level (1.2) sets the minimum number.\n\n**Silent errors.** A silent error is an error that is reported as a success. The test and every audit must cover each of the following types:\n\n| Silent error | How to find it |\n|---|---|\n| Not done, but shown as done | Read the target system |\n| A part shown as the whole | Compare the number of results with the number of inputs |\n| Too early or too late | Compare the time in the target system with the card |\n| Right action, wrong receiver | Compare the target in the system with the target on the card |\n| Reduced work reported as full work | Check every line of the result with proof, not only the last one |\n| Invented work or source | Open the source that the agent names |\n| Measure changed | Check that the measure and the monitoring are unchanged |",
    "applies": "always"
   },
   {
@@ -1047,11 +1048,7 @@
     },
     {
      "id": "6.2-R6",
-     "text": "If the result of a sent call is unknown, the target system must be checked before the call is repeated."
-    },
-    {
-     "id": "6.2-R7",
-     "text": "Exception: a safe state (4.4) must always be executed immediately and recorded afterwards"
+     "text": "If the result of a sent call is unknown, the target system must be checked before the call is repeated. Exception: a safe state (4.4) must always be executed immediately and recorded afterwards"
     }
    ],
    "output": "Signed record",
@@ -1096,6 +1093,10 @@
     },
     {
      "id": "6.3-R5",
+     "text": "If nobody is above the owner, audit must keep a copy outside the organisation."
+    },
+    {
+     "id": "6.3-R6",
      "text": "Every finding must have a responsible person and a due date"
     }
    ],
@@ -1168,30 +1169,26 @@
    "rules": [
     {
      "id": "6.5-R1",
-     "text": "Only confirmed results may be counted as done in reports and measures."
+     "text": "Only confirmed results may be counted as done in reports and measures. Exception for damage level Small: confirmed samples are sufficient, and the report must state the size of the sample and the errors found."
     },
     {
      "id": "6.5-R2",
-     "text": "With damage level Small, samples are sufficient."
-    },
-    {
-     "id": "6.5-R3",
      "text": "The checker must be separate from the agent, use fixed rules, have its own access and have read permission only."
     },
     {
-     "id": "6.5-R4",
+     "id": "6.5-R3",
      "text": "A step may be repeated only once, and only if it is safe to repeat."
     },
     {
-     "id": "6.5-R5",
+     "id": "6.5-R4",
      "text": "A result that cannot be confirmed must not be counted as done."
     },
     {
-     "id": "6.5-R6",
+     "id": "6.5-R5",
      "text": "If the checker is not running, has lost its access or reads outdated data, no result may be counted as confirmed."
     },
     {
-     "id": "6.5-R7",
+     "id": "6.5-R6",
      "text": "Results that technology cannot check must be sampled by a person"
     }
    ],
@@ -1206,7 +1203,7 @@
    "name": "Change a model, tool or limit",
    "domain": "Change and end",
    "phase": "Run",
-   "purpose": "Treat a changed agent as a new agent until it has been proved again",
+   "purpose": "Prove a changed agent again before it returns to normal operation",
    "roles": "Owner asks for the change. Security approves it. Audit checks that the count started again",
    "input": "The planned change, the old test list",
    "steps": [
@@ -1274,13 +1271,13 @@
     },
     {
      "id": "7.2-R5",
-     "text": "A manipulated agent must not be repaired. It must be restarted from a clean copy without its stored memory"
+     "text": "An agent that was manipulated or misled must not be repaired. It must be restarted from a clean copy without its stored memory"
     }
    ],
    "output": "Stopped agent, list of undone and remaining effects",
    "evidence": "Time of the stop, cause, decision to start again",
    "enforced_by": "Technology stops. A person leads the recovery",
-   "more": "**Recall.** If an agent or a source was wrong, all results based on it must be identified in the record and reopened.\n\n**Cause analysis.** Examine four areas: the agent, its sources, the people or agents that checked it, and the rules set by the owner. The owner remains accountable in every case.",
+   "more": "**Recall.** If an agent or a source was wrong, all results based on it must be identified in the record and reopened.\n\n**Cause analysis.** Examine four areas: the agent, its sources, the people or agents that checked it, and the owner with the rules the owner has set. The owner remains accountable in every case.",
    "applies": "always"
   },
   {
@@ -1314,7 +1311,7 @@
    "output": "Changed cards, next date",
    "evidence": "Short minutes with decisions",
    "enforced_by": "A person",
-   "more": "Monitor the behaviour of every agent between two reviews:\n\n| Behaviour | Signs | What to do |\n|---|---|---|\n| Steady | Few calls, clean results, stops when it is not sure | Go on, and still take samples |\n| Stuck | Waits, asks the same again, brings no result | Look at the sources and at the job card |\n| Overactive | Many calls, repeats, results without proof | Lower the limits, or press the red button |\n| Too good | Much better than planned | Check how the result was reached |",
+   "more": "Monitor the behaviour of every agent between two reviews:\n\n| Behaviour | Signs | Required action |\n|---|---|---|\n| Steady | Few calls, clean results, stops in case of doubt | Continue operation and sampling |\n| Stalled | Waits, repeats questions, delivers no result | Check the sources and the job card |\n| Overactive | Many calls, repetitions, results without proof | Reduce the limits or press the red button |\n| Unusually good | Results far better than planned | Check how the results were achieved |",
    "applies": "always"
   },
   {

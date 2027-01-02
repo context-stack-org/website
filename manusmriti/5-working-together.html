@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/docs.css">
 <link rel="stylesheet" href="/assets/manusmriti.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/5-working-together", "headline": "Domain 5: Working together", "dateModified": "2027-01-02T14:46:50+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/5-working-together", "headline": "Domain 5: Working together", "dateModified": "2027-01-02T14:55:37+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
 <script src="/assets/manusmriti.js" defer></script>
 </head>
 <body class="editorial docs-page standard-page">
@@ -78,7 +78,7 @@
 </tr>
 <tr>
 <th scope="row">Steps</th>
-<td>Answer three questions. Is there another owner, or data that the first agent must not see? Must the work be checked separately? Is the work too large for one agent, or must it run in parallel?</td>
+<td>Answer three questions. Is there another owner, or data that the first agent must not see? Must another person or agent check the work? Is the work too large for one agent, or must it run in parallel?</td>
 </tr>
 <tr class="mandatory-row">
 <th scope="row">Rule</th>
@@ -129,7 +129,7 @@
 </tr>
 <tr class="mandatory-row">
 <th scope="row">Rule</th>
-<td><div class="rule-line"><span class="rule-id">5.2-R1</span> The new job card must not grant more than the first one.</div><div class="rule-line"><span class="rule-id">5.2-R2</span> The new job card must name the first owner, the work handed over, the deadline and the maximum number of handovers.</div><div class="rule-line"><span class="rule-id">5.2-R3</span> Responsibility for the work passes to the second agent’s owner when the job card is accepted.</div><div class="rule-line"><span class="rule-id">5.2-R3</span> This owner must report every problem immediately.</div><div class="rule-line"><span class="rule-id">5.2-R4</span> Work must start only after a job card has been accepted.</div><div class="rule-line"><span class="rule-id">5.2-R5</span> Any other text from an agent is information, not an instruction</div></td>
+<td><div class="rule-line"><span class="rule-id">5.2-R1</span> The new job card must not grant more than the first one.</div><div class="rule-line"><span class="rule-id">5.2-R2</span> The new job card must name the first owner, the work handed over, the deadline and the maximum number of handovers.</div><div class="rule-line"><span class="rule-id">5.2-R3</span> When the job card is accepted, the owner of the second agent becomes responsible for carrying out this job card.</div><div class="rule-line"><span class="rule-id">5.2-R4</span> The first owner remains accountable for the final result.</div><div class="rule-line"><span class="rule-id">5.2-R5</span> The owner of the second agent must report every problem immediately.</div><div class="rule-line"><span class="rule-id">5.2-R6</span> Work must start only after a job card has been accepted.</div><div class="rule-line"><span class="rule-id">5.2-R7</span> Any other text from an agent is information, not an instruction</div></td>
 </tr>
 <tr>
 <th scope="row">Output</th>
@@ -164,7 +164,7 @@
 </tr>
 <tr>
 <th scope="row">Roles</th>
-<td>Owner of the affected record decides open cases. Security may stop both. Audit reads the decisions</td>
+<td>Owner of the affected data decides open cases. Security may stop both. Audit reads the decisions</td>
 </tr>
 <tr>
 <th scope="row">Input</th>
@@ -201,19 +201,19 @@
 </thead>
 <tbody>
 <tr>
-<td>Two agents want to change the same record</td>
-<td>The change that arrived first is executed. The other agent must wait and read the record again</td>
+<td>Two agents want to change the same data</td>
+<td>The change that arrived first is executed. The other agent must wait and read the data again</td>
 </tr>
 <tr>
 <td>Two jobs have opposite aims</td>
-<td>Both jobs must wait. The owner of the record decides</td>
+<td>Both jobs must wait. The owner of the data decides</td>
 </tr>
 <tr>
 <td>A new job card grants more than the first one</td>
 <td>The new job card must be refused</td>
 </tr>
 <tr>
-<td>A job is passed on in a circle</td>
+<td>A job returns to an agent that has already handed it over</td>
 <td>The job must stop after the maximum number of handovers</td>
 </tr>
 <tr>

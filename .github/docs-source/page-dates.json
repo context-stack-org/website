@@ -80,84 +80,84 @@
     "text_sha256": "b000ee7cb51f8da72e13448ee5db6eb19e61726f31fabd8cf9144fa984e721d7"
   },
   "/manusmriti/": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "ed24221f687866838951d866b089b34314828f4b09853940e0a3bf88de3a1d13"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "3921608e628a05603b480421fb915b49920114a86a48dbcee310b2c9e2b3c772"
   },
   "/manusmriti/for-ai-assistants": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "8aff6297d4f157bc67b018000ac2f48709acbcd588d254deea562c874d8fb3ec"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "4e354f9d1a862c7e622f55016af74bc923991855f5b724b48e95a95adf9ab15d"
   },
   "/manusmriti/principles": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "c995861aa1e0685785ff5c8c05b7d4489b4ff492e68b759099c8de9ccbdc36c0"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "7c35e8fd4585f6fb988b8469ba69baad7b2d725c0f07bd0d44b2678897f2b097"
   },
   "/manusmriti/roles": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "45094962d536ecfd8620bb5e9f2c7bf829908c7401927c6a102b43ba5a82c9e6"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "1896d6ce588d18c48aa09d5348242d6b0c3409c0a037de79367d4323e910568f"
   },
   "/manusmriti/1-purpose": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "8afcee43d78f2b30d61aa71169dcf169c552d54c1bb803590825964bff80b645"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "7e7052c67df2ac8a9f584ff328a5605673633412c4730c15b4bdf485d714e30c"
   },
   "/manusmriti/1-goal-and-guardrails": {
     "lastmod": "2027-01-02T14:46:50+05:30",
     "text_sha256": "3fe276052990ebffa979b76e579a24c0666f8060ddb7834e679c512af285550a"
   },
   "/manusmriti/1-autonomy-and-blocks": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "2cc5a38460ae94458c1a3e9f1f3b5a5ba7226475f6e75727cbe8bbc200b0aea7"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "32b5a0346dd61d9d94d4d3348d05f513d904b7651af1aec66b051af8184ffe12"
   },
   "/manusmriti/2-people": {
     "lastmod": "2027-01-02T14:46:50+05:30",
     "text_sha256": "3c078e5a2d317ea8a4e08fa1280343267d6c426bbcb4724f6a7e5e9733ec0752"
   },
   "/manusmriti/3-model-and-data": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "ed51c203121c4d981bd4057780b6990a6a3769c76c15e70303833bfe1d2959f1"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "46d28aef79b6fe632c9baa7354bbc9ba5a90c4343c1103a9801a2de390bdab68"
   },
   "/manusmriti/4-actions-and-limits": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "85c97bd3adf0f3bec9247403bdd928197490c65a6419ed784f18e30769baaf26"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "1a77a173126bb9a8886a8f5706e4744f7c8cf872570d0c008924a343700d9370"
   },
   "/manusmriti/4-red-button": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "7c5ccb731340120dca76d2c63fc94c079fb743d08c08f1db7415eac9919d36d1"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "2bf0dc9e326171c72a274f1db964cd81517132508b9018abd291e4969815568a"
   },
   "/manusmriti/5-working-together": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "74e9655de828cade935670776675a7b1f5c45cf57002cd57ec3e78debf1c1e82"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "1b2b0dae9fc3e5f4f2df6b72c1e391066671cf3e6bc5f65ec218439493601181"
   },
   "/manusmriti/6-record-and-audit": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "1964e086d09f6ef5decee1d263f43175ce7f5251a165913330d41486c504be72"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "e57414583034ead683df78e4e734d57d43b5093788c0288ad088e3b2a22af22f"
   },
   "/manusmriti/7-change-and-end": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "40f06cad4911068cc14bb1b3096d57fddfe07071d710bf4e70e7e00572d92773"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "60b116417254ef661f065dbacf9416b81e6b1b6927bb560cba06fa3d9dde4652"
   },
   "/manusmriti/tailoring": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "6a29582ae3a5cb3f5c579824fefe3dbc4413cdfe456bedf6c12e1d234db4a4d7"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "30386f2856cd933745881390a0c8cad546a0631633962c2a160ed3d7ea33a542"
   },
   "/manusmriti/goal-sheet": {
     "lastmod": "2027-01-02T14:46:50+05:30",
     "text_sha256": "e53763270ef288aca7a3a5914ecac5c1a64c175682b8c8d2497d26b609c09d1b"
   },
   "/manusmriti/sheets": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "2445adf2d88324fe2b36e1a54cadaa4eee2e20d3b60cf85d61f9850ac9164fee"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "fc087ba1f13648ee31e0b62501178cd3397380a978c8baf0a9c3d924d32d04ba"
   },
   "/manusmriti/other-standards": {
     "lastmod": "2027-01-02",
     "text_sha256": "663c3470849eee2d001eb1dfa7b6cc696d276c77bf31b1d1b87bd30e812b4c6a"
   },
   "/manusmriti/examples": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "c4f585f4c3c65f95182bb3e1600c12f7317891b7c5fbfe971b482001934f12b9"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "72cb6f671b2619e571d6b54e0c15e3e39f98c1ce60480390a107f67634b35c96"
   },
   "/manusmriti/examples-filled-in-sheets": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "9e6c662f436418b95939c2db02cd1a8ec0e943de6d8af253405c751674c6f0a9"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "ae4ddfa41cb1ca523c81a374e34c9af16c3fc0c959f081ed85455fac3b621a14"
   },
   "/manusmriti/background": {
     "lastmod": "2027-01-02",
@@ -172,7 +172,7 @@
     "text_sha256": "f9267fe4e1bae46c64d0fdd34da253fd4c4a7b580a7e1260bd534ef477d4ead5"
   },
   "/manusmriti/lifecycle": {
-    "lastmod": "2027-01-02T14:46:50+05:30",
-    "text_sha256": "eac15dec47e94d85999e7be06f6029a9f629b9c77c2ab198b6158b1d9198afa7"
+    "lastmod": "2027-01-02T14:55:37+05:30",
+    "text_sha256": "9fdee100b0e7a93a6f1369f2cd9c15a6e052af1458737d9e6da7b9f71897dfa5"
   }
 }

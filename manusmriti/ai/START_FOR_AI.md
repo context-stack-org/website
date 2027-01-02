@@ -52,4 +52,4 @@ Ask these in plain words, a few at a time. You do not need more to begin.
 
 Do not write "compliant". Write how many rules are shown, how many are not, and which ones.
 
-Version: draft 0.9, source 424c50c69f30. 25 processes. 152 numbered rules, 127 of them in the processes.
+Version: draft 0.9, source 72ab3243b19d. 25 processes. 151 numbered rules, 126 of them in the processes.

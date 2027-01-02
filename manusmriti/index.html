@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/docs.css">
 <link rel="stylesheet" href="/assets/manusmriti.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/", "headline": "Manusmriti Standard", "dateModified": "2027-01-02T14:46:50+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/", "headline": "Manusmriti Standard", "dateModified": "2027-01-02T14:55:37+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
 <script src="/assets/manusmriti.js" defer></script>
 </head>
 <body class="editorial docs-page standard-page">
@@ -69,8 +69,9 @@
 <p>This standard defines mandatory rules for AI agents in an organisation, whether one agent works alone or several work together. It is part of Context Stack. This is draft 0.9.</p>
 <h2 id="scope-and-terms">Scope and terms</h2>
 <p>The standard applies to every solution in which an AI agent can read, decide or change something for an organisation. It covers one agent or many, any supplier, any model and any kind of work.</p>
-<p>It does not say how a model is trained, how to make its answers better, or which laws apply. It does say that results must be measured. It does not replace a security or quality standard that you already use.</p>
-<p><strong>How to read it.</strong> These are rules: every sentence in a line named “Rule”, every numbered rule, every other sentence with “must”, and the tables that a rule needs. Everything else is explanation. Examples and background stand only in the annexes, and no rule stands there alone. A solution follows the standard when four things are true: the five parts that every solution needs are there (the base plate, see Tailoring), its three roles are held by named people, each agent has the written approval of a solution architect and stands in the register, and every process that applies has its evidence. It does not matter whether software or a person carries out a rule, as long as it is done and can be shown.</p>
+<p>The standard does not define how a model is trained, how its answers can be improved or which laws apply. It requires that results are measured. It does not replace existing security or quality standards of the organisation.</p>
+<p><strong>How to read it.</strong> The following are rules: every sentence in a line named “Rule”, every numbered rule, every other sentence with “must”, and every table that a rule refers to. All other text is explanation. Examples and background are in the annexes. The annexes contain no rules.</p>
+<p><strong>Compliance.</strong> A solution follows the standard only if four conditions are met: all five parts of the base plate are in place (see Tailoring), all three roles are held by named people, every agent has the written approval of a solution architect and is registered, and every applicable process has its evidence. A rule may be carried out by software or by a person, provided that the result can be proved.</p>
 <div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table class="standard-table">
 <thead>
 <tr>
@@ -87,17 +88,22 @@
 </tr>
 <tr>
 <td>Agent</td>
-<td>Software with an AI model that chooses its own next step. A chat window that only answers is not one, as long as it cannot act</td>
+<td>Software with an AI model that selects its own next step. An application that only answers questions and cannot act is not an agent</td>
 <td></td>
 </tr>
 <tr>
 <td>Tool</td>
-<td>One thing that an agent can do in a system. If a tool chooses its own next steps, treat it as an agent</td>
+<td>A single action that an agent can carry out in a system. A tool that selects its own next steps must be treated as an agent</td>
+<td></td>
+</tr>
+<tr>
+<td>Solution architect</td>
+<td>The person who decides whether an agent is needed. The organisation appoints this person and a substitute</td>
 <td></td>
 </tr>
 <tr>
 <td>Job</td>
-<td>One piece of work with a start and an end</td>
+<td>One unit of work with a defined start and end</td>
 <td>Story</td>
 </tr>
 <tr>
@@ -107,37 +113,37 @@
 </tr>
 <tr>
 <td>Start check</td>
-<td>What must be true before a job starts</td>
+<td>Conditions that must be met before a job starts</td>
 <td>Definition of Ready</td>
 </tr>
 <tr>
 <td>Allowed values</td>
-<td>What may be entered in each field</td>
+<td>The values that may be entered in each field</td>
 <td>Acceptance criteria</td>
 </tr>
 <tr>
 <td>Result with proof</td>
-<td>What must be true at the end, shown by the record</td>
+<td>Conditions that must be met at the end, proved in the target system</td>
 <td>Definition of Done</td>
 </tr>
 <tr>
 <td>Open jobs</td>
-<td>How many jobs may run at once</td>
+<td>The number of jobs that may run at the same time</td>
 <td>Work in progress limit</td>
 </tr>
 <tr>
 <td>Clock</td>
-<td>The time and number of actions a job may use</td>
+<td>The time and number of actions that a job may use</td>
 <td>Timebox</td>
 </tr>
 <tr>
 <td>Autonomy level</td>
-<td>How much an agent may do without a person, from T0 (suggests) to T3 (acts alone). See <a href="/manusmriti/1-autonomy-and-blocks#1-2">1.2</a></td>
+<td>The work an agent may do without a person, from T0 (suggests) to T3 (acts alone). See <a href="/manusmriti/1-autonomy-and-blocks#1-2">1.2</a></td>
 <td></td>
 </tr>
 <tr>
 <td>Depth</td>
-<td>How much of a step is fixed in advance, from 1 (only the goal) to 4 (everything). See <a href="/manusmriti/4-actions-and-limits#4-2">4.2</a></td>
+<td>The part of a step that is fixed in advance, from 1 (only the goal) to 4 (everything). See <a href="/manusmriti/4-actions-and-limits#4-2">4.2</a></td>
 <td></td>
 </tr>
 <tr>
@@ -147,27 +153,52 @@
 </tr>
 <tr>
 <td>Record</td>
-<td>The history of calls and decisions. It is signed by software, so that changes can be detected</td>
+<td>The history of all calls and decisions of the agents. It is signed by software, so that changes can be detected</td>
 <td></td>
 </tr>
 <tr>
 <td>Hard to undo</td>
-<td>The step cannot be reversed in full, or reversing it costs money, time or trust. Payment, publication, deletion without a backup and a legal commitment always count</td>
+<td>The step cannot be reversed completely, or its reversal costs money, time or trust. Payment, publication, deletion without a backup and legal commitment are always hard to undo</td>
+<td></td>
+</tr>
+<tr>
+<td>Independent sources</td>
+<td>Two sources that do not copy their information from each other or from the same origin</td>
+<td></td>
+</tr>
+<tr>
+<td>Red button</td>
+<td>A stop function outside the agent. See <a href="/manusmriti/4-red-button#4-5">4.5</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Safe state</td>
+<td>A condition in which the agent can cause no further damage. Examples of a safe state: a machine stands still, or a software agent has no open transaction and accepts no new job. See <a href="/manusmriti/4-actions-and-limits#4-4">4.4</a></td>
 <td></td>
 </tr>
 <tr>
 <td>Person on duty</td>
-<td>The person who can be reached right now and may stop agents. Owner and security name this person and a substitute for each shift</td>
+<td>The person who can be reached immediately and may stop agents. Owner and security name this person and a substitute for each shift</td>
 <td></td>
 </tr>
 <tr>
 <td>Checker</td>
-<td>Software with fixed rules that reads the target system and compares it with the job card. It can only read. See <a href="/manusmriti/6-record-and-audit#6-5">6.5</a></td>
+<td>Software with fixed rules that compares the target system with the job card. It has read permission only. See <a href="/manusmriti/6-record-and-audit#6-5">6.5</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Waiting time</td>
+<td>The time between the reversible part and the final part of a step. See <a href="/manusmriti/4-actions-and-limits#4-3">4.3</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Holding time</td>
+<td>The time after which a confirmed result is checked again. See <a href="/manusmriti/6-record-and-audit#6-5">6.5</a></td>
 <td></td>
 </tr>
 <tr>
 <td>Sign of life</td>
-<td>A short message that an active agent sends at fixed intervals, so that silence is noticed. See <a href="/manusmriti/6-record-and-audit#6-4">6.4</a></td>
+<td>A short message that an active agent sends at fixed intervals. See <a href="/manusmriti/6-record-and-audit#6-4">6.4</a></td>
 <td></td>
 </tr>
 </tbody>

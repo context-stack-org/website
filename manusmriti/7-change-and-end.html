@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/docs.css">
 <link rel="stylesheet" href="/assets/manusmriti.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/7-change-and-end", "headline": "Domain 7: Change and end", "dateModified": "2027-01-02T14:46:50+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/7-change-and-end", "headline": "Domain 7: Change and end", "dateModified": "2027-01-02T14:55:37+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
 <script src="/assets/manusmriti.js" defer></script>
 </head>
 <body class="editorial docs-page standard-page">
@@ -62,7 +62,7 @@
 <tbody>
 <tr>
 <th scope="row">Purpose</th>
-<td>Treat a changed agent as a new agent until it has been proved again</td>
+<td>Prove a changed agent again before it returns to normal operation</td>
 </tr>
 <tr>
 <th scope="row">Phase</th>
@@ -129,7 +129,7 @@
 </tr>
 <tr class="mandatory-row">
 <th scope="row">Rule</th>
-<td><div class="rule-line"><span class="rule-id">7.2-R1</span> A stop requires no reason and no second person.</div><div class="rule-line"><span class="rule-id">7.2-R2</span> A restart requires the approval of owner and security.</div><div class="rule-line"><span class="rule-id">7.2-R3</span> A stop prevents further steps but does not reverse completed ones.</div><div class="rule-line"><span class="rule-id">7.2-R4</span> The target system must therefore be checked after every stop.</div><div class="rule-line"><span class="rule-id">7.2-R5</span> A manipulated agent must not be repaired.</div><div class="rule-line"><span class="rule-id">7.2-R5</span> It must be restarted from a clean copy without its stored memory</div></td>
+<td><div class="rule-line"><span class="rule-id">7.2-R1</span> A stop requires no reason and no second person.</div><div class="rule-line"><span class="rule-id">7.2-R2</span> A restart requires the approval of owner and security.</div><div class="rule-line"><span class="rule-id">7.2-R3</span> A stop prevents further steps but does not reverse completed ones.</div><div class="rule-line"><span class="rule-id">7.2-R4</span> The target system must therefore be checked after every stop.</div><div class="rule-line"><span class="rule-id">7.2-R5</span> An agent that was manipulated or misled must not be repaired.</div><div class="rule-line"><span class="rule-id">7.2-R5</span> It must be restarted from a clean copy without its stored memory</div></td>
 </tr>
 <tr>
 <th scope="row">Output</th>
@@ -146,7 +146,7 @@
 </tbody>
 </table></div>
 <p><strong>Recall.</strong> If an agent or a source was wrong, all results based on it must be identified in the record and reopened.</p>
-<p><strong>Cause analysis.</strong> Examine four areas: the agent, its sources, the people or agents that checked it, and the rules set by the owner. The owner remains accountable in every case.</p>
+<p><strong>Cause analysis.</strong> Examine four areas: the agent, its sources, the people or agents that checked it, and the owner with the rules the owner has set. The owner remains accountable in every case.</p>
 <h3 id="7-3">7.3 Review the solution</h3>
 <div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table class="standard-table two-columns no-table-head process-table">
 <thead>
@@ -200,29 +200,29 @@
 <tr>
 <th>Behaviour</th>
 <th>Signs</th>
-<th>What to do</th>
+<th>Required action</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Steady</td>
-<td>Few calls, clean results, stops when it is not sure</td>
-<td>Go on, and still take samples</td>
+<td>Few calls, clean results, stops in case of doubt</td>
+<td>Continue operation and sampling</td>
 </tr>
 <tr>
-<td>Stuck</td>
-<td>Waits, asks the same again, brings no result</td>
-<td>Look at the sources and at the job card</td>
+<td>Stalled</td>
+<td>Waits, repeats questions, delivers no result</td>
+<td>Check the sources and the job card</td>
 </tr>
 <tr>
 <td>Overactive</td>
-<td>Many calls, repeats, results without proof</td>
-<td>Lower the limits, or press the red button</td>
+<td>Many calls, repetitions, results without proof</td>
+<td>Reduce the limits or press the red button</td>
 </tr>
 <tr>
-<td>Too good</td>
-<td>Much better than planned</td>
-<td>Check how the result was reached</td>
+<td>Unusually good</td>
+<td>Results far better than planned</td>
+<td>Check how the results were achieved</td>
 </tr>
 </tbody>
 </table></div>

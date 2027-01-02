@@ -7,4 +7,4 @@ handover:                                                      # 5.2
   passed_on:
   deadline:
   most_handovers:
-  owner_of_the_record_in_a_clash:
+  owner_of_the_data_in_a_conflict:
