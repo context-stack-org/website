@@ -21,7 +21,9 @@ jobs:
       - name: Install the docs builder
         run: python3 -m pip install -r scripts/manusmriti-requirements.txt
       - name: Verify the generated standard, PDF and AI files
-        run: python3 scripts/build_manusmriti.py --check
+        run: |
+          python3 scripts/test_artifact_order.py
+          python3 scripts/build_manusmriti.py --check
       - name: Check HTML and Markdown output
         run: python3 scripts/build_docs.py --check
       - name: Verify content revision dates

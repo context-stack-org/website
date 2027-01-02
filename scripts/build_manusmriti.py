@@ -295,12 +295,16 @@ def page_html(parts, index, targets, header, footer, date):
 '''
 
 
+def assistant_files(directory):
+    return sorted((path for path in directory.rglob("*") if path.is_file()),
+                  key=lambda path: path.relative_to(directory).as_posix())
+
+
 def assistant_headers():
     rows = []
-    for path in sorted((OUTPUT / "ai").rglob("*")):
-        if path.is_file():
-            mime = "application/json" if path.suffix == ".json" else "text/plain; charset=utf-8"
-            rows.extend(["/" + path.relative_to(ROOT).as_posix(), "  Content-Type: " + mime, ""])
+    for path in assistant_files(OUTPUT / "ai"):
+        mime = "application/json" if path.suffix == ".json" else "text/plain; charset=utf-8"
+        rows.extend(["/" + path.relative_to(ROOT).as_posix(), "  Content-Type: " + mime, ""])
     return rows
 
 
@@ -308,9 +312,9 @@ def verify_ai(check):
     with TemporaryDirectory() as temporary:
         path = Path(temporary)
         subprocess.run([sys.executable, str(SOURCE / "build_ai.py"), str(DOCUMENT), str(path)], check=True)
-        expected = {item.relative_to(path): item.read_bytes() for item in path.rglob("*") if item.is_file()}
+        expected = {item.relative_to(path): item.read_bytes() for item in assistant_files(path)}
     directory = OUTPUT / "ai"
-    actual = {item.relative_to(directory): item.read_bytes() for item in directory.rglob("*") if item.is_file()}
+    actual = {item.relative_to(directory): item.read_bytes() for item in assistant_files(directory)}
     assert actual == expected, "The published AI folder differs from the source generator."
     start = actual[Path("START_FOR_AI.md")].decode()
     for name in re.findall(r"`([w./-]+\.(?:md|json|yaml))`", start):
@@ -318,7 +322,7 @@ def verify_ai(check):
     listing = OUTPUT / "ai-files.txt"
     content = ("Manusmriti Standard: files for AI assistants\n\n"
                "Start with https://context-stack.org/manusmriti/ai/START_FOR_AI.md\n\n" +
-               "\n".join(SITE + "/manusmriti/ai/" + path.as_posix() for path in sorted(expected)) + "\n").encode()
+               "\n".join(SITE + "/manusmriti/ai/" + path.as_posix() for path in expected) + "\n").encode()
     if check:
         assert listing.read_bytes() == content, "The AI file listing differs."
     else:

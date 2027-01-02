@@ -2,6 +2,7 @@ Manusmriti Standard: files for AI assistants
 
 Start with https://context-stack.org/manusmriti/ai/START_FOR_AI.md
 
+https://context-stack.org/manusmriti/ai/START_FOR_AI.md
 https://context-stack.org/manusmriti/ai/manusmriti.json
 https://context-stack.org/manusmriti/ai/manusmriti.md
 https://context-stack.org/manusmriti/ai/sheets/agent_sheet.schema.json
@@ -12,4 +13,3 @@ https://context-stack.org/manusmriti/ai/sheets/job_card_extra.schema.json
 https://context-stack.org/manusmriti/ai/sheets/job_card_extra.yaml
 https://context-stack.org/manusmriti/ai/sheets/solution_sheet.schema.json
 https://context-stack.org/manusmriti/ai/sheets/solution_sheet.yaml
-https://context-stack.org/manusmriti/ai/START_FOR_AI.md

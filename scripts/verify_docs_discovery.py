@@ -46,7 +46,7 @@ def check_keys(actual, required, field):
 
 def check_metadata():
     legacy = json.loads((SOURCE / "legacy-metadata.json").read_text(encoding="utf-8"))
-    pages = tuple((ROOT / "docs").glob("*.html"))
+    pages = sorted((ROOT / "docs").glob("*.html"), key=Path.as_posix)
     assert {path.stem for path in pages} == {"index", *(slug for _, slug, _, _ in PAGES)}
     for path in pages:
         html = path.read_text(encoding="utf-8")

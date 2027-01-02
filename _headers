@@ -88,6 +88,9 @@
 /
   Link: </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="help"; type="text/plain", </docs/>; rel="documentation"
 
+/manusmriti/ai/START_FOR_AI.md
+  Content-Type: text/plain; charset=utf-8
+
 /manusmriti/ai/manusmriti.json
   Content-Type: application/json
 
@@ -116,7 +119,4 @@
   Content-Type: application/json
 
 /manusmriti/ai/sheets/solution_sheet.yaml
-  Content-Type: text/plain; charset=utf-8
-
-/manusmriti/ai/START_FOR_AI.md
   Content-Type: text/plain; charset=utf-8
