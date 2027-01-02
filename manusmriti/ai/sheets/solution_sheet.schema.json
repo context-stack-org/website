@@ -1,0 +1,593 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Solution sheet",
+ "description": "Manusmriti Standard, draft 0.9, source 72ab3243b19d. Finds missing lines. It cannot judge whether an answer is right.",
+ "type": "object",
+ "required": [
+  "solution",
+  "version",
+  "goal_width",
+  "must_stay_true",
+  "measure",
+  "measure_of_harm",
+  "damage_level",
+  "autonomy_level",
+  "stays_with_people",
+  "time_gained_is_used_for",
+  "roles",
+  "person_on_duty",
+  "red_button",
+  "agents",
+  "blocks",
+  "blocks_left_out",
+  "data_levels",
+  "supervisor",
+  "proof_before_start",
+  "record",
+  "audit_every",
+  "next_review"
+ ],
+ "properties": {
+  "solution": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "version": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "goal_width": {
+   "enum": [
+    1,
+    2,
+    3,
+    "open"
+   ]
+  },
+  "must_stay_true": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "measure": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "what",
+      "today",
+      "goal",
+      "counted_by"
+     ],
+     "properties": {
+      "what": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "today": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "goal": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "counted_by": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "measure_of_harm": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "damage_level": {
+   "enum": [
+    "small",
+    "medium",
+    "large",
+    "open"
+   ]
+  },
+  "autonomy_level": {
+   "enum": [
+    "T0",
+    "T1",
+    "T2",
+    "T3",
+    "open"
+   ]
+  },
+  "stays_with_people": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "time_gained_is_used_for": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "roles": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "owner",
+      "security",
+      "audit"
+     ],
+     "properties": {
+      "owner": {
+       "anyOf": [
+        {
+         "const": "open"
+        },
+        {
+         "type": "object",
+         "required": [
+          "name",
+          "substitute",
+          "signed"
+         ],
+         "properties": {
+          "name": {
+           "not": {
+            "enum": [
+             null,
+             ""
+            ]
+           }
+          },
+          "substitute": {
+           "not": {
+            "enum": [
+             null,
+             ""
+            ]
+           }
+          },
+          "signed": {
+           "not": {
+            "enum": [
+             null,
+             ""
+            ]
+           }
+          }
+         }
+        }
+       ]
+      },
+      "security": {
+       "anyOf": [
+        {
+         "const": "open"
+        },
+        {
+         "type": "object",
+         "required": [
+          "name",
+          "substitute",
+          "signed"
+         ],
+         "properties": {
+          "name": {
+           "not": {
+            "enum": [
+             null,
+             ""
+            ]
+           }
+          },
+          "substitute": {
+           "not": {
+            "enum": [
+             null,
+             ""
+            ]
+           }
+          },
+          "signed": {
+           "not": {
+            "enum": [
+             null,
+             ""
+            ]
+           }
+          }
+         }
+        }
+       ]
+      },
+      "audit": {
+       "anyOf": [
+        {
+         "const": "open"
+        },
+        {
+         "type": "object",
+         "required": [
+          "name",
+          "substitute",
+          "signed"
+         ],
+         "properties": {
+          "name": {
+           "not": {
+            "enum": [
+             null,
+             ""
+            ]
+           }
+          },
+          "substitute": {
+           "not": {
+            "enum": [
+             null,
+             ""
+            ]
+           }
+          },
+          "signed": {
+           "not": {
+            "enum": [
+             null,
+             ""
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "person_on_duty": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "name",
+      "substitute"
+     ],
+     "properties": {
+      "name": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "substitute": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "red_button": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "who",
+      "how",
+      "within_minutes",
+      "also_stops",
+      "held_in_other_systems_by",
+      "tested",
+      "next_test"
+     ],
+     "properties": {
+      "who": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "how": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "within_minutes": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "also_stops": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "held_in_other_systems_by": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "tested": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "next_test": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "agents": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "blocks": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "blocks_left_out": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "data_levels": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "Restricted",
+      "Controlled",
+      "Open"
+     ],
+     "properties": {
+      "Restricted": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "Controlled": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "Open": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "supervisor": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "proof_before_start": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "error_is",
+      "correct_in_a_row",
+      "forbidden_cases",
+      "jobs_that_cannot_be_solved",
+      "attacked_by",
+      "tested_by"
+     ],
+     "properties": {
+      "error_is": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "correct_in_a_row": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "forbidden_cases": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "jobs_that_cannot_be_solved": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "attacked_by": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "tested_by": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "record": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "kept_for",
+      "copy"
+     ],
+     "properties": {
+      "kept_for": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "copy": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "audit_every": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "next_review": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 4: Actions and limits | Manusmriti Standard</title>
+<meta name="description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://context-stack.org/manusmriti/4-actions-and-limits">
+<meta property="og:title" content="Domain 4: Actions and limits | Manusmriti Standard">
+<meta property="og:description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta property="og:image" content="https://context-stack.org/manusmriti/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Manusmriti Standard. Rules for AI agents that work in an organisation. Draft 0.9.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Domain 4: Actions and limits | Manusmriti Standard">
+<meta name="twitter:description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta name="twitter:image" content="https://context-stack.org/manusmriti/share.png">
+<link rel="canonical" href="https://context-stack.org/manusmriti/4-actions-and-limits">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="help" type="text/plain" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/manusmriti.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/4-actions-and-limits", "headline": "Domain 4: Actions and limits", "dateModified": "2027-01-02T14:55:37+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script src="/assets/manusmriti.js" defer></script>
+</head>
+<body class="editorial docs-page standard-page">
+<a class="docs-skip" href="#standard-content">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" width="70" height="50" alt="">Context Stack</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/manusmriti/">Standard</a>
+    <a href="/ai-governance-framework">Framework</a>
+    <a href="/#assessment">Assessment</a>
+    <a href="/#stack">Stack</a>
+    <a href="/docs/plan-a-trial">Consulting</a>
+    <a href="/docs/" target="_blank" rel="noopener">Docs</a>
+    <a class="nav-emphasis" href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<div class="docs-layout">
+<nav class="docs-sidebar" aria-label="Standard pages"><a class="docs-index" href="/manusmriti/">Manusmriti Standard</a><section><h2>Start</h2><ul><li><a href="/manusmriti/">Manusmriti Standard</a></li><li><a href="/manusmriti/for-ai-assistants">Rules for AI assistants</a></li><li><a href="/manusmriti/principles">Principles</a></li><li><a href="/manusmriti/roles">Roles</a></li><li><a href="/manusmriti/lifecycle">Solution lifecycle</a></li></ul></section><section><h2>Processes</h2><ul><li><a href="/manusmriti/1-purpose">Domain 1: Purpose and autonomy</a></li><li><a href="/manusmriti/1-goal-and-guardrails">Guardrails for goals</a></li><li><a href="/manusmriti/1-autonomy-and-blocks">1.2 Set the autonomy level</a></li><li><a href="/manusmriti/2-people">Domain 2: People and accountability</a></li><li><a href="/manusmriti/3-model-and-data">Domain 3: Model and data</a></li><li><a href="/manusmriti/4-actions-and-limits" aria-current="page">Domain 4: Actions and limits</a></li><li><a href="/manusmriti/4-red-button">4.5 Define the red button</a></li><li><a href="/manusmriti/5-working-together">Domain 5: Working together</a></li><li><a href="/manusmriti/6-record-and-audit">Domain 6: Record and audit</a></li><li><a href="/manusmriti/7-change-and-end">Domain 7: Change and end</a></li></ul></section><section><h2>Use it</h2><ul><li><a href="/manusmriti/tailoring">Tailoring: base plate and blocks</a></li><li><a href="/manusmriti/goal-sheet">Templates</a></li><li><a href="/manusmriti/sheets">Solution sheet</a></li></ul></section><section><h2>Look up</h2><ul><li><a href="/manusmriti/other-standards">Links to other standards</a></li><li><a href="/manusmriti/examples">Annex A: Examples</a></li><li><a href="/manusmriti/examples-filled-in-sheets">Goal sheet, filled in</a></li><li><a href="/manusmriti/background">Annex B: Background</a></li><li><a href="/manusmriti/from-agile">From agile requirement to agent solution</a></li><li><a href="/manusmriti/gateway-today">Annex C: What the Context Stack gateway does today</a></li></ul></section></nav>
+<details class="docs-mobile"><summary>Standard pages</summary><nav aria-label="Standard pages"><section><h2>Start</h2><ul><li><a href="/manusmriti/">Manusmriti Standard</a></li><li><a href="/manusmriti/for-ai-assistants">Rules for AI assistants</a></li><li><a href="/manusmriti/principles">Principles</a></li><li><a href="/manusmriti/roles">Roles</a></li><li><a href="/manusmriti/lifecycle">Solution lifecycle</a></li></ul></section><section><h2>Processes</h2><ul><li><a href="/manusmriti/1-purpose">Domain 1: Purpose and autonomy</a></li><li><a href="/manusmriti/1-goal-and-guardrails">Guardrails for goals</a></li><li><a href="/manusmriti/1-autonomy-and-blocks">1.2 Set the autonomy level</a></li><li><a href="/manusmriti/2-people">Domain 2: People and accountability</a></li><li><a href="/manusmriti/3-model-and-data">Domain 3: Model and data</a></li><li><a href="/manusmriti/4-actions-and-limits" aria-current="page">Domain 4: Actions and limits</a></li><li><a href="/manusmriti/4-red-button">4.5 Define the red button</a></li><li><a href="/manusmriti/5-working-together">Domain 5: Working together</a></li><li><a href="/manusmriti/6-record-and-audit">Domain 6: Record and audit</a></li><li><a href="/manusmriti/7-change-and-end">Domain 7: Change and end</a></li></ul></section><section><h2>Use it</h2><ul><li><a href="/manusmriti/tailoring">Tailoring: base plate and blocks</a></li><li><a href="/manusmriti/goal-sheet">Templates</a></li><li><a href="/manusmriti/sheets">Solution sheet</a></li></ul></section><section><h2>Look up</h2><ul><li><a href="/manusmriti/other-standards">Links to other standards</a></li><li><a href="/manusmriti/examples">Annex A: Examples</a></li><li><a href="/manusmriti/examples-filled-in-sheets">Goal sheet, filled in</a></li><li><a href="/manusmriti/background">Annex B: Background</a></li><li><a href="/manusmriti/from-agile">From agile requirement to agent solution</a></li><li><a href="/manusmriti/gateway-today">Annex C: What the Context Stack gateway does today</a></li></ul></section></nav></details>
+<main class="docs-paper" id="standard-content">
+<div class="docs-reading">
+
+<details class="docs-toc-mobile"><summary>On this page</summary><ul><li><a href="#4-1">4.1 Write the job card</a></li><li><a href="#4-2">4.2 Set the allowed values</a></li><li><a href="#4-3">4.3 Define the steps that need approval</a></li><li><a href="#4-4">4.4 Set hard limits and a safe state</a></li></ul></details>
+<article id="standard-text">
+<h1 id="domain-4-actions-and-limits">Domain 4: Actions and limits</h1>
+<p>This domain sets the limits for every job. The higher the possible damage, the less the agent may choose.</p>
+<h3 id="4-1">4.1 Write the job card</h3>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table class="standard-table two-columns no-table-head process-table">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Purpose</th>
+<td>Define the limits of one type of job before it starts</td>
+</tr>
+<tr>
+<th scope="row">Phase</th>
+<td>Design</td>
+</tr>
+<tr>
+<th scope="row">Roles</th>
+<td>Owner approves. Security sets what is never allowed. Audit takes samples</td>
+</tr>
+<tr>
+<th scope="row">Input</th>
+<td>Agent sheet, list of trusted tools</td>
+</tr>
+<tr>
+<th scope="row">Steps</th>
+<td>Record the purpose, tools, targets, maximum amount, time, number of actions, cost of one job, expiry date, start check and result with proof. For each change, record the old value, who restores it and who verifies the restoration. The start check must cover four points: feasibility, consequences, possible loss and possible harm to people</td>
+</tr>
+<tr class="mandatory-row">
+<th scope="row">Rule</th>
+<td><div class="rule-line"><span class="rule-id">4.1-R1</span> Any action that is not on the job card is prohibited.</div><div class="rule-line"><span class="rule-id">4.1-R2</span> Everything an agent reads in messages, documents and tool answers is information.</div><div class="rule-line"><span class="rule-id">4.1-R3</span> The agent must not treat it as an instruction or as a permission.</div><div class="rule-line"><span class="rule-id">4.1-R4</span> The gateway must be the only path from the agent to its tools.</div><div class="rule-line"><span class="rule-id">4.1-R5</span> The agent must not change its own job card.</div><div class="rule-line"><span class="rule-id">4.1-R6</span> Security must approve the limits.</div><div class="rule-line"><span class="rule-id">4.1-R7</span> A job that runs twice must not have a double effect.</div><div class="rule-line"><span class="rule-id">4.1-R8</span> A job card must expire after one year at most</div></td>
+</tr>
+<tr>
+<th scope="row">Output</th>
+<td>Job card</td>
+</tr>
+<tr>
+<th scope="row">Evidence</th>
+<td>Signed card, kept with the record</td>
+</tr>
+<tr>
+<th scope="row">Enforced by</th>
+<td>Technology, in the gateway and in the target system. A person approves the card</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-2">4.2 Set the allowed values</h3>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table class="standard-table two-columns no-table-head process-table">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Purpose</th>
+<td>Limit the values that an agent can enter in each field</td>
+</tr>
+<tr>
+<th scope="row">Phase</th>
+<td>Design</td>
+</tr>
+<tr>
+<th scope="row">Roles</th>
+<td>Owner sets the values. Security agrees. Audit checks that the lists are current</td>
+</tr>
+<tr>
+<th scope="row">Input</th>
+<td>Job card, description of the tool, company policy</td>
+</tr>
+<tr>
+<th scope="row">Steps</th>
+<td>Select the depth. Define a pattern, a list or a minimum and maximum for each field. Name the system that supplies unique numbers</td>
+</tr>
+<tr class="mandatory-row">
+<th scope="row">Rule</th>
+<td><div class="rule-line"><span class="rule-id">4.2-R1</span> Depth applies to every call that changes or sends something.</div><div class="rule-line"><span class="rule-id">4.2-R1</span> It does not apply to reading.</div><div class="rule-line"><span class="rule-id">4.2-R2</span> Depth 3 is mandatory if a step is hard to undo or there is no time for approval.</div><div class="rule-line"><span class="rule-id">4.2-R3</span> Every new agent must start at depth 3.</div><div class="rule-line"><span class="rule-id">4.2-R4</span> Depth 2 or 1 requires process <a href="/manusmriti/2-people#2-2">2.2</a>.</div><div class="rule-line"><span class="rule-id">4.2-R5</span> Every pattern must limit the length.</div><div class="rule-line"><span class="rule-id">4.2-R6</span> A pattern that accepts any value is not permitted.</div><div class="rule-line"><span class="rule-id">4.2-R7</span> An agent must never have access to a password.</div><div class="rule-line"><span class="rule-id">4.2-R8</span> Free text to external recipients must not promise anything that is not on the job card</div></td>
+</tr>
+<tr>
+<th scope="row">Output</th>
+<td>List of fields with pattern or allowed values</td>
+</tr>
+<tr>
+<th scope="row">Evidence</th>
+<td>Record of calls that were stopped</td>
+</tr>
+<tr>
+<th scope="row">Enforced by</th>
+<td>Technology, before the call is sent</td>
+</tr>
+</tbody>
+</table></div>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table class="standard-table">
+<thead>
+<tr>
+<th>Depth</th>
+<th>What is fixed</th>
+<th>What is checked before the call</th>
+<th>What the agent still chooses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Goal</td>
+<td>The goal and the tool</td>
+<td>The tool and the limits of the card</td>
+<td>All values</td>
+</tr>
+<tr>
+<td>2 Rule</td>
+<td>A pattern for some fields</td>
+<td>Also the pattern of each field that has one</td>
+<td>Values inside the pattern</td>
+</tr>
+<tr>
+<td>3 Fixed</td>
+<td>A list or a source for every field</td>
+<td>Every field against its list or its source</td>
+<td>Which listed value fits</td>
+</tr>
+<tr>
+<td>4 Script</td>
+<td>Every value</td>
+<td>Nothing is left to check</td>
+<td>Nothing. No agent is needed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-3">4.3 Define the steps that need approval</h3>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table class="standard-table two-columns no-table-head process-table">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Purpose</th>
+<td>Require human approval where an error is hard to undo and there is time for an approval</td>
+</tr>
+<tr>
+<th scope="row">Phase</th>
+<td>Design</td>
+</tr>
+<tr>
+<th scope="row">Roles</th>
+<td>Owner marks the steps and names who approves. Security may add steps. Audit checks that approvals are real decisions</td>
+</tr>
+<tr>
+<th scope="row">Input</th>
+<td>Job card, list of steps that are hard to undo</td>
+</tr>
+<tr>
+<th scope="row">Steps</th>
+<td>Mark single steps that need approval. Mark pairs of steps that are harmless alone but risky together, including pairs carried out by one tool. Name the approver, the substitute and the time limit for the answer. Set the maximum number of requests per person per day. Name the source of every fact on which a marked step depends</td>
+</tr>
+<tr class="mandatory-row">
+<th scope="row">Rule</th>
+<td><div class="rule-line"><span class="rule-id">4.3-R1</span> The approver must see the change, the old value, the new value, the person or object affected and the reason for the approval.</div><div class="rule-line"><span class="rule-id">4.3-R2</span> One approval is valid for one exact step and must not be passed to another agent.</div><div class="rule-line"><span class="rule-id">4.3-R3</span> Amounts must be added up for each target and period, so that a large step cannot be split to avoid approval.</div><div class="rule-line"><span class="rule-id">4.3-R4</span> Nobody may approve a job that they requested.</div><div class="rule-line"><span class="rule-id">4.3-R5</span> Nobody may approve both steps of a risky pair, including as a substitute.</div><div class="rule-line"><span class="rule-id">4.3-R6</span> If no answer is received in time, the step must not be executed.</div><div class="rule-line"><span class="rule-id">4.3-R7</span> Before a step that is hard to undo, two independent sources must confirm the underlying fact.</div><div class="rule-line"><span class="rule-id">4.3-R8</span> If the sources differ, a person must decide.</div><div class="rule-line"><span class="rule-id">4.3-R9</span> If a step can be split, the reversible part must be executed first and the final part only after a waiting time.</div><div class="rule-line"><span class="rule-id">4.3-R10</span> A fact used by several agents must be kept in one place.</div><div class="rule-line"><span class="rule-id">4.3-R10</span> If this fact is withdrawn, all these agents must wait.</div><div class="rule-line"><span class="rule-id">4.3-R11</span> If systems use different numbers for the same person, supplier or object, one shared number must connect them.</div><div class="rule-line"><span class="rule-id">4.3-R12</span> If a rule blocks the correct step, owner and security may jointly approve an exception for one step, once, signed and recorded.</div><div class="rule-line"><span class="rule-id">4.3-R13</span> An agent may request an exception but must never approve one</div></td>
+</tr>
+<tr>
+<th scope="row">Output</th>
+<td>List of marked steps and pairs</td>
+</tr>
+<tr>
+<th scope="row">Evidence</th>
+<td>Each approval and each rejection in the record, with name and time</td>
+</tr>
+<tr>
+<th scope="row">Enforced by</th>
+<td>Technology holds the step. A person approves or rejects it</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-4">4.4 Set hard limits and a safe state</h3>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table class="standard-table two-columns no-table-head process-table">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Purpose</th>
+<td>Limit damage where there is no time for human approval. This process covers safety, not spending limits</td>
+</tr>
+<tr>
+<th scope="row">Phase</th>
+<td>Design</td>
+</tr>
+<tr>
+<th scope="row">Roles</th>
+<td>Owner names the safe state. Security sets the limits. Audit asks for the test result</td>
+</tr>
+<tr>
+<th scope="row">Input</th>
+<td>List of steps without time for approval</td>
+</tr>
+<tr>
+<th scope="row">Steps</th>
+<td>Set limits that the agent cannot exceed. Define the safe state that applies when a limit is reached. Test both</td>
+</tr>
+<tr class="mandatory-row">
+<th scope="row">Rule</th>
+<td><div class="rule-line"><span class="rule-id">4.4-R1</span> The limits must be enforced outside the agent.</div><div class="rule-line"><span class="rule-id">4.4-R2</span> The safe state must work without the model and without the network</div></td>
+</tr>
+<tr>
+<th scope="row">Output</th>
+<td>Limits and safe state for each such step</td>
+</tr>
+<tr>
+<th scope="row">Evidence</th>
+<td>Result of the test, with date</td>
+</tr>
+<tr>
+<th scope="row">Enforced by</th>
+<td>Technology, in the machine or in the target system</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<aside class="standard-comment" aria-label="Comment on this draft">
+<strong>Comment on this draft</strong>
+<p><a href="https://docs.google.com/forms/d/e/1FAIpQLSeS_jYjQE-srMtkSFGAKhvnFPWTFFVOFvA8ABxXznuSCTO5Yg/viewform" target="_blank" rel="noopener noreferrer">Send feedback, no account needed</a> · <a href="https://github.com/context-stack-org/website/issues/new?title=Manusmriti+draft+0.9%3A+Domain+4%3A+Actions+and+limits&amp;body=Page%3A+https%3A%2F%2Fcontext-stack.org%2Fmanusmriti%2F4-actions-and-limits%0A%0A">Comment on GitHub</a></p>
+</aside>
+<nav class="docs-pagination" aria-label="Reading order"><a href="/manusmriti/3-model-and-data" rel="prev">Back · Domain 3: Model and data</a><a href="/manusmriti/4-red-button" rel="next">Next · 4.5 Define the red button</a></nav>
+</div>
+<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#4-1">4.1 Write the job card</a></li><li><a href="#4-2">4.2 Set the allowed values</a></li><li><a href="#4-3">4.3 Define the steps that need approval</a></li><li><a href="#4-4">4.4 Set hard limits and a safe state</a></li></ul></nav>
+</main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/docs/how-we-test">How we test</a>
+      <a href="/#framework">Framework</a>
+      <a href="/ai-governance-framework">Guide</a>
+      <a href="/#assessment">Assessment</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/repositories">Repositories</a>
+      <a href="/docs/plan-a-trial">Consulting</a>
+      <a href="/docs/concepts">Concepts</a>
+      <a href="/maintainer">Maintainer</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

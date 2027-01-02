@@ -10,6 +10,7 @@ from urllib.parse import quote
 
 from markdown_it import MarkdownIt
 
+from build_manusmriti import assistant_headers, source_fingerprints
 from verify_page_dates import LEGACY_ROUTES, check_fingerprints, digest, load_registry, visible_text
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -369,6 +370,10 @@ def main(check, fingerprints_only=False):
         fingerprints[uri] = visible_text(html)
         if not fingerprints_only:
             output[path] = dated_legacy_page(html, uri, registry[uri]["lastmod"])
+    standard = source_fingerprints()
+    fingerprints.update(standard)
+    if not fingerprints_only:
+        dates.update({uri: registry[uri]["lastmod"] for uri in standard})
     if fingerprints_only:
         print(json.dumps({page: digest(value) for page, value in fingerprints.items()}, indent=2))
         return
@@ -384,6 +389,7 @@ def main(check, fingerprints_only=False):
         for _, markdown in all_md
     ) + "\n"
     output["_redirects"] = "".join(f"/{old}{ext} /docs/{new} 301\n" for old, new in REDIRECTS.items() for ext in ("", ".html"))
+    output["_redirects"] += "/manusmriti/ai/ /manusmriti/ai-files.txt 302\n"
     for old, new in REDIRECTS.items():
         output[old + ".html"] = redirect_page(new)
     skill = (SOURCE / "SKILL.md").read_bytes()
@@ -408,7 +414,7 @@ def main(check, fingerprints_only=False):
         '</llms.txt>; rel="help"; type="text/plain", </docs/>; rel="documentation"',
         "",
     ]
-    output["_headers"] = "\n".join(headers)
+    output["_headers"] = "\n".join([*headers, *assistant_headers()])
     sitemap = read(SOURCE / "sitemap-base.xml")
     for old in REDIRECTS:
         sitemap, changed = re.subn(r"  <url>\n    <loc>" + re.escape(SITE + "/" + old + ".html") + r"</loc>.*?  </url>\n", "", sitemap, flags=re.S)
@@ -433,7 +439,7 @@ def main(check, fingerprints_only=False):
             path.write_bytes(data)
     if stale:
         raise SystemExit("Rebuild these docs outputs: " + ", ".join(stale))
-    print(f"{len(dates)} page pairs match their sources, including rendered body text.")
+    print(f"{len(PAGES) + 1} docs page pairs match their sources, including rendered body text.")
 
 
 if __name__ == "__main__":

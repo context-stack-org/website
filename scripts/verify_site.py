@@ -8,9 +8,9 @@ This file exists because a published governance surface changed once without a
 commit behind it. Nothing here checks style or links; it checks only the
 statements the project is accountable for.
 """
-import glob
 import json
 import os
+from pathlib import Path
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -66,11 +66,12 @@ FORBIDDEN = re.compile(
     r"CSA[- ]approved|CSA[- ]certified|certified conformant)\b",
     re.IGNORECASE,
 )
-for path in sorted(glob.glob("*.html")) + sorted(glob.glob("*/*.html")) + [
+html_pages = sorted(path.as_posix() for pattern in ("*.html", "*/*.html") for path in Path().glob(pattern))
+for path in html_pages + [
     "llms.txt",
     "README.md",
     "llms-full.txt",
-] + sorted(glob.glob("docs/*.md")):
+] + sorted(path.as_posix() for path in Path("docs").glob("*.md")):
     if not os.path.exists(path):
         continue
     hits = FORBIDDEN.findall(read(path))
@@ -78,14 +79,14 @@ for path in sorted(glob.glob("*.html")) + sorted(glob.glob("*/*.html")) + [
 
 # --- G3: conformsTo is not a schema.org property ----------------------------
 # Ratified 2026-08: it 404s and is absent from CreativeWork. It stays out.
-for path in sorted(glob.glob("*.html")) + sorted(glob.glob("*/*.html")):
+for path in html_pages:
     check("G3 no conformsTo in " + path, "conformsTo" not in read(path))
 
 # --- G4: every JSON-LD block parses -----------------------------------------
 LD = re.compile(
     r'<script type="application/ld\+json">(.*?)</script>', re.DOTALL
 )
-for path in sorted(glob.glob("*.html")) + sorted(glob.glob("*/*.html")):
+for path in html_pages:
     blocks = LD.findall(read(path))
     bad = []
     for i, block in enumerate(blocks):

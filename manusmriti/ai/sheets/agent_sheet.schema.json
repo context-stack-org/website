@@ -1,0 +1,349 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Agent sheet",
+ "description": "Manusmriti Standard, draft 0.9, source 72ab3243b19d. Finds missing lines. It cannot judge whether an answer is right.",
+ "type": "object",
+ "required": [
+  "agent",
+  "version",
+  "identity",
+  "owner",
+  "declaration",
+  "state",
+  "runs_in",
+  "maturity",
+  "red_button",
+  "sign_of_life",
+  "may_start_other_agents",
+  "tools",
+  "reads",
+  "model",
+  "most_sensitive_data",
+  "keeps_after_job",
+  "end_date",
+  "wait_before_deletion"
+ ],
+ "properties": {
+  "agent": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "version": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "identity": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "owner": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "declaration": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "agent_needed",
+      "because",
+      "considered_instead",
+      "by",
+      "valid_until"
+     ],
+     "properties": {
+      "agent_needed": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "because": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "considered_instead": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "by": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "valid_until": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "state": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "runs_in": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "place",
+      "system",
+      "country",
+      "hardware"
+     ],
+     "properties": {
+      "place": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "system": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "country": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "hardware": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "maturity": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "red_button": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "who",
+      "within_minutes",
+      "tested"
+     ],
+     "properties": {
+      "who": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "within_minutes": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "tested": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "sign_of_life": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "may_start_other_agents": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "tools": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "reads": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "model": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "name_and_version",
+      "supplier_and_country",
+      "used_as",
+      "data_processed_in",
+      "if_not_available"
+     ],
+     "properties": {
+      "name_and_version": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "supplier_and_country": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "used_as": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "data_processed_in": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "if_not_available": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "most_sensitive_data": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "keeps_after_job": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "end_date": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "wait_before_deletion": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  }
+ }
+}

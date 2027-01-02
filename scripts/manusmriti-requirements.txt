@@ -1,0 +1,5 @@
+-r docs-requirements.txt
+PyYAML==6.0.3
+jsonschema==4.25.1
+PyMuPDF==1.26.7
+playwright==1.58.0

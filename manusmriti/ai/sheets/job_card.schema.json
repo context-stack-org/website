@@ -1,0 +1,290 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Job card",
+ "description": "Manusmriti Standard, draft 0.9, source 72ab3243b19d. Finds missing lines. It cannot judge whether an answer is right.",
+ "type": "object",
+ "required": [
+  "job",
+  "version",
+  "owner",
+  "valid_in",
+  "valid_until",
+  "depth",
+  "start_check",
+  "never_allowed",
+  "tool",
+  "target",
+  "allowed_values",
+  "approval",
+  "limits",
+  "if_no_answer",
+  "result_with_proof",
+  "confirm",
+  "undo",
+  "safe_to_repeat"
+ ],
+ "properties": {
+  "job": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "version": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "owner": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "valid_in": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "valid_until": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "depth": {
+   "enum": [
+    1,
+    2,
+    3,
+    "open"
+   ]
+  },
+  "start_check": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "never_allowed": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "tool": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "target": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "allowed_values": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "approval": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "limits": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "minutes",
+      "actions",
+      "cost",
+      "open_jobs"
+     ],
+     "properties": {
+      "minutes": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "actions": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "cost": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "open_jobs": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "if_no_answer": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "result_with_proof": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "confirm": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "reads",
+      "after",
+      "holding_time"
+     ],
+     "properties": {
+      "reads": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "after": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "holding_time": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "undo": {
+   "anyOf": [
+    {
+     "const": "open"
+    },
+    {
+     "type": "object",
+     "required": [
+      "how",
+      "old_value",
+      "restores",
+      "checks"
+     ],
+     "properties": {
+      "how": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "old_value": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "restores": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      },
+      "checks": {
+       "not": {
+        "enum": [
+         null,
+         ""
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "safe_to_repeat": {
+   "enum": [
+    true,
+    false,
+    "yes",
+    "no",
+    "open"
+   ]
+  }
+ }
+}

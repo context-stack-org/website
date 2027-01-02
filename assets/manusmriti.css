@@ -1,0 +1,40 @@
+.standard-intro { margin: 0 0 2rem; padding-bottom: 1.35rem; border-bottom: 1px solid var(--paper-border); }
+.standard-intro h1 {
+  max-width: none;
+  margin: 0 0 .8rem;
+  font-size: clamp(1.85rem, 4vw, 2.55rem);
+  line-height: 1.07;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.standard-intro p { margin: .65rem 0 1rem; }
+.standard-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.standard-prompt { margin-top: 1rem; padding: .7rem .85rem; background: var(--knowledge-tint); border-radius: .5rem; }
+.standard-prompt summary { font-weight: 650; cursor: pointer; }
+.standard-prompt textarea { display: block; width: 100%; margin: .55rem 0; padding: .6rem; font: inherit; color: var(--editorial-ink); }
+.standard-prompt button { font: inherit; padding: .3rem .75rem; cursor: pointer; }
+.standard-prompt [role="status"] { margin-inline-start: .55rem; }
+.standard-prompt p { margin: .4rem 0 0; }
+.standard-page article img { max-width: 100%; height: auto; }
+.standard-page article pre { white-space: pre; overflow-x: auto; }
+.standard-page .docs-reading article { font-size: 1rem; }
+.standard-page .docs-reading article :is(h3, h4) { font-size: 1.15rem; line-height: 1.35; }
+.standard-page article .docs-table { margin-block: 1rem; }
+.standard-page article .standard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.standard-page article .standard-table :is(th, td) { min-width: 7rem; border: 1px solid #829f97; }
+.standard-page article .two-columns :is(th, td):nth-child(2) { min-width: 13rem; }
+.standard-page article .standard-table thead { background: var(--knowledge-tint); }
+.standard-page article .no-table-head thead { display: none; }
+.standard-page article .mandatory-row { background: #eaf3ea; }
+.standard-page article .rule-line + .rule-line { margin-top: .45rem; }
+.standard-page article .rule-id { font-weight: 700; color: var(--knowledge-hover); white-space: nowrap; }
+.standard-page article .standard-table code { font-size: inherit; }
+.standard-comment { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin-top: 2.25rem; }
+.standard-comment p { margin: 0; }

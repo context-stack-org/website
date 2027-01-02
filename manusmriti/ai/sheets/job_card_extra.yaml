@@ -1,0 +1,10 @@
+risky_pairs: [{ first: , then: , person: , substitute: }]      # 4.3
+facts: [{ fact: , source: , second_source: }]                  # 4.3, steps that are hard to undo
+waiting_time:                                                  # 4.3, before the final part of a step
+safe_state: { limit: , when_reached_or_offline: , tested: }    # 4.4
+handover:                                                      # 5.2
+  first_owner:
+  passed_on:
+  deadline:
+  most_handovers:
+  owner_of_the_data_in_a_conflict:

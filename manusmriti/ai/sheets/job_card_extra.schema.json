@@ -1,0 +1,49 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Extra lines for a job card",
+ "description": "Manusmriti Standard, draft 0.9, source 72ab3243b19d. Finds missing lines. It cannot judge whether an answer is right.",
+ "type": "object",
+ "required": [],
+ "properties": {
+  "risky_pairs": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "facts": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "waiting_time": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "safe_state": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  },
+  "handover": {
+   "not": {
+    "enum": [
+     null,
+     ""
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,38 @@
+solution:                           # the goal as a result
+version:                            # goes up with each change, 7.1
+goal_width:                         # 1, 2 or 3
+must_stay_true: []
+measure: { what: , today: , goal: , counted_by: }
+measure_of_harm:
+damage_level:                       # small, medium or large, 1.2
+autonomy_level:                     # T0 to T3, the highest allowed
+stays_with_people: []
+time_gained_is_used_for:
+roles:                              # named persons
+  owner:    { name: , substitute: , signed: }
+  security: { name: , substitute: , signed: }
+  audit:    { name: , substitute: , signed: }
+person_on_duty: { name: , substitute: }
+red_button:                         # 4.5
+  who: []
+  how:
+  within_minutes:
+  also_stops: []
+  held_in_other_systems_by:         # who can hold orders already accepted there
+  tested:
+  next_test:
+agents: []
+blocks: []                          # from Tailoring
+blocks_left_out:                    # which one, why, two signatures, or none
+data_levels: { Restricted: [], Controlled: [], Open: [] }
+supervisor:                         # rules and who decides a conflict, or none
+proof_before_start:                 # 6.1
+  error_is:
+  correct_in_a_row:                 # lowest number from the damage level
+  forbidden_cases:
+  jobs_that_cannot_be_solved:
+  attacked_by:
+  tested_by:
+record: { kept_for: , copy: }       # 6.2
+audit_every:
+next_review:

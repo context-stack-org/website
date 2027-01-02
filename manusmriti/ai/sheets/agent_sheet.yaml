@@ -1,0 +1,28 @@
+agent:
+version:
+identity:                           # its own sign-in
+owner:
+declaration:                        # by a person. Without it: no agent
+  agent_needed:
+  because:
+  considered_instead: []
+  by:
+  valid_until:
+state: see register
+runs_in: { place: , system: , country: , hardware: }
+maturity: {}                        # a level for each kind of work, with date
+red_button: { who: [], within_minutes: , tested: }
+sign_of_life:                       # at least once a day, 6.4
+may_start_other_agents:             # yes or no
+tools: []
+reads: []
+model:                              # 3.1
+  name_and_version:
+  supplier_and_country:
+  used_as:                          # interface of the supplier, or own hardware
+  data_processed_in:
+  if_not_available:
+most_sensitive_data:                # highest data level
+keeps_after_job:                    # what, how long, owner, deletion date, or nothing
+end_date:
+wait_before_deletion:

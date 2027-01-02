@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annex C: What the Context Stack gateway does today | Manusmriti Standard</title>
+<meta name="description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://context-stack.org/manusmriti/gateway-today">
+<meta property="og:title" content="Annex C: What the Context Stack gateway does today | Manusmriti Standard">
+<meta property="og:description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta property="og:image" content="https://context-stack.org/manusmriti/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Manusmriti Standard. Rules for AI agents that work in an organisation. Draft 0.9.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Annex C: What the Context Stack gateway does today | Manusmriti Standard">
+<meta name="twitter:description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta name="twitter:image" content="https://context-stack.org/manusmriti/share.png">
+<link rel="canonical" href="https://context-stack.org/manusmriti/gateway-today">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="help" type="text/plain" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/manusmriti.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/gateway-today", "headline": "Annex C: What the Context Stack gateway does today", "dateModified": "2027-01-02T14:46:50+05:30", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script src="/assets/manusmriti.js" defer></script>
+</head>
+<body class="editorial docs-page standard-page">
+<a class="docs-skip" href="#standard-content">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" width="70" height="50" alt="">Context Stack</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/manusmriti/">Standard</a>
+    <a href="/ai-governance-framework">Framework</a>
+    <a href="/#assessment">Assessment</a>
+    <a href="/#stack">Stack</a>
+    <a href="/docs/plan-a-trial">Consulting</a>
+    <a href="/docs/" target="_blank" rel="noopener">Docs</a>
+    <a class="nav-emphasis" href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<div class="docs-layout">
+<nav class="docs-sidebar" aria-label="Standard pages"><a class="docs-index" href="/manusmriti/">Manusmriti Standard</a><section><h2>Start</h2><ul><li><a href="/manusmriti/">Manusmriti Standard</a></li><li><a href="/manusmriti/for-ai-assistants">Rules for AI assistants</a></li><li><a href="/manusmriti/principles">Principles</a></li><li><a href="/manusmriti/roles">Roles</a></li><li><a href="/manusmriti/lifecycle">Solution lifecycle</a></li></ul></section><section><h2>Processes</h2><ul><li><a href="/manusmriti/1-purpose">Domain 1: Purpose and autonomy</a></li><li><a href="/manusmriti/1-goal-and-guardrails">Guardrails for goals</a></li><li><a href="/manusmriti/1-autonomy-and-blocks">1.2 Set the autonomy level</a></li><li><a href="/manusmriti/2-people">Domain 2: People and accountability</a></li><li><a href="/manusmriti/3-model-and-data">Domain 3: Model and data</a></li><li><a href="/manusmriti/4-actions-and-limits">Domain 4: Actions and limits</a></li><li><a href="/manusmriti/4-red-button">4.5 Define the red button</a></li><li><a href="/manusmriti/5-working-together">Domain 5: Working together</a></li><li><a href="/manusmriti/6-record-and-audit">Domain 6: Record and audit</a></li><li><a href="/manusmriti/7-change-and-end">Domain 7: Change and end</a></li></ul></section><section><h2>Use it</h2><ul><li><a href="/manusmriti/tailoring">Tailoring: base plate and blocks</a></li><li><a href="/manusmriti/goal-sheet">Templates</a></li><li><a href="/manusmriti/sheets">Solution sheet</a></li></ul></section><section><h2>Look up</h2><ul><li><a href="/manusmriti/other-standards">Links to other standards</a></li><li><a href="/manusmriti/examples">Annex A: Examples</a></li><li><a href="/manusmriti/examples-filled-in-sheets">Goal sheet, filled in</a></li><li><a href="/manusmriti/background">Annex B: Background</a></li><li><a href="/manusmriti/from-agile">From agile requirement to agent solution</a></li><li><a href="/manusmriti/gateway-today" aria-current="page">Annex C: What the Context Stack gateway does today</a></li></ul></section></nav>
+<details class="docs-mobile"><summary>Standard pages</summary><nav aria-label="Standard pages"><section><h2>Start</h2><ul><li><a href="/manusmriti/">Manusmriti Standard</a></li><li><a href="/manusmriti/for-ai-assistants">Rules for AI assistants</a></li><li><a href="/manusmriti/principles">Principles</a></li><li><a href="/manusmriti/roles">Roles</a></li><li><a href="/manusmriti/lifecycle">Solution lifecycle</a></li></ul></section><section><h2>Processes</h2><ul><li><a href="/manusmriti/1-purpose">Domain 1: Purpose and autonomy</a></li><li><a href="/manusmriti/1-goal-and-guardrails">Guardrails for goals</a></li><li><a href="/manusmriti/1-autonomy-and-blocks">1.2 Set the autonomy level</a></li><li><a href="/manusmriti/2-people">Domain 2: People and accountability</a></li><li><a href="/manusmriti/3-model-and-data">Domain 3: Model and data</a></li><li><a href="/manusmriti/4-actions-and-limits">Domain 4: Actions and limits</a></li><li><a href="/manusmriti/4-red-button">4.5 Define the red button</a></li><li><a href="/manusmriti/5-working-together">Domain 5: Working together</a></li><li><a href="/manusmriti/6-record-and-audit">Domain 6: Record and audit</a></li><li><a href="/manusmriti/7-change-and-end">Domain 7: Change and end</a></li></ul></section><section><h2>Use it</h2><ul><li><a href="/manusmriti/tailoring">Tailoring: base plate and blocks</a></li><li><a href="/manusmriti/goal-sheet">Templates</a></li><li><a href="/manusmriti/sheets">Solution sheet</a></li></ul></section><section><h2>Look up</h2><ul><li><a href="/manusmriti/other-standards">Links to other standards</a></li><li><a href="/manusmriti/examples">Annex A: Examples</a></li><li><a href="/manusmriti/examples-filled-in-sheets">Goal sheet, filled in</a></li><li><a href="/manusmriti/background">Annex B: Background</a></li><li><a href="/manusmriti/from-agile">From agile requirement to agent solution</a></li><li><a href="/manusmriti/gateway-today" aria-current="page">Annex C: What the Context Stack gateway does today</a></li></ul></section></nav></details>
+<main class="docs-paper" id="standard-content">
+<div class="docs-reading">
+
+
+<article id="standard-text">
+<h1 id="annex-c-what-the-context-stack-gateway-does-today">Annex C: What the Context Stack gateway does today</h1>
+<p>The standard does not depend on one product. This table shows what the Context Stack gateway v2.6.0 does for each process, and what people or other systems must do. It was checked against the code on 1 January 2027.</p>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table class="standard-table">
+<thead>
+<tr>
+<th>Process</th>
+<th>Gateway v2.6.0</th>
+<th>People or other systems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/manusmriti/1-purpose#1-1">1.1</a> Goal and need</td>
+<td>Nothing</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/1-autonomy-and-blocks#1-2">1.2</a> Autonomy level</td>
+<td>Compares the level of an agent with the level that a tool requires</td>
+<td>Level of the solution. An agent at T0 must get no tool that changes or sends anything</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/1-autonomy-and-blocks#1-3">1.3</a> Blocks</td>
+<td>Nothing</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/2-people#2-1">2.1</a> Three roles</td>
+<td>Refuses an agent without an owner role</td>
+<td>Names, substitutes, security and audit</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/2-people#2-2">2.2</a> Reduced human approval</td>
+<td>Applies the approval rule that is set</td>
+<td>Counting and the decision</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/3-model-and-data#3-1">3.1</a> Model</td>
+<td>When a place where a model runs is suspended, refuses a replacement with weaker protection. Cannot tell which model answered, or in which country</td>
+<td>Choice of model, version, country</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/3-model-and-data#3-2">3.2</a> Data levels</td>
+<td>Checks tool answers that pass through it, and holds back those it cannot read</td>
+<td>Everything that is sent another way</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/3-model-and-data#3-3">3.3</a> Memory</td>
+<td>Nothing</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/4-actions-and-limits#4-1">4.1</a> Job card</td>
+<td>Enforces tools, time and number of actions, and targets when a list of targets is set</td>
+<td>Start check, result with proof</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/4-actions-and-limits#4-2">4.2</a> Allowed values</td>
+<td>Checks only the target</td>
+<td>All other fields, for example in the target system</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/4-actions-and-limits#4-3">4.3</a> Steps that need approval</td>
+<td>Holds the steps and pairs that were set up. One approval allows one later call with exactly the same content. With the rule “new target”, an approval also makes this target known, for 90 days if nothing else is set</td>
+<td>Substitute, two different people, adding up amounts. Do not use “new target” for steps that are hard to undo, because there one approval is valid for 90 days</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/4-actions-and-limits#4-4">4.4</a> Hard limits</td>
+<td>Limits time and number of actions</td>
+<td>Safe state in the machine or target system</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/4-red-button#4-5">4.5</a> Red button</td>
+<td>Refuses later calls when the operator takes an agent’s key away. Has no button yet that stops a job, an agent, a solution or everything in one step</td>
+<td>Take the key away by hand, and stop what runs in other systems. Test it</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/5-working-together#5-1">5.1</a> One agent or several</td>
+<td>Requires an identity for each agent</td>
+<td>The reason</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/5-working-together#5-2">5.2</a> Handover</td>
+<td>Gives each job session its own card. Does not compare two cards or count handovers</td>
+<td>The link between the cards</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/5-working-together#5-3">5.3</a> Conflicts</td>
+<td>Knows only pairs on the same target that were set up before</td>
+<td>All other conflicts</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/6-record-and-audit#6-1">6.1</a> Proof</td>
+<td>Its own limits can be tested with it</td>
+<td>Plan, number, decision</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/6-record-and-audit#6-2">6.2</a> Record</td>
+<td>Writes a signed record in which changes can be detected. Does not send a call when the decision cannot be stored. Does not prevent deletion of the whole record</td>
+<td>Copy outside, check of the target system when a result is unknown</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/6-record-and-audit#6-3">6.3</a> Audit</td>
+<td>Gives the record and a tool to check it. Does not compare it with the target system</td>
+<td>The audit</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/6-record-and-audit#6-4">6.4</a> Register</td>
+<td>Shows in the record which agents made calls. Knows neither the state of an agent nor the place where it runs</td>
+<td>The register, the state, the place and the end date of each agent</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/6-record-and-audit#6-5">6.5</a> Confirm</td>
+<td>Records the answer of the tool. Does not read the target system afterwards</td>
+<td>The checker and the numbers</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/7-change-and-end#7-1">7.1</a> Change</td>
+<td>Does not notice a new model version</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/7-change-and-end#7-2">7.2</a> Stop</td>
+<td>Refuses further calls after the time, the number of actions or withdrawn access. The record shows what was allowed and what the target answered</td>
+<td>Look in the target system for the real result, repair what was already sent</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/7-change-and-end#7-3">7.3</a> Review</td>
+<td>Counts its own events</td>
+<td>Business results, unused rights</td>
+</tr>
+<tr>
+<td><a href="/manusmriti/7-change-and-end#7-4">7.4</a> Retire</td>
+<td>Access can be withdrawn</td>
+<td>Find unused agents, delete them</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<aside class="standard-comment" aria-label="Comment on this draft">
+<strong>Comment on this draft</strong>
+<p><a href="https://docs.google.com/forms/d/e/1FAIpQLSeS_jYjQE-srMtkSFGAKhvnFPWTFFVOFvA8ABxXznuSCTO5Yg/viewform" target="_blank" rel="noopener noreferrer">Send feedback, no account needed</a> · <a href="https://github.com/context-stack-org/website/issues/new?title=Manusmriti+draft+0.9%3A+Annex+C%3A+What+the+Context+Stack+gateway+does+today&amp;body=Page%3A+https%3A%2F%2Fcontext-stack.org%2Fmanusmriti%2Fgateway-today%0A%0A">Comment on GitHub</a></p>
+</aside>
+<nav class="docs-pagination" aria-label="Reading order"><a href="/manusmriti/from-agile" rel="prev">Back · From agile requirement to agent solution</a></nav>
+</div>
+
+</main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/docs/how-we-test">How we test</a>
+      <a href="/#framework">Framework</a>
+      <a href="/ai-governance-framework">Guide</a>
+      <a href="/#assessment">Assessment</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/repositories">Repositories</a>
+      <a href="/docs/plan-a-trial">Consulting</a>
+      <a href="/docs/concepts">Concepts</a>
+      <a href="/maintainer">Maintainer</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
