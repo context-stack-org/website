@@ -2,6 +2,8 @@
 
 > Context Stack is an open-source project for keeping AI agents within limits. The AI suggests, fixed rules outside the AI decide, and risky steps wait for a person.
 
+- [Manusmriti Standard: start here for AI assistants](https://context-stack.org/manusmriti/ai/START_FOR_AI.md)
+
 dateModified: 2027-01-01
 
 ContextOps and ContextBoundary are the specification layer. contextboundary-gw, Sthala and Griha are reference implementations that apply it.

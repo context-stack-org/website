@@ -1,0 +1,29 @@
+.standard-intro { margin: 0 0 2rem; padding-bottom: 1.35rem; border-bottom: 1px solid var(--paper-border); }
+.standard-intro h1 {
+  max-width: none;
+  margin: 0 0 .8rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.07;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.standard-intro p { margin: .65rem 0 1rem; }
+.standard-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.standard-prompt { margin-top: 1rem; padding: .7rem .85rem; background: var(--knowledge-tint); border-radius: .5rem; }
+.standard-prompt summary { font-weight: 650; cursor: pointer; }
+.standard-prompt textarea { display: block; width: 100%; margin: .55rem 0; padding: .6rem; font: inherit; color: var(--editorial-ink); }
+.standard-prompt button { font: inherit; padding: .3rem .75rem; cursor: pointer; }
+.standard-prompt [role="status"] { margin-inline-start: .55rem; }
+.standard-prompt p { margin: .4rem 0 0; }
+.standard-page article img { max-width: 100%; height: auto; }
+.standard-page article pre { white-space: pre; overflow-x: auto; }
+.standard-page article .docs-table { margin-block: 1rem; }
+.standard-page article .docs-table table { min-width: 30rem; border-collapse: collapse; }
+.standard-page article .docs-table :is(th, td):first-child { min-width: 6rem; }
+.standard-page article .docs-table table:has(thead th:nth-child(2):last-child) {
+  min-width: 0;
+  table-layout: fixed;
+}
+.standard-page article .docs-table table:has(thead th:nth-child(2):last-child) th:first-child { width: 27%; }
+.standard-page article .docs-table th { color: var(--editorial-ink); background: var(--knowledge-tint); }
+.standard-comment { margin-top: 2.25rem; }

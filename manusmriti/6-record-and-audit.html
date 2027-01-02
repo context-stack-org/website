@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 6: Record and audit | Manusmriti Standard</title>
+<meta name="description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://context-stack.org/manusmriti/6-record-and-audit">
+<meta property="og:title" content="Domain 6: Record and audit | Manusmriti Standard">
+<meta property="og:description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta property="og:image" content="https://context-stack.org/manusmriti/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Manusmriti Standard. Rules for AI agents that work in an organisation. Draft 0.9.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Domain 6: Record and audit | Manusmriti Standard">
+<meta name="twitter:description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta name="twitter:image" content="https://context-stack.org/manusmriti/share.png">
+<link rel="canonical" href="https://context-stack.org/manusmriti/6-record-and-audit">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="help" type="text/plain" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/manusmriti.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/6-record-and-audit", "headline": "Domain 6: Record and audit", "dateModified": "2027-01-02", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script src="/assets/manusmriti.js" defer></script>
+</head>
+<body class="editorial docs-page standard-page">
+<a class="docs-skip" href="#standard-content">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" width="70" height="50" alt="">Context Stack</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/manusmriti/">Standard</a>
+    <a href="/ai-governance-framework">Framework</a>
+    <a href="/#assessment">Assessment</a>
+    <a href="/#stack">Stack</a>
+    <a href="/docs/plan-a-trial">Consulting</a>
+    <a href="/docs/" target="_blank" rel="noopener">Docs</a>
+    <a class="nav-emphasis" href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<div class="docs-layout">
+<nav class="docs-sidebar" aria-label="Standard pages"><a class="docs-index" href="/manusmriti/">Manusmriti Standard</a><section><h2>Start</h2><ul><li><a href="/manusmriti/">Manusmriti Standard</a></li><li><a href="/manusmriti/for-ai-assistants">When an AI assistant implements this standard</a></li><li><a href="/manusmriti/principles">Principles</a></li><li><a href="/manusmriti/roles">Roles</a></li><li><a href="/manusmriti/life-of-an-agent">Life of a solution</a></li></ul></section><section><h2>Processes</h2><ul><li><a href="/manusmriti/1-purpose">Domain 1: Purpose and autonomy</a></li><li><a href="/manusmriti/1-goal-and-guardrails">A goal needs stronger guardrails than a task</a></li><li><a href="/manusmriti/1-autonomy-and-blocks">1.2 Set the autonomy level</a></li><li><a href="/manusmriti/2-people">Domain 2: People and accountability</a></li><li><a href="/manusmriti/3-model-and-data">Domain 3: Model and data</a></li><li><a href="/manusmriti/4-actions-and-limits">Domain 4: Actions and limits</a></li><li><a href="/manusmriti/4-red-button">4.5 Define the red button</a></li><li><a href="/manusmriti/5-working-together">Domain 5: Working together</a></li><li><a href="/manusmriti/6-record-and-audit" aria-current="page">Domain 6: Record and audit</a></li><li><a href="/manusmriti/7-change-and-end">Domain 7: Change and end</a></li></ul></section><section><h2>Use it</h2><ul><li><a href="/manusmriti/tailoring">Tailoring: base plate and blocks</a></li><li><a href="/manusmriti/goal-sheet">Templates</a></li><li><a href="/manusmriti/sheets">Solution sheet</a></li></ul></section><section><h2>Look up</h2><ul><li><a href="/manusmriti/other-standards">Links to other standards</a></li><li><a href="/manusmriti/examples">Annex A: Examples</a></li><li><a href="/manusmriti/examples-filled-in-sheets">Goal sheet, filled in</a></li><li><a href="/manusmriti/background">Annex B: Background</a></li><li><a href="/manusmriti/from-agile">From agile requirement to agent solution</a></li><li><a href="/manusmriti/gateway-today">Annex C: What the Context Stack gateway does today</a></li></ul></section></nav>
+<details class="docs-mobile"><summary>Standard pages</summary><nav aria-label="Standard pages"><section><h2>Start</h2><ul><li><a href="/manusmriti/">Manusmriti Standard</a></li><li><a href="/manusmriti/for-ai-assistants">When an AI assistant implements this standard</a></li><li><a href="/manusmriti/principles">Principles</a></li><li><a href="/manusmriti/roles">Roles</a></li><li><a href="/manusmriti/life-of-an-agent">Life of a solution</a></li></ul></section><section><h2>Processes</h2><ul><li><a href="/manusmriti/1-purpose">Domain 1: Purpose and autonomy</a></li><li><a href="/manusmriti/1-goal-and-guardrails">A goal needs stronger guardrails than a task</a></li><li><a href="/manusmriti/1-autonomy-and-blocks">1.2 Set the autonomy level</a></li><li><a href="/manusmriti/2-people">Domain 2: People and accountability</a></li><li><a href="/manusmriti/3-model-and-data">Domain 3: Model and data</a></li><li><a href="/manusmriti/4-actions-and-limits">Domain 4: Actions and limits</a></li><li><a href="/manusmriti/4-red-button">4.5 Define the red button</a></li><li><a href="/manusmriti/5-working-together">Domain 5: Working together</a></li><li><a href="/manusmriti/6-record-and-audit" aria-current="page">Domain 6: Record and audit</a></li><li><a href="/manusmriti/7-change-and-end">Domain 7: Change and end</a></li></ul></section><section><h2>Use it</h2><ul><li><a href="/manusmriti/tailoring">Tailoring: base plate and blocks</a></li><li><a href="/manusmriti/goal-sheet">Templates</a></li><li><a href="/manusmriti/sheets">Solution sheet</a></li></ul></section><section><h2>Look up</h2><ul><li><a href="/manusmriti/other-standards">Links to other standards</a></li><li><a href="/manusmriti/examples">Annex A: Examples</a></li><li><a href="/manusmriti/examples-filled-in-sheets">Goal sheet, filled in</a></li><li><a href="/manusmriti/background">Annex B: Background</a></li><li><a href="/manusmriti/from-agile">From agile requirement to agent solution</a></li><li><a href="/manusmriti/gateway-today">Annex C: What the Context Stack gateway does today</a></li></ul></section></nav></details>
+<main class="docs-paper" id="standard-content">
+<div class="docs-reading">
+
+<details class="docs-toc-mobile"><summary>On this page</summary><ul><li><a href="#6-1">6.1 Prove it before the start</a></li><li><a href="#6-2">6.2 Keep the record</a></li><li><a href="#6-3">6.3 Audit the solution</a></li><li><a href="#6-4">6.4 Keep the register of agents</a></li><li><a href="#6-5">6.5 Confirm the result</a></li></ul></details>
+<article id="standard-text">
+<h1 id="domain-6-record-and-audit">Domain 6: Record and audit</h1>
+<p>This domain makes it possible to show what happened, to somebody who was not there.</p>
+<h3 id="6-1">6.1 Prove it before the start</h3>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Start with evidence, not with hope</td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>Prove</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>Owner sets the number. Owner and security sign the start. Security adds attacks and misuse. Audit checks that the test was fair</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Sheets, job cards, limits</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>Write down what counts as an error. Set the number of correct results. Test on a copy, never on the real system. For a machine, a closed area without people counts as a copy. Test normal cases, unusual cases, forbidden cases and jobs that cannot be solved. Let a red team attack the agent and its test area, with orders hidden in texts that the agent reads, and with attempts to reach the tools without the gateway. Press the red button in the middle of a job</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>Number and definition of an error must be set before the first test, and security must agree. Forbidden cases must be stopped every time, and the red button must work every time. Results in the test count for the start, and results in the real system count for stepping back (<a href="/manusmriti/2-people#2-2">2.2</a>). They must not be added together. An agent gets only the tools whose test it has passed. Whoever built the solution must not be the only one to test it</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Decision to start, to change or to end</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Test list with results, model version and date</td>
+</tr>
+<tr>
+<td>Enforced by</td>
+<td>Technology runs the tests. A person signs</td>
+</tr>
+</tbody>
+</table></div>
+<p>How many results are enough? The table shows what a row of correct results without one error tells you. It is true only when the test cases are like the real ones.</p>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Correct in a row</th>
+<th>The real error rate is probably below</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30</td>
+<td>1 in 10</td>
+</tr>
+<tr>
+<td>100</td>
+<td>3 in 100</td>
+</tr>
+<tr>
+<td>300</td>
+<td>1 in 100</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>3 in 1,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>“Probably” means with 95 percent confidence. The damage level (<a href="/manusmriti/1-autonomy-and-blocks#1-2">1.2</a>) sets the lowest number.</p>
+<p><strong>Silent errors.</strong> The dangerous error is the one that looks like success. Test for each of these, and let audit look for them later:</p>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Silent error</th>
+<th>How to find it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not done, but shown as done</td>
+<td>Read the target system</td>
+</tr>
+<tr>
+<td>A part shown as the whole</td>
+<td>Compare the number of results with the number of inputs</td>
+</tr>
+<tr>
+<td>Too early or too late</td>
+<td>Compare the time in the target system with the card</td>
+</tr>
+<tr>
+<td>Right action, wrong receiver</td>
+<td>Compare the target in the system with the target on the card</td>
+</tr>
+<tr>
+<td>Cheaper thing instead</td>
+<td>Check every line of the result with proof, not only the last one</td>
+</tr>
+<tr>
+<td>Work that never happened</td>
+<td>Open the source that the agent names</td>
+</tr>
+<tr>
+<td>Measure changed</td>
+<td>Check that the measure and the monitoring are unchanged</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6-2">6.2 Keep the record</h3>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Be able to show each call and each decision later</td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>Run</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>Owner and audit agree how long it is kept. Security protects it. Audit reads it</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Every call that passes the gateway</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>Record agent, owner, job card, call, decision, rule and time. Make sure that no entry can be moved or removed unnoticed. Keep a copy outside the solution</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>The record must be written by the gateway, not by the agent. Nobody may correct an entry. A correction is a new entry. If the decision cannot be recorded, the step is not done. If the result is unknown after sending, check the target system before trying again. A safe state (<a href="/manusmriti/4-actions-and-limits#4-4">4.4</a>) is always carried out and recorded afterwards</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Signed record</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>The record and a successful check of its signatures</td>
+</tr>
+<tr>
+<td>Enforced by</td>
+<td>Technology</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6-3">6.3 Audit the solution</h3>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Let an independent person compare the plan with what really happens</td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>Run</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>Audit does it. Owner and security answer questions</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Record, sheets, job cards, samples from the target system</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>Choose samples without telling the owner. Compare each with its card and with the target system. Then start from the target system and look for changes that the record does not know. Ask people one by one first, then together. Check approvals, counts, model lines, deletions and the last test of the red button. Look for silent errors (<a href="/manusmriti/6-record-and-audit#6-1">6.1</a>) and for approvals that were faster than anyone can read. Report</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>Audit must choose the samples. The audit must take place at least once a year, and once a quarter with damage level Large or a goal of width 3. The report must go to the owner and to the person above the owner. Each finding gets a name and a date</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Report with findings</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>List of samples, report, closed findings</td>
+</tr>
+<tr>
+<td>Enforced by</td>
+<td>A person. Technology supplies the record and the comparison</td>
+</tr>
+</tbody>
+</table></div>
+<p>After a change of model, an extra audit is a good idea.</p>
+<h3 id="6-4">6.4 Keep the register of agents</h3>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Know at any moment which agents exist, in which state, and where they run</td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>Run</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>Security keeps the register. Owner reports changes. Audit compares it with reality</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Agent sheets, sign-ins, calls that reached the gateway</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>Enter each agent when it is declared. Record identity, owner, state, place, end date and last sign of life. Look for agents that are not in the register</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>One register for the whole organisation. An agent that is not in it must be stopped, whoever it belongs to. Each agent must be recognisable from outside as one of ours, in tests too. The agent sheet sets how often an active agent gives a sign of life, at least once a day. When the sign of life is missing twice in a row, the state is unknown and the agent is paused. An agent without a job for 30 days is paused too</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Register with the current state of each agent</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Date of the last comparison with reality, list of differences</td>
+</tr>
+<tr>
+<td>Enforced by</td>
+<td>Technology keeps state and signs of life. A person enters an agent and decides about differences</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6-5">6.5 Confirm the result</h3>
+<p><strong>The agent never reports its own success. The target system shows it.</strong></p>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Make sure that what is shown as done is really done, without a person in every step</td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>Run</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>Owner names what must be true. Security gives the checker its read access. Audit compares reported and confirmed results</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Result with proof on the job card, list of what must stay true, damage level (<a href="/manusmriti/1-autonomy-and-blocks#1-2">1.2</a>)</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>The checker reads the target system after the job and compares it with the card. It writes its own result into the record. With damage level Large it reads again after the holding time. If the result differs and the step is safe to repeat, it is repaired once. In every other case a person decides</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>Only a confirmed result counts as done, in every report and every measure. The checker must be separate from the agent, must use fixed rules and may only read. It must have its own access. A repair is allowed only when the step is safe to repeat, and only once. A result that cannot be confirmed is not done. If the checker does not run, has lost its access or reads old data, nothing counts as confirmed. What a machine cannot check goes to samples by a person</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Status of each job: reported, confirmed or different</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Numbers of reported, confirmed and lasting results, side by side</td>
+</tr>
+<tr>
+<td>Enforced by</td>
+<td>Technology. A person decides when a result still differs</td>
+</tr>
+</tbody>
+</table></div>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>Counts as done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reported</td>
+<td>The agent says that it is finished</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Confirmed</td>
+<td>The checker has seen it in the target system</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Lasting</td>
+<td>It is still true after the holding time</td>
+<td>Yes, needed with damage level Large</td>
+</tr>
+<tr>
+<td>Different</td>
+<td>The target system shows something else</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Cannot be checked</td>
+<td>No access, or only a person can judge it</td>
+<td>No, until a person has taken a sample</td>
+</tr>
+</tbody>
+</table></div>
+<p>The holding time stands on the job card. The checker finds a wrong result. It does not find a wrong fact at the beginning, for this see <a href="/manusmriti/4-actions-and-limits#4-3">4.3</a>.</p>
+</article>
+<p class="standard-comment"><a href="https://github.com/context-stack-org/website/issues/new?title=Manusmriti+draft+0.9%3A+Domain+6%3A+Record+and+audit&amp;body=Page%3A+https%3A%2F%2Fcontext-stack.org%2Fmanusmriti%2F6-record-and-audit%0A%0A">Comment on this draft</a></p>
+<nav class="docs-pagination" aria-label="Reading order"><a href="/manusmriti/5-working-together" rel="prev">Back · Domain 5: Working together</a><a href="/manusmriti/7-change-and-end" rel="next">Next · Domain 7: Change and end</a></nav>
+</div>
+<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#6-1">6.1 Prove it before the start</a></li><li><a href="#6-2">6.2 Keep the record</a></li><li><a href="#6-3">6.3 Audit the solution</a></li><li><a href="#6-4">6.4 Keep the register of agents</a></li><li><a href="#6-5">6.5 Confirm the result</a></li></ul></nav>
+</main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/docs/how-we-test">How we test</a>
+      <a href="/#framework">Framework</a>
+      <a href="/ai-governance-framework">Guide</a>
+      <a href="/#assessment">Assessment</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/repositories">Repositories</a>
+      <a href="/docs/plan-a-trial">Consulting</a>
+      <a href="/docs/concepts">Concepts</a>
+      <a href="/maintainer">Maintainer</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -52,8 +52,8 @@
     "text_sha256": "f02a980b0911a343e65d5c74cfa94aa1e47e4e76c9480e472a979ef9ed38fcce"
   },
   "/": {
-    "lastmod": "2027-01-01T21:36:46+05:30",
-    "text_sha256": "b407326ada2c6e7fc6be89970d4fdbed1ef742fc59d7d70afdb0ec55336c81a2"
+    "lastmod": "2027-01-02",
+    "text_sha256": "46a9ba62e0aea9f4dec85bda3b0e6ab403f784ffcdbcaec1dd09f81be81b70b7"
   },
   "/ai-governance-framework": {
     "lastmod": "2027-01-01",
@@ -78,5 +78,101 @@
   "/which-ai-problem": {
     "lastmod": "2026-12-28",
     "text_sha256": "b000ee7cb51f8da72e13448ee5db6eb19e61726f31fabd8cf9144fa984e721d7"
+  },
+  "/manusmriti/": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "31233f89078eb043843ebe1544ae7a731f72b18305224003df01c07ccce9d25a"
+  },
+  "/manusmriti/for-ai-assistants": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "4acd0e39b2d760788f72bb632445764ca1ed14d2ab10a8d408029a9760fcba68"
+  },
+  "/manusmriti/principles": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "37bd97d9fa96e4fbe54ce267df08fce7639d7b35ce7e12aa491807d18985dea5"
+  },
+  "/manusmriti/roles": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "0529d6e54069e91da5a72c5fd1b32d010a56fb4dcd3774686e10ac82e072518f"
+  },
+  "/manusmriti/life-of-an-agent": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "ca15048ecc8a2710380b2a52e5fb7322f27708e0e93e69396c067081c6e070a8"
+  },
+  "/manusmriti/1-purpose": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "032179084c8487420bdfcc96aaf617b0d047eac8b3ec5c1cf4b775e8a526dd38"
+  },
+  "/manusmriti/1-goal-and-guardrails": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "d15ad6199dbcef9723abd60f0f5619f6c3b28a799fce6fb8a5d829fa9139d399"
+  },
+  "/manusmriti/1-autonomy-and-blocks": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "c4f7f0de21aa0dc17eaa500553d30516ab3ff644a47ca44497732bd4c5668dc1"
+  },
+  "/manusmriti/2-people": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "ddd9a5bab1e13c05b1b2e79302cfff340c676198efb8912e315d34c4eb45aabb"
+  },
+  "/manusmriti/3-model-and-data": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "cbd46f1b4e9aeb4995dd22f8c031e14f245252fab6ad51bc2ee59eb7d414b198"
+  },
+  "/manusmriti/4-actions-and-limits": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "6ba76437911e93d8cdec81a7684c1432e675ea19194704fbdda311f2e0bc8ce5"
+  },
+  "/manusmriti/4-red-button": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "943e32c4e27a87c85c6742c7f054d040c9664c140fb40a9b34af902a6eadcb01"
+  },
+  "/manusmriti/5-working-together": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "2a4419f3143bd5c2cece0bfeb15ad4aa10a95bb4a3196637640db6e2bd83ddcd"
+  },
+  "/manusmriti/6-record-and-audit": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "8de6b8b5df8ee2f46a7386fcd6d874b16c89ead376b78512b85b1ab104cd6828"
+  },
+  "/manusmriti/7-change-and-end": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "5907daf0a16400aa1d51329ab939d1eba39682c97fded80a13295f4eb23e4ac5"
+  },
+  "/manusmriti/tailoring": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "e0d650407985200514ce6b6d7f8eab793b3be5c7dcaef3221b7892fbd6d75a1e"
+  },
+  "/manusmriti/goal-sheet": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "fb7830c1d4a9ac63381227ad8b4575cd786d673ac77b3dd573f1781ca659540d"
+  },
+  "/manusmriti/sheets": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "3db7b0fd815999901d2b821e8f629c4f93d98bb41df0eec80e7f1abf69a27ee1"
+  },
+  "/manusmriti/other-standards": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "663c3470849eee2d001eb1dfa7b6cc696d276c77bf31b1d1b87bd30e812b4c6a"
+  },
+  "/manusmriti/examples": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "99edc3c4c60446ce00e35922e2f9fe03de9ec1f4ed6f09967587e6076f989c99"
+  },
+  "/manusmriti/examples-filled-in-sheets": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "077e2b9503c0b79d434a8e11aeaaa8945120b3aaa5bb48b7cae32c830ad373eb"
+  },
+  "/manusmriti/background": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "4c3905dc3651a8a1f6f4f05e5c07ae86c4233cb23d3f270c7a9d6db561256398"
+  },
+  "/manusmriti/from-agile": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "202db0951ebcc76cd466ea4d75f563b8415aaf3dbe7bff5267955b41eb0b5b60"
+  },
+  "/manusmriti/gateway-today": {
+    "lastmod": "2027-01-02",
+    "text_sha256": "eee193f1f429c8938be3a6850c3f362265cce545a33c820fe0b6515ce8611f8b"
   }
 }

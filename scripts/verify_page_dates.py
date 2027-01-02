@@ -115,6 +115,9 @@ def check_surfaces(registry):
     for page, entry in registry.items():
         if page in LEGACY_ROUTES:
             path = ROOT / LEGACY_ROUTES[page]
+        elif page.startswith("/manusmriti/"):
+            path = ROOT / page.lstrip("/")
+            path = path / "index.html" if page.endswith("/") else path.with_suffix(".html")
         else:
             path = ROOT / "docs" / (page.rsplit("/", 1)[1] or "index")
             path = path.with_suffix(".html")

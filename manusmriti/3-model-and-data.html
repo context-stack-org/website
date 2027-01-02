@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 3: Model and data | Manusmriti Standard</title>
+<meta name="description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://context-stack.org/manusmriti/3-model-and-data">
+<meta property="og:title" content="Domain 3: Model and data | Manusmriti Standard">
+<meta property="og:description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta property="og:image" content="https://context-stack.org/manusmriti/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Manusmriti Standard. Rules for AI agents that work in an organisation. Draft 0.9.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Domain 3: Model and data | Manusmriti Standard">
+<meta name="twitter:description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta name="twitter:image" content="https://context-stack.org/manusmriti/share.png">
+<link rel="canonical" href="https://context-stack.org/manusmriti/3-model-and-data">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="help" type="text/plain" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/manusmriti.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/3-model-and-data", "headline": "Domain 3: Model and data", "dateModified": "2027-01-02", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script src="/assets/manusmriti.js" defer></script>
+</head>
+<body class="editorial docs-page standard-page">
+<a class="docs-skip" href="#standard-content">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" width="70" height="50" alt="">Context Stack</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/manusmriti/">Standard</a>
+    <a href="/ai-governance-framework">Framework</a>
+    <a href="/#assessment">Assessment</a>
+    <a href="/#stack">Stack</a>
+    <a href="/docs/plan-a-trial">Consulting</a>
+    <a href="/docs/" target="_blank" rel="noopener">Docs</a>
+    <a class="nav-emphasis" href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<div class="docs-layout">
+<nav class="docs-sidebar" aria-label="Standard pages"><a class="docs-index" href="/manusmriti/">Manusmriti Standard</a><section><h2>Start</h2><ul><li><a href="/manusmriti/">Manusmriti Standard</a></li><li><a href="/manusmriti/for-ai-assistants">When an AI assistant implements this standard</a></li><li><a href="/manusmriti/principles">Principles</a></li><li><a href="/manusmriti/roles">Roles</a></li><li><a href="/manusmriti/life-of-an-agent">Life of a solution</a></li></ul></section><section><h2>Processes</h2><ul><li><a href="/manusmriti/1-purpose">Domain 1: Purpose and autonomy</a></li><li><a href="/manusmriti/1-goal-and-guardrails">A goal needs stronger guardrails than a task</a></li><li><a href="/manusmriti/1-autonomy-and-blocks">1.2 Set the autonomy level</a></li><li><a href="/manusmriti/2-people">Domain 2: People and accountability</a></li><li><a href="/manusmriti/3-model-and-data" aria-current="page">Domain 3: Model and data</a></li><li><a href="/manusmriti/4-actions-and-limits">Domain 4: Actions and limits</a></li><li><a href="/manusmriti/4-red-button">4.5 Define the red button</a></li><li><a href="/manusmriti/5-working-together">Domain 5: Working together</a></li><li><a href="/manusmriti/6-record-and-audit">Domain 6: Record and audit</a></li><li><a href="/manusmriti/7-change-and-end">Domain 7: Change and end</a></li></ul></section><section><h2>Use it</h2><ul><li><a href="/manusmriti/tailoring">Tailoring: base plate and blocks</a></li><li><a href="/manusmriti/goal-sheet">Templates</a></li><li><a href="/manusmriti/sheets">Solution sheet</a></li></ul></section><section><h2>Look up</h2><ul><li><a href="/manusmriti/other-standards">Links to other standards</a></li><li><a href="/manusmriti/examples">Annex A: Examples</a></li><li><a href="/manusmriti/examples-filled-in-sheets">Goal sheet, filled in</a></li><li><a href="/manusmriti/background">Annex B: Background</a></li><li><a href="/manusmriti/from-agile">From agile requirement to agent solution</a></li><li><a href="/manusmriti/gateway-today">Annex C: What the Context Stack gateway does today</a></li></ul></section></nav>
+<details class="docs-mobile"><summary>Standard pages</summary><nav aria-label="Standard pages"><section><h2>Start</h2><ul><li><a href="/manusmriti/">Manusmriti Standard</a></li><li><a href="/manusmriti/for-ai-assistants">When an AI assistant implements this standard</a></li><li><a href="/manusmriti/principles">Principles</a></li><li><a href="/manusmriti/roles">Roles</a></li><li><a href="/manusmriti/life-of-an-agent">Life of a solution</a></li></ul></section><section><h2>Processes</h2><ul><li><a href="/manusmriti/1-purpose">Domain 1: Purpose and autonomy</a></li><li><a href="/manusmriti/1-goal-and-guardrails">A goal needs stronger guardrails than a task</a></li><li><a href="/manusmriti/1-autonomy-and-blocks">1.2 Set the autonomy level</a></li><li><a href="/manusmriti/2-people">Domain 2: People and accountability</a></li><li><a href="/manusmriti/3-model-and-data" aria-current="page">Domain 3: Model and data</a></li><li><a href="/manusmriti/4-actions-and-limits">Domain 4: Actions and limits</a></li><li><a href="/manusmriti/4-red-button">4.5 Define the red button</a></li><li><a href="/manusmriti/5-working-together">Domain 5: Working together</a></li><li><a href="/manusmriti/6-record-and-audit">Domain 6: Record and audit</a></li><li><a href="/manusmriti/7-change-and-end">Domain 7: Change and end</a></li></ul></section><section><h2>Use it</h2><ul><li><a href="/manusmriti/tailoring">Tailoring: base plate and blocks</a></li><li><a href="/manusmriti/goal-sheet">Templates</a></li><li><a href="/manusmriti/sheets">Solution sheet</a></li></ul></section><section><h2>Look up</h2><ul><li><a href="/manusmriti/other-standards">Links to other standards</a></li><li><a href="/manusmriti/examples">Annex A: Examples</a></li><li><a href="/manusmriti/examples-filled-in-sheets">Goal sheet, filled in</a></li><li><a href="/manusmriti/background">Annex B: Background</a></li><li><a href="/manusmriti/from-agile">From agile requirement to agent solution</a></li><li><a href="/manusmriti/gateway-today">Annex C: What the Context Stack gateway does today</a></li></ul></section></nav></details>
+<main class="docs-paper" id="standard-content">
+<div class="docs-reading">
+
+<details class="docs-toc-mobile"><summary>On this page</summary><ul><li><a href="#3-1">3.1 Describe the model</a></li><li><a href="#3-2">3.2 Set the data levels</a></li><li><a href="#3-3">3.3 Set the memory rule</a></li></ul></details>
+<article id="standard-text">
+<h1 id="domain-3-model-and-data">Domain 3: Model and data</h1>
+<p>This domain answers two questions: where does our data go, and what happens if the model is gone tomorrow?</p>
+<h3 id="3-1">3.1 Describe the model</h3>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Know which model works for you, who supplies it and where it runs</td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>Design</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>Owner fills in the lines. Security approves. Audit compares them with the contract and the real settings</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Supplier contract, technical settings</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>Fill in five lines on the agent sheet: model and version, supplier and its home country, how it is used (over the supplier’s interface or on own hardware), where data is processed, what happens if it is no longer available</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>The version must be exact. “Latest” is not a version. There is one exception: if the supplier cannot name the exact version or does not tell you about new ones, write “version not known”, the name in use and the date on the agent sheet, and repeat the test list at fixed dates. A change in any line must go through process <a href="/manusmriti/7-change-and-end#7-1">7.1</a>. A replacement model must protect the data at least as well. If there is none, the agent stops</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Five lines on the agent sheet</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Agent sheet and contract</td>
+</tr>
+<tr>
+<td>Enforced by</td>
+<td>Technology compares the model in use with the sheet where the supplier shows it. Otherwise a person</td>
+</tr>
+</tbody>
+</table></div>
+<p>The standard gives no list of good or bad countries. That is a decision for your organisation and its law.</p>
+<h3 id="3-2">3.2 Set the data levels</h3>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Decide which data may leave, and where to</td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>Design</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>Owner names the data. Security sets the level. Audit takes samples</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>List of data, legal and contract duties</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>Give each kind of data one of the three levels below. Write down for each model and each tool the most sensitive level that it may receive</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>Data must not go to a place that is not approved for its level. Data about persons, health, money of persons and secrets starts as Restricted. Unknown data counts as Restricted</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Data list with levels</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Record of calls that were stopped or changed</td>
+</tr>
+<tr>
+<td>Enforced by</td>
+<td>Technology, for what goes out and for what comes back. A person sets the levels</td>
+</tr>
+</tbody>
+</table></div>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning</th>
+<th>In ContextBoundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restricted</td>
+<td>Stays inside your own systems. Leaves only when it has been made unrecognisable, or when a law allows it</td>
+<td>Tier I</td>
+</tr>
+<tr>
+<td>Controlled</td>
+<td>May leave without names, with a contract or consent</td>
+<td>Tier II</td>
+</tr>
+<tr>
+<td>Open</td>
+<td>May leave. Each transfer is named and recorded</td>
+<td>Tier III</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-3">3.3 Set the memory rule</h3>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Decide what an agent keeps after a job</td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>Design</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>Owner decides what is useful. Security decides what is allowed. Audit checks the deletion</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Job card, data levels</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>Write down what is kept, for how long, and who owns it. Set the deletion date</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>Nothing is kept unless the agent sheet says so. A text that an agent writes anywhere and that a later job reads counts as kept. What an agent read from outside must not become a rule for later jobs, unless a person has checked it and it went through process <a href="/manusmriti/7-change-and-end#7-1">7.1</a></td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Memory line on the agent sheet</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>List of kept items with owner and end date</td>
+</tr>
+<tr>
+<td>Enforced by</td>
+<td>Technology deletes on the date. A person decides what is kept</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<p class="standard-comment"><a href="https://github.com/context-stack-org/website/issues/new?title=Manusmriti+draft+0.9%3A+Domain+3%3A+Model+and+data&amp;body=Page%3A+https%3A%2F%2Fcontext-stack.org%2Fmanusmriti%2F3-model-and-data%0A%0A">Comment on this draft</a></p>
+<nav class="docs-pagination" aria-label="Reading order"><a href="/manusmriti/2-people" rel="prev">Back · Domain 2: People and accountability</a><a href="/manusmriti/4-actions-and-limits" rel="next">Next · Domain 4: Actions and limits</a></nav>
+</div>
+<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#3-1">3.1 Describe the model</a></li><li><a href="#3-2">3.2 Set the data levels</a></li><li><a href="#3-3">3.3 Set the memory rule</a></li></ul></nav>
+</main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/docs/how-we-test">How we test</a>
+      <a href="/#framework">Framework</a>
+      <a href="/ai-governance-framework">Guide</a>
+      <a href="/#assessment">Assessment</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/repositories">Repositories</a>
+      <a href="/docs/plan-a-trial">Consulting</a>
+      <a href="/docs/concepts">Concepts</a>
+      <a href="/maintainer">Maintainer</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

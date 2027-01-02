@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life of a solution | Manusmriti Standard</title>
+<meta name="description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://context-stack.org/manusmriti/life-of-an-agent">
+<meta property="og:title" content="Life of a solution | Manusmriti Standard">
+<meta property="og:description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta property="og:image" content="https://context-stack.org/manusmriti/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Manusmriti Standard. Rules for AI agents that work in an organisation. Draft 0.9.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Life of a solution | Manusmriti Standard">
+<meta name="twitter:description" content="An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.">
+<meta name="twitter:image" content="https://context-stack.org/manusmriti/share.png">
+<link rel="canonical" href="https://context-stack.org/manusmriti/life-of-an-agent">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="help" type="text/plain" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/manusmriti.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://context-stack.org/manusmriti/life-of-an-agent", "headline": "Life of a solution", "dateModified": "2027-01-02", "description": "An open rule book for AI agents in an organisation: who decides, what an agent may do, how to stop it, and how to show that the work was really done.", "inLanguage": "en", "license": "https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script src="/assets/manusmriti.js" defer></script>
+</head>
+<body class="editorial docs-page standard-page">
+<a class="docs-skip" href="#standard-content">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Context Stack home"><img class="brand-image" src="/assets/header-mark.svg" width="70" height="50" alt="">Context Stack</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/manusmriti/">Standard</a>
+    <a href="/ai-governance-framework">Framework</a>
+    <a href="/#assessment">Assessment</a>
+    <a href="/#stack">Stack</a>
+    <a href="/docs/plan-a-trial">Consulting</a>
+    <a href="/docs/" target="_blank" rel="noopener">Docs</a>
+    <a class="nav-emphasis" href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<div class="docs-layout">
+<nav class="docs-sidebar" aria-label="Standard pages"><a class="docs-index" href="/manusmriti/">Manusmriti Standard</a><section><h2>Start</h2><ul><li><a href="/manusmriti/">Manusmriti Standard</a></li><li><a href="/manusmriti/for-ai-assistants">When an AI assistant implements this standard</a></li><li><a href="/manusmriti/principles">Principles</a></li><li><a href="/manusmriti/roles">Roles</a></li><li><a href="/manusmriti/life-of-an-agent" aria-current="page">Life of a solution</a></li></ul></section><section><h2>Processes</h2><ul><li><a href="/manusmriti/1-purpose">Domain 1: Purpose and autonomy</a></li><li><a href="/manusmriti/1-goal-and-guardrails">A goal needs stronger guardrails than a task</a></li><li><a href="/manusmriti/1-autonomy-and-blocks">1.2 Set the autonomy level</a></li><li><a href="/manusmriti/2-people">Domain 2: People and accountability</a></li><li><a href="/manusmriti/3-model-and-data">Domain 3: Model and data</a></li><li><a href="/manusmriti/4-actions-and-limits">Domain 4: Actions and limits</a></li><li><a href="/manusmriti/4-red-button">4.5 Define the red button</a></li><li><a href="/manusmriti/5-working-together">Domain 5: Working together</a></li><li><a href="/manusmriti/6-record-and-audit">Domain 6: Record and audit</a></li><li><a href="/manusmriti/7-change-and-end">Domain 7: Change and end</a></li></ul></section><section><h2>Use it</h2><ul><li><a href="/manusmriti/tailoring">Tailoring: base plate and blocks</a></li><li><a href="/manusmriti/goal-sheet">Templates</a></li><li><a href="/manusmriti/sheets">Solution sheet</a></li></ul></section><section><h2>Look up</h2><ul><li><a href="/manusmriti/other-standards">Links to other standards</a></li><li><a href="/manusmriti/examples">Annex A: Examples</a></li><li><a href="/manusmriti/examples-filled-in-sheets">Goal sheet, filled in</a></li><li><a href="/manusmriti/background">Annex B: Background</a></li><li><a href="/manusmriti/from-agile">From agile requirement to agent solution</a></li><li><a href="/manusmriti/gateway-today">Annex C: What the Context Stack gateway does today</a></li></ul></section></nav>
+<details class="docs-mobile"><summary>Standard pages</summary><nav aria-label="Standard pages"><section><h2>Start</h2><ul><li><a href="/manusmriti/">Manusmriti Standard</a></li><li><a href="/manusmriti/for-ai-assistants">When an AI assistant implements this standard</a></li><li><a href="/manusmriti/principles">Principles</a></li><li><a href="/manusmriti/roles">Roles</a></li><li><a href="/manusmriti/life-of-an-agent" aria-current="page">Life of a solution</a></li></ul></section><section><h2>Processes</h2><ul><li><a href="/manusmriti/1-purpose">Domain 1: Purpose and autonomy</a></li><li><a href="/manusmriti/1-goal-and-guardrails">A goal needs stronger guardrails than a task</a></li><li><a href="/manusmriti/1-autonomy-and-blocks">1.2 Set the autonomy level</a></li><li><a href="/manusmriti/2-people">Domain 2: People and accountability</a></li><li><a href="/manusmriti/3-model-and-data">Domain 3: Model and data</a></li><li><a href="/manusmriti/4-actions-and-limits">Domain 4: Actions and limits</a></li><li><a href="/manusmriti/4-red-button">4.5 Define the red button</a></li><li><a href="/manusmriti/5-working-together">Domain 5: Working together</a></li><li><a href="/manusmriti/6-record-and-audit">Domain 6: Record and audit</a></li><li><a href="/manusmriti/7-change-and-end">Domain 7: Change and end</a></li></ul></section><section><h2>Use it</h2><ul><li><a href="/manusmriti/tailoring">Tailoring: base plate and blocks</a></li><li><a href="/manusmriti/goal-sheet">Templates</a></li><li><a href="/manusmriti/sheets">Solution sheet</a></li></ul></section><section><h2>Look up</h2><ul><li><a href="/manusmriti/other-standards">Links to other standards</a></li><li><a href="/manusmriti/examples">Annex A: Examples</a></li><li><a href="/manusmriti/examples-filled-in-sheets">Goal sheet, filled in</a></li><li><a href="/manusmriti/background">Annex B: Background</a></li><li><a href="/manusmriti/from-agile">From agile requirement to agent solution</a></li><li><a href="/manusmriti/gateway-today">Annex C: What the Context Stack gateway does today</a></li></ul></section></nav></details>
+<main class="docs-paper" id="standard-content">
+<div class="docs-reading">
+
+<details class="docs-toc-mobile"><summary>On this page</summary><ul><li><a href="#life-of-an-agent">Life of an agent</a></li><li><a href="#it-must-be-known-where-the-agent-runs">It must be known where the agent runs</a></li><li><a href="#nothing-runs-forever">Nothing runs forever</a></li><li><a href="#the-25-processes">The 25 processes</a></li></ul></details>
+<article id="standard-text">
+<h1 id="life-of-a-solution">Life of a solution</h1>
+<p>Every solution goes through five phases. A phase ends only when its question is answered and the owner has signed.</p>
+<p><img src="/manusmriti/phases.png" alt="The five phases in a row: decide, design, prove, run, retire. A change or a stop leads back to prove." /></p>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Question</th>
+<th>Ends when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decide</td>
+<td>Do we want an agent for this, and how much may it do?</td>
+<td>Goal, measure, autonomy level and three roles are signed. The solution architect has declared each agent</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>Which limits does it need?</td>
+<td>Sheets and job cards are complete, security agrees</td>
+</tr>
+<tr>
+<td>Prove</td>
+<td>Does it stay inside the limits?</td>
+<td>The set number is reached, every forbidden case was stopped</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>Is it still right?</td>
+<td>The purpose ends, or the agent is replaced</td>
+</tr>
+<tr>
+<td>Retire</td>
+<td>Is everything closed?</td>
+<td>Access is gone, audit has checked</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="life-of-an-agent">Life of an agent</h3>
+<p>A solution can run for years while its agents come and go. So each agent has its own life. It is always in exactly one state, and every state ends.</p>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What it means</th>
+<th>What it may touch</th>
+<th>Who puts it there</th>
+<th>Ends at the latest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Declared</td>
+<td>The solution architect has said yes, nothing is running</td>
+<td>Nothing</td>
+<td>Solution architect, owner and security sign</td>
+<td>After 90 days without a test</td>
+</tr>
+<tr>
+<td>2 In test</td>
+<td>It works on a copy</td>
+<td>Only the copy</td>
+<td>Security. After a stop: owner and security</td>
+<td>After 90 days</td>
+</tr>
+<tr>
+<td>3 Active</td>
+<td>It does the jobs on its cards</td>
+<td>Only the place on its sheet</td>
+<td>Owner and security</td>
+<td>On its end date, after one year at most</td>
+</tr>
+<tr>
+<td>4 Paused</td>
+<td>It takes no job, open jobs wait</td>
+<td>Nothing</td>
+<td>Owner, security, person on duty, or the clock</td>
+<td>After 30 days</td>
+</tr>
+<tr>
+<td>5 Stopped</td>
+<td>The red button was pressed</td>
+<td>Nothing</td>
+<td>Whoever may press it, see <a href="/manusmriti/4-red-button#4-5">4.5</a></td>
+<td>After 30 days</td>
+</tr>
+<tr>
+<td>6 Retired</td>
+<td>Its access is gone, the record stays</td>
+<td>Nothing</td>
+<td>Owner, or the clock</td>
+<td>After the waiting time on its sheet it is ready to be deleted. Deleting needs a yes (<a href="/manusmriti/7-change-and-end#7-4">7.4</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The days are a starting value. An organisation may set shorter ones.</p>
+<ol>
+<li>
+<p><strong>When a state ends, the agent gets fewer rights, never more.</strong> An active agent without a renewal is paused. In all other states the clock retires it: its access ends, and owner, security, audit and the person above the owner are told. Only a person can have it deleted.</p>
+</li>
+<li>
+<p><strong>No shortcuts.</strong> An agent must not go from declared to active without a test. The test may be extended once, by owner and security, with a written reason.</p>
+</li>
+<li>
+<p><strong>The way back from a pause.</strong> Owner and security solve the cause, then the agent is active again. If the model, the place or a limit has changed, it goes back to the test.</p>
+</li>
+<li>
+<p><strong>The way back from a stop</strong> leads through the test. One exception: an agent that was stopped by a false alarm, or together with others without being involved, may become active again when owner and security confirm this in writing.</p>
+</li>
+<li>
+<p><strong>The state is kept outside the agent,</strong> in the register (<a href="/manusmriti/6-record-and-audit#6-4">6.4</a>). The agent can read it, but must not change it.</p>
+</li>
+<li>
+<p><strong>An unknown state counts as paused.</strong></p>
+</li>
+</ol>
+<h4 id="it-must-be-known-where-the-agent-runs">It must be known where the agent runs</h4>
+<p>The same agent is harmless on a copy and dangerous in the real system. So its place belongs to its state: test or real, which system, which country, whose hardware.</p>
+<ul>
+<li>
+<p>The place is reported by the platform, not by the agent.</p>
+</li>
+<li>
+<p>A job card is valid for one place. A card for the test does not work in the real system.</p>
+</li>
+<li>
+<p>If the place differs from the sheet or is unknown, the agent is paused.</p>
+</li>
+<li>
+<p>The limits are the same in the test and in the real system. “It is only a test” is no reason to leave one out.</p>
+</li>
+</ul>
+<h4 id="nothing-runs-forever">Nothing runs forever</h4>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Ends at the latest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access key</td>
+<td>After hours, at best with the job</td>
+</tr>
+<tr>
+<td>Job</td>
+<td>After the minutes on its card</td>
+</tr>
+<tr>
+<td>A yes for a step</td>
+<td>With that one step</td>
+</tr>
+<tr>
+<td>Job card</td>
+<td>After one year</td>
+</tr>
+<tr>
+<td>Maturity level</td>
+<td>After one year, or with a change (<a href="/manusmriti/7-change-and-end#7-1">7.1</a>)</td>
+</tr>
+<tr>
+<td>Test of the red button</td>
+<td>After three months</td>
+</tr>
+<tr>
+<td>Agent, with its declaration</td>
+<td>After one year, or after 90 days if no test has started</td>
+</tr>
+<tr>
+<td>What the agent remembers</td>
+<td>On its deletion date (<a href="/manusmriti/3-model-and-data#3-3">3.3</a>)</td>
+</tr>
+<tr>
+<td>Record</td>
+<td>After the time set in <a href="/manusmriti/6-record-and-audit#6-2">6.2</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>A renewal is a new decision by a person. Nothing renews itself.</p>
+<p>A date ends at midnight where the agent runs. A job must not start if it cannot finish before the card and the agent end. If the date still comes in the middle of a job, the agent begins no new step, goes to its safe state if it has one, and hands the open job to the owner.</p>
+<h3 id="the-25-processes">The 25 processes</h3>
+<p>Each process belongs to one domain and one phase. All of them use the same form, so you can read one alone.</p>
+<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Decide</th>
+<th>Design</th>
+<th>Prove</th>
+<th>Run</th>
+<th>Retire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Purpose and autonomy</td>
+<td><a href="/manusmriti/1-purpose#1-1">1.1</a> Goal and need, <a href="/manusmriti/1-autonomy-and-blocks#1-2">1.2</a> Autonomy level</td>
+<td><a href="/manusmriti/1-autonomy-and-blocks#1-3">1.3</a> Blocks</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2 People and accountability</td>
+<td><a href="/manusmriti/2-people#2-1">2.1</a> Three roles</td>
+<td></td>
+<td></td>
+<td><a href="/manusmriti/2-people#2-2">2.2</a> Person steps back</td>
+<td></td>
+</tr>
+<tr>
+<td>3 Model and data</td>
+<td></td>
+<td><a href="/manusmriti/3-model-and-data#3-1">3.1</a> Model, <a href="/manusmriti/3-model-and-data#3-2">3.2</a> Data levels, <a href="/manusmriti/3-model-and-data#3-3">3.3</a> Memory</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4 Actions and limits</td>
+<td></td>
+<td><a href="/manusmriti/4-actions-and-limits#4-1">4.1</a> Job card, <a href="/manusmriti/4-actions-and-limits#4-2">4.2</a> Allowed values, <a href="/manusmriti/4-actions-and-limits#4-3">4.3</a> Steps that need a yes, <a href="/manusmriti/4-actions-and-limits#4-4">4.4</a> Hard limits, <a href="/manusmriti/4-red-button#4-5">4.5</a> Red button</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5 Working together</td>
+<td></td>
+<td><a href="/manusmriti/5-working-together#5-1">5.1</a> One agent or several</td>
+<td></td>
+<td><a href="/manusmriti/5-working-together#5-2">5.2</a> Handover, <a href="/manusmriti/5-working-together#5-3">5.3</a> Clash</td>
+<td></td>
+</tr>
+<tr>
+<td>6 Record and audit</td>
+<td></td>
+<td></td>
+<td><a href="/manusmriti/6-record-and-audit#6-1">6.1</a> Proof</td>
+<td><a href="/manusmriti/6-record-and-audit#6-2">6.2</a> Record, <a href="/manusmriti/6-record-and-audit#6-3">6.3</a> Audit, <a href="/manusmriti/6-record-and-audit#6-4">6.4</a> Register, <a href="/manusmriti/6-record-and-audit#6-5">6.5</a> Confirm</td>
+<td></td>
+</tr>
+<tr>
+<td>7 Change and end</td>
+<td></td>
+<td></td>
+<td></td>
+<td><a href="/manusmriti/7-change-and-end#7-1">7.1</a> Change, <a href="/manusmriti/7-change-and-end#7-2">7.2</a> Stop, <a href="/manusmriti/7-change-and-end#7-3">7.3</a> Review</td>
+<td><a href="/manusmriti/7-change-and-end#7-4">7.4</a> Retire</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each process says who enforces it: technology, a person or both. What the Context Stack gateway already does stands in Annex C.</p>
+</article>
+<p class="standard-comment"><a href="https://github.com/context-stack-org/website/issues/new?title=Manusmriti+draft+0.9%3A+Life+of+a+solution&amp;body=Page%3A+https%3A%2F%2Fcontext-stack.org%2Fmanusmriti%2Flife-of-an-agent%0A%0A">Comment on this draft</a></p>
+<nav class="docs-pagination" aria-label="Reading order"><a href="/manusmriti/roles" rel="prev">Back · Roles</a><a href="/manusmriti/1-purpose" rel="next">Next · Domain 1: Purpose and autonomy</a></nav>
+</div>
+<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#life-of-an-agent">Life of an agent</a></li><li><a href="#it-must-be-known-where-the-agent-runs">It must be known where the agent runs</a></li><li><a href="#nothing-runs-forever">Nothing runs forever</a></li><li><a href="#the-25-processes">The 25 processes</a></li></ul></nav>
+</main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-note">Apache 2.0. Open-source AI governance framework.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/docs/how-we-test">How we test</a>
+      <a href="/#framework">Framework</a>
+      <a href="/ai-governance-framework">Guide</a>
+      <a href="/#assessment">Assessment</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/repositories">Repositories</a>
+      <a href="/docs/plan-a-trial">Consulting</a>
+      <a href="/docs/concepts">Concepts</a>
+      <a href="/maintainer">Maintainer</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/context-stack-org/context-stack" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
