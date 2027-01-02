@@ -1,6 +1,8 @@
 """Generate and check the published Manusmriti Standard from its frozen source."""
 import argparse
+from collections import Counter
 from contextlib import redirect_stdout
+from functools import lru_cache
 from hashlib import sha256
 from html import escape
 from io import StringIO
@@ -21,7 +23,7 @@ from verify_page_dates import ROOT, SITE, load_registry, visible_text
 SOURCE = ROOT / ".github/manusmriti-source"
 DOCUMENT = SOURCE / "manusmriti.md"
 OUTPUT = ROOT / "manusmriti"
-SOURCE_HASH = "2d02ac43a931fc268acb1879b7a4772688c49fa2f2163ffb41cb1ec2e2df19db"
+SOURCE_HASH = "424c50c69f30cf3558e2694c3ecfe1cc9de8369e25cf7868812525148af02977"
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 TITLE = "Manusmriti Standard: rules for AI agents at work | Context Stack"
 DESCRIPTION = ("An open rule book for AI agents in an organisation: who decides, what an agent may do, "
@@ -32,7 +34,9 @@ PROMPT = ("Read https://context-stack.org/manusmriti/ai/START_FOR_AI.md and foll
           "Do not build anything yet.")
 REFERENCE = re.compile(r"(?:\b(?:see|in|process|and|or|to)\s+|(?<=[(,])\s*|^)([1-7]\.\d)(?!\d|\.\d|%)", re.I)
 PROCESS = re.compile(r"^([1-7]\.\d) ")
-TABLE = re.compile(r"<table>.*?</table>", re.S)
+TABLE = re.compile(r"<table\b[^>]*>.*?</table>", re.S)
+FEEDBACK = "https://docs.google.com/forms/d/e/1FAIpQLSeS_jYjQE-srMtkSFGAKhvnFPWTFFVOFvA8ABxXznuSCTO5Yg/viewform"
+SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z“])")
 
 
 def route(slug):
@@ -84,14 +88,68 @@ def linked_tokens(children, targets):
     return result
 
 
+@lru_cache
+def process_rules():
+    data = json.loads((OUTPUT / "ai/manusmriti.json").read_bytes())
+    return {process["id"]: process["rules"] for process in data["processes"]}
+
+
+def rule_lines(cell, process, targets):
+    rules = process_rules()[process]
+    assert " ".join(rule["text"] for rule in rules) == cell.content, (process, "Rule text differs from AI data")
+    lines = []
+    for rule in rules:
+        # The AI data can group a dependent sentence under the preceding rule number.
+        for sentence in SENTENCE.split(rule["text"]):
+            children = MARKDOWN.parseInline(sentence)[0].children
+            lines.extend([
+                Token("html_inline", "", 0, content='<div class="rule-line">'),
+                Token("html_inline", "", 0, content=f'<span class="rule-id">{escape(rule["id"])}</span> '),
+                *linked_tokens(children, targets),
+                Token("html_inline", "", 0, content="</div>"),
+            ])
+    cell.children = lines
+
+
+def format_table(tokens, process, targets):
+    head_end = next(i for i, token in enumerate(tokens) if token.type == "thead_close")
+    headings = [token.content for token in tokens[:head_end] if token.type == "inline"]
+    classes = ["standard-table"]
+    if len(headings) == 2:
+        classes.append("two-columns")
+    if not any(headings):
+        classes.append("no-table-head")
+    rows = []
+    for i, token in enumerate(tokens):
+        if token.type == "tr_open":
+            end = next(j for j in range(i + 1, len(tokens)) if tokens[j].type == "tr_close")
+            cells = [j for j in range(i + 1, end) if tokens[j].type == "td_open"]
+            if cells:
+                rows.append((token, cells))
+    if process and rows and tokens[rows[0][1][0] + 1].content == "Purpose":
+        classes.append("process-table")
+        for row, cells in rows:
+            first = cells[0]
+            tokens[first].tag = tokens[first + 2].tag = "th"
+            tokens[first].attrSet("scope", "row")
+            if tokens[first + 1].content == "Rule":
+                row.attrSet("class", "mandatory-row")
+                rule_cell = tokens[cells[1] + 1]
+                rule_lines(rule_cell, process, targets)
+                rule_cell.meta["numbered_rule"] = True
+    tokens[0].attrSet("class", " ".join(classes))
+
+
 def render(body, targets, for_pdf=False):
     tokens = MARKDOWN.parse(body)
     toc = []
     used = set()
+    current_process = None
     for index, token in enumerate(tokens):
         if token.type == "heading_open":
             label = tokens[index + 1].content
             process = PROCESS.match(label)
+            current_process = process[1] if process else None
             heading_id = process[1].replace(".", "-") if process else re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
             if heading_id in used:
                 raise ValueError(f"Duplicate heading id: {heading_id}")
@@ -100,12 +158,16 @@ def render(body, targets, for_pdf=False):
             if not toc and not for_pdf:
                 token.tag = tokens[index + 2].tag = "h1"
             toc.append((heading_id, label))
-        if token.type == "inline" and tokens[index - 1].type != "heading_open":
+        if token.type == "table_open":
+            end = next(j for j in range(index + 1, len(tokens)) if tokens[j].type == "table_close")
+            format_table(tokens[index:end + 1], current_process, {} if for_pdf else targets)
+        if token.type == "inline" and tokens[index - 1].type != "heading_open" and not token.meta.get("numbered_rule"):
             # NIST clause numbers in the crosswalk refer to its own framework.
             local_targets = {} if for_pdf or "NIST AI RMF" in token.content else targets
             token.children = linked_tokens(token.children, local_targets)
     article = MARKDOWN.renderer.render(tokens, MARKDOWN.options, {})
-    assert visible_text("<main>" + article + "</main>") == visible_text("<main>" + MARKDOWN.render(body) + "</main>"), "Rendered words differ"
+    reading = re.sub(r'<span class="rule-id">[^<]*</span> ', '', article)
+    assert visible_text("<main>" + reading + "</main>") == visible_text("<main>" + MARKDOWN.render(body) + "</main>"), "Rendered words differ"
     if not for_pdf:
         article = TABLE.sub(r'<div class="docs-table" tabindex="0" role="region" aria-label="Scrollable table">\g<0></div>', article)
         article = article.replace("<pre>", '<pre tabindex="0" aria-label="Scrollable code block">')
@@ -218,7 +280,10 @@ def page_html(parts, index, targets, header, footer, date):
 {small}
 <article id="standard-text">
 {article}</article>
-<p class="standard-comment">{anchor("Comment on this draft", issue)}</p>
+<aside class="standard-comment" aria-label="Comment on this draft">
+<strong>Comment on this draft</strong>
+<p>{anchor("Send feedback, no account needed", FEEDBACK, ' target="_blank" rel="noopener noreferrer"')} · {anchor("Comment on GitHub", issue)}</p>
+</aside>
 <nav class="docs-pagination" aria-label="Reading order">{"".join(neighbours)}</nav>
 </div>
 {desktop}
@@ -266,6 +331,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     parts = slices()
+    verify_ai(args.check)
     targets = reference_targets(parts)
     assert len(targets) == 25
     home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -273,16 +339,21 @@ def main():
     footer = re.search(r'<footer class="site-footer">.*?</footer>', home, re.S)[0]
     dates = load_registry()
     expected = set()
+    rule_counts = Counter()
     for index, (_, slug, _) in enumerate(parts):
         path = OUTPUT / (("index" if index == 0 else slug) + ".html")
         expected.add(path)
         content = page_html(parts, index, targets, header, footer, dates[route(slug)]["lastmod"]).encode()
+        rule_counts.update(re.findall(rb'<span class="rule-id">([^<]+)</span>', content))
         if args.check:
             assert path.is_file() and path.read_bytes() == content, f"Rebuild {path.name}."
         else:
             path.write_bytes(content)
     assert set(OUTPUT.glob("*.html")) == expected, "Unexpected HTML in the standard."
-    verify_ai(args.check)
+    assert rule_counts == Counter({
+        rule["id"].encode(): len(SENTENCE.split(rule["text"]))
+        for rules in process_rules().values() for rule in rules
+    }), "Rendered rule lines differ from the AI rule index."
     from manusmriti_pdf import make_artifacts, verify_pdf
     pdf_parts = [(slug, *render(body, targets, for_pdf=True)) for _, slug, body in parts]
     if not args.check:

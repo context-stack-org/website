@@ -2,7 +2,7 @@
 .standard-intro h1 {
   max-width: none;
   margin: 0 0 .8rem;
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.85rem, 4vw, 2.55rem);
   line-height: 1.07;
   letter-spacing: -.03em;
   text-wrap: balance;
@@ -17,13 +17,24 @@
 .standard-prompt p { margin: .4rem 0 0; }
 .standard-page article img { max-width: 100%; height: auto; }
 .standard-page article pre { white-space: pre; overflow-x: auto; }
+.standard-page .docs-reading article { font-size: 1rem; }
+.standard-page .docs-reading article :is(h3, h4) { font-size: 1.15rem; line-height: 1.35; }
 .standard-page article .docs-table { margin-block: 1rem; }
-.standard-page article .docs-table table { min-width: 30rem; border-collapse: collapse; }
-.standard-page article .docs-table :is(th, td):first-child { min-width: 6rem; }
-.standard-page article .docs-table table:has(thead th:nth-child(2):last-child) {
-  min-width: 0;
-  table-layout: fixed;
+.standard-page article .standard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
-.standard-page article .docs-table table:has(thead th:nth-child(2):last-child) th:first-child { width: 27%; }
-.standard-page article .docs-table th { color: var(--editorial-ink); background: var(--knowledge-tint); }
-.standard-comment { margin-top: 2.25rem; }
+.standard-page article .standard-table :is(th, td) { min-width: 7rem; border: 1px solid #829f97; }
+.standard-page article .two-columns :is(th, td):nth-child(2) { min-width: 13rem; }
+.standard-page article .standard-table thead { background: var(--knowledge-tint); }
+.standard-page article .no-table-head thead { display: none; }
+.standard-page article .mandatory-row { background: #eaf3ea; }
+.standard-page article .rule-line + .rule-line { margin-top: .45rem; }
+.standard-page article .rule-id { font-weight: 700; color: var(--knowledge-hover); white-space: nowrap; }
+.standard-page article .standard-table code { font-size: inherit; }
+.standard-comment { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin-top: 2.25rem; }
+.standard-comment p { margin: 0; }

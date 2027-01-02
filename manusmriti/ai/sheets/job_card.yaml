@@ -9,7 +9,7 @@ never_allowed:
 tool:
 target:
 allowed_values: {}                  # a source, pattern, list or smallest and largest number for each field
-needs_a_yes:                        # when, person, substitute, answer_within, or never
+approval:                           # when, person, substitute, answer_within, or never
 limits: { minutes: , actions: , cost: , open_jobs: }
 if_no_answer: not done, tell the owner
 result_with_proof: []               # what must be true in the target system

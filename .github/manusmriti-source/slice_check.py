@@ -6,12 +6,12 @@ import hashlib, os, re, sys
 # (menu group, page, first headings that belong to it). Order = order in the source.
 PAGES = [
  ("Start", "overview", ["Manusmriti Standard", "Scope and terms"]),
- ("Start", "for-ai-assistants", ["When an AI assistant implements this standard"]),
+ ("Start", "for-ai-assistants", ["Rules for AI assistants"]),
  ("Start", "principles", ["Principles"]),
  ("Start", "roles", ["Roles"]),
- ("Start", "life-of-an-agent", ["Life of a solution"]),
+ ("Start", "lifecycle", ["Solution lifecycle"]),
  ("Processes", "1-purpose", ["Domain 1: Purpose and autonomy"]),
- ("Processes", "1-goal-and-guardrails", ["A goal needs stronger guardrails than a task"]),
+ ("Processes", "1-goal-and-guardrails", ["Guardrails for goals"]),
  ("Processes", "1-autonomy-and-blocks", ["1.2 Set the autonomy level"]),
  ("Processes", "2-people", ["Domain 2: People and accountability"]),
  ("Processes", "3-model-and-data", ["Domain 3: Model and data"]),

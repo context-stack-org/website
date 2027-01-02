@@ -14,18 +14,23 @@ PRINT_CSS = """
 @page { size: A4; margin: 16mm 17mm; }
 body { color: #12201f; font: 11pt/1.38 Arial, sans-serif; }
 h1, h2, h3, h4 { color: #0b5a54; break-after: avoid; line-height: 1.2; }
-h1 { font-size: 24pt; } h2 { font-size: 18pt; } h3 { font-size: 14pt; } h4 { font-size: 12pt; }
+h1 { font-size: 22pt; } h2 { font-size: 16pt; } h3, h4 { font-size: 12pt; }
 article + article { break-before: page; }
 p, li { orphans: 2; widows: 2; }
-table { width: 100%; border-collapse: collapse; font-size: 10pt; overflow-wrap: anywhere; }
-thead { display: table-row-group; }
-td, th { padding: 4pt 5pt; border: 0.5pt solid #abc7bf; text-align: left; vertical-align: top; }
-td:first-child, th:first-child { min-width: 53pt; }
-table:has(thead th:nth-child(2):last-child) { table-layout: fixed; }
-table:has(thead th:nth-child(2):last-child) th:first-child { width: 21%; }
-th { background: #e6f4f1; }
+table { width: 100%; border-collapse: collapse; font-size: inherit; overflow-wrap: normal; word-break: normal; hyphens: none; }
+thead { display: table-row-group; break-inside: avoid; break-after: avoid; }
+thead tr { break-after: avoid; }
+.no-table-head thead { display: none; }
+td, th { padding: 3pt 5pt; border: 0.75pt solid #829f97; text-align: left; vertical-align: top; }
+td:first-child, th:first-child { min-width: 58pt; }
+.two-columns :is(td, th):nth-child(2) { min-width: 145pt; }
+thead { background: #e6f4f1; }
+.mandatory-row { background: #eaf3ea; }
+.rule-line + .rule-line { margin-top: 2pt; }
+.rule-line { break-inside: avoid; }
+.rule-id { font-weight: 700; color: #0b5a54; white-space: nowrap; }
 tr { break-inside: avoid; }
-pre, code { font: 10pt/1.35 "Courier New", monospace; }
+pre, code { font: 11pt/1.35 "Courier New", monospace; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 6pt; background: #f0f6f4; }
 img { display: block; max-width: 100%; }
 a { color: #0b5a54; }
@@ -113,12 +118,19 @@ def verify_pdf(parts, output, source_hash):
             source_image.width, source_image.height, source_image.samples
         ), "The PDF phase illustration differs from the supplied image."
         expected = "".join(normalized("".join(PrintText(html).text)) for _, html, _ in parts)
-        actual = "".join(normalized(page.get_text()) for page in pdf if page.number)
+        printed = [normalized(page.get_text()) for page in pdf if page.number]
+        actual = "".join(printed)
         if actual != expected:
             first = next((i for i, (left, right) in enumerate(zip(expected, actual)) if left != right),
                          min(len(expected), len(actual)))
             raise AssertionError(f"PDF body differs at {first}: expected {expected[first:first+65]!r}; "
                                  f"got {actual[first:first+65]!r}. Length {len(expected)} / {len(actual)}.")
+        for _, html, _ in parts:
+            for head, row in re.findall(r"<thead>(.*?)</thead>\s*<tbody>\s*(<tr\b.*?</tr>)", html, re.S):
+                label = normalized("".join(PrintText(head).text))
+                first_row = normalized("".join(PrintText(row).text))
+                if label:
+                    assert any(label + first_row in page for page in printed), f"PDF table header stands alone: {label}"
         for page in pdf:
             for block in page.get_text("dict")["blocks"]:
                 if block["type"] != 0:

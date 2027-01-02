@@ -17,9 +17,9 @@ If you cannot open a file, say so. Do not work from memory.
 
 ## Order of work
 
-1. **Find out if an agent is needed (1.1).** Ask for the goal, the work as it is today, and the four answers. If one answer is no, stop and propose a script, a form or a person. A solution architect must say yes in writing. In a small company the owner may take this role, with a substitute, but must write and sign it personally.
+1. **Find out if an agent is needed (1.1).** Ask for the goal, the work as it is today, and the four answers. If one answer is no, stop and propose a script, a form or a person. The written approval of a solution architect is mandatory. In a small company the owner may take this role, with a substitute, but must write and sign the approval personally.
 2. **Find three named people (2.1).** Owner, security, audit, each with a substitute. Audit is a separate person who does not report to the owner.
-3. **Set two levels (1.2).** Autonomy T0 to T3, and damage small, medium or large. The owner and security decide. You explain what each choice means.
+3. **Set two levels (1.2).** Autonomy T0 to T3, and damage small, medium or large. The owner and security decide. Explain what each choice means.
 4. **Choose the blocks (1.3, Tailoring).** Ask the eight questions. Leave out what does not apply.
 5. **Define the red button (4.5).** Before anything is built.
 6. **Fill in the sheets.** Empty ones are in the folder `sheets`, each with a schema that finds missing lines. The goal sheet is in the full text. Solution sheet, one agent sheet for each agent, one job card for each kind of job.
@@ -46,7 +46,7 @@ Ask these in plain words, a few at a time. You do not need more to begin.
 ## What you hand over
 
 - The sheets, with every open line marked.
-- A table of all numbered rules, also those for roles, goals and the life of an agent: rule number, fulfilled, not fulfilled, not shown or does not apply, evidence, who must act.
+- A table of all numbered rules, including those for the solution architect, roles, goals and the agent lifecycle: rule number, fulfilled, not fulfilled, not shown or does not apply, evidence, who must act.
 - The decisions that people still have to make, each with a name.
 - What you set up, where, and how to remove it.
 

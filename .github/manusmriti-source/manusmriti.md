@@ -2,7 +2,7 @@
 
 Draft 0.9, January 2027 · Kannan Balasubramanian
 
-This standard sets the rules for AI agents that work in an organisation, alone or together. It is part of Context Stack. This is draft 0.9.
+This standard defines mandatory rules for AI agents in an organisation, whether one agent works alone or several work together. It is part of Context Stack. This is draft 0.9.
 
 ## Scope and terms
 
@@ -10,7 +10,7 @@ The standard applies to every solution in which an AI agent can read, decide or 
 
 It does not say how a model is trained, how to make its answers better, or which laws apply. It does say that results must be measured. It does not replace a security or quality standard that you already use.
 
-**How to read it.** These are rules: every sentence in a line named “Rule”, every numbered rule, every other sentence with “must”, and the tables that a rule needs. Everything else is explanation. Examples and background stand only in the annexes, and no rule stands there alone. A solution follows the standard when four things are true: the five parts that every solution needs are there (the base plate, see Tailoring), its three roles are held by named people, each agent has the written yes of a solution architect and stands in the register, and every process that applies has its evidence. It does not matter whether software or a person carries out a rule, as long as it is done and can be shown.
+**How to read it.** These are rules: every sentence in a line named “Rule”, every numbered rule, every other sentence with “must”, and the tables that a rule needs. Everything else is explanation. Examples and background stand only in the annexes, and no rule stands there alone. A solution follows the standard when four things are true: the five parts that every solution needs are there (the base plate, see Tailoring), its three roles are held by named people, each agent has the written approval of a solution architect and stands in the register, and every process that applies has its evidence. It does not matter whether software or a person carries out a rule, as long as it is done and can be shown.
 
 | Term | Meaning | Known in agile work as |
 |---|---|---|
@@ -33,49 +33,49 @@ It does not say how a model is trained, how to make its answers better, or which
 | Checker | Software with fixed rules that reads the target system and compares it with the job card. It can only read. See 6.5 | |
 | Sign of life | A short message that an active agent sends at fixed intervals, so that silence is noticed. See 6.4 | |
 
-### When an AI assistant implements this standard
+### Rules for AI assistants
 
-Many readers will give this standard to an AI assistant and ask it to follow it. That is allowed, under these rules:
+An AI assistant may be used to implement this standard. The following rules are mandatory:
 
-1.  The assistant may ask questions, fill in sheets, set up technology, run tests and prepare evidence.
+1.  The assistant may ask questions, complete sheets, set up technology, run tests and prepare evidence.
 
-2.  It must not declare that an agent is needed, sign, hold a role, approve a step or lift a stop. It asks the named person.
+2.  The assistant must not declare that an agent is needed, sign, hold a role, approve a step or lift a stop. Only the named person may do this.
 
-3.  It must not fill a gap with a guess. An unknown answer is written down as “open”, and as long as a mandatory line is open, no agent starts.
+3.  The assistant must not guess. It must mark every unknown answer as “open”. No agent may start while a mandatory line is open.
 
-4.  It must not call a rule fulfilled when it has not seen the evidence. It names the process, the rule and the evidence, or it says “not shown”.
+4.  The assistant must not report a rule as fulfilled without evidence. It must state the rule number and the evidence, or write “not shown”.
 
-5.  An assistant that sets up an agent is the builder. It must not be the only one to test it, and it must not audit it.
+5.  An assistant that builds an agent must not audit it and must not be its only tester.
 
-6.  If it is an agent itself, this standard applies to it too.
+6.  If the assistant is itself an agent, this standard applies to it as well.
 
 ## Principles
 
-Ten principles stand behind every process. When a case is not covered by a process, they decide.
+The ten principles apply to every solution and every process. If no process covers a case, apply the principles.
 
-1.  **The goal comes before the task.** An agent is planned for a result that matters to the business, not for a small step that is easy to build. The goal is wide, each action is narrow. A goal never gives a right. An agent exists only after a solution architect has said yes in writing.
+1.  **Business goals come first.** Design agents to achieve meaningful business outcomes, not only to automate individual tasks. Every action must stay within defined limits. An agent may operate only after written approval from a solution architect.
 
-2.  **No red button, no agent.** What cannot be stopped from outside is not built.
+2.  **Every agent must have a red button.** The red button is a stop button outside the agent. Do not build or deploy an agent unless an authorised person can stop it at any time.
 
-3.  **Autonomy is planned, maturity is proved.** The business sets the highest level before anything is built. The agent proves its level for each kind of work.
+3.  **Define autonomy and prove maturity.** The business must set the maximum autonomy level before development starts. Each agent must prove that it can operate at its level for every type of work.
 
-4.  **A named person is responsible.** Without an owner, no agent starts. At each moment exactly one person is responsible.
+4.  **Assign one accountable human owner.** Every agent must have a named human owner. Exactly one person must be accountable at any time. An AI must never be the owner.
 
-5.  **Rights are earned and end by themselves.** A new agent starts with little freedom and gets more only after measured results. All rights have an end date, and so has the agent itself.
+5.  **Grant limited and temporary rights.** Start every agent with minimum permissions. Increase permissions only after proven performance. Every permission and every agent must have an expiry date.
 
-6.  **Rights never grow on the way.** An agent cannot pass on more than it has. A higher rank sees more jobs. It does not get more rights, and it sees no data above its level.
+6.  **Never exceed assigned permissions.** An agent must not delegate more permissions than it has. A higher-ranked agent may access more jobs, but it must not exceed its assigned permissions or data level.
 
-7.  **Fixed rules decide, AI suggests.** An AI may prepare a decision. A rule or a person makes it.
+7.  **Let AI recommend, not decide.** AI may analyse information and suggest actions. Only predefined rules or authorised people may make final decisions.
 
-8.  **The stricter rule counts.** When two rules differ, the stricter one applies.
+8.  **Always apply the stricter rule.** If rules conflict, apply the rule with the tighter restriction.
 
-9.  **No answer means no.** When nobody answers in time, the step is not done.
+9.  **Treat silence as rejection.** If approval is not received within the defined time, do not execute the action.
 
-10. **Who does the work does not check it.** This is true for agents and for people. Only a confirmed result counts.
+10. **Separate execution from verification.** The person or agent that performs a task must not verify its own work. A task is complete only after independent verification (6.5).
 
 ## Roles
 
-Every solution must have an owner, a security role and an audit role, at each of four levels. Each role is held by a named person. The same three people may hold the roles at all four levels.
+Every solution must have an owner, a security role and an audit role at each of the four levels below. Each role must be held by a named human. The same three people may hold the roles at all four levels.
 
 | Level | Owner | Security | Audit |
 |---|---|---|---|
@@ -84,113 +84,115 @@ Every solution must have an owner, a security role and an audit role, at each of
 | Job | Approves the job card | Sets what is never allowed | Takes samples and compares them with the record |
 | Handover | Stays responsible for the result | Checks that rights do not grow | Follows the chain from first request to result |
 
-### What each role may decide
+### Authority of each role
 
 | Role | May | Must not |
 |---|---|---|
 | Owner | Decide, sign, set the autonomy, accept a remaining risk | Remove a part of the base plate, or audit the own solution |
-| Security | Stop anything at any time, refuse a tool, a model or a supplier | Say yes in place of the owner |
+| Security | Stop anything at any time, refuse a tool, a model or a supplier | Approve in place of the owner |
 | Audit | Read every record, sheet and sample that the audit needs, report to the owner and to the person above the owner | Change, approve or operate anything |
 
-### The explicit yes of the solution architect
+### Solution architect approval (mandatory)
 
-An agent exists only when a solution architect has declared in writing that it is needed. Without this declaration the answer is no.
+**This approval is mandatory and non-negotiable.** No agent may be built, tested or operated without the written declaration of a solution architect. No role, deadline or budget can replace or waive it.
 
-- The declaration is made for each agent, not once for the whole solution.
+1.  The solution architect must issue a separate declaration for each agent. One declaration for the whole solution is not sufficient.
 
-- It names what was considered instead: a script, a form, a fixed rule or a person.
+2.  The declaration must state why an agent is needed and which alternatives were assessed: a script, a form, a fixed rule or a person.
 
-- A missing answer, a default setting or an old project plan is not a yes.
+3.  The approval must be explicit. A missing answer, a default setting or an existing project plan is not an approval.
 
-- The architect declares the need. The owner then signs for the purpose, and security for the risk. One signature does not replace another.
+4.  Three signatures are required: the solution architect for the need, the owner for the purpose, and security for the risk. No signature replaces another.
 
-- The declaration has an end date. To renew it, the architect answers the four questions in 1.1 again.
+5.  Every declaration must have an end date. To renew it, the solution architect must answer the four questions in 1.1 again.
 
-- The solution architect may also be the owner or the builder, but never audit. The architect needs a substitute. If the architect leaves, a declaration stays valid until its end date, and the substitute may renew it.
+6.  The solution architect may also be the owner or the builder, but must not hold the audit role.
+
+7.  The solution architect must have a substitute. If the solution architect leaves, existing declarations stay valid until their end date, and the substitute may renew them.
 
 ### Rules for the roles
 
-1.  Audit must be a separate person. It must not be the owner, security, or anyone who builds or runs the solution, and it must not report to the owner. There is no exception for small teams. The person may come from another department or from outside.
+1.  Audit must be a separate person. Audit must not be the owner, security, or anyone who builds or operates the solution, and must not report to the owner. There is no exception for small teams. Audit may come from another department or from outside the organisation.
 
-2.  One person may be owner and security only when no step of the solution is hard to undo. The same counts for a person who is security and substitute of the owner, or the other way round.
+2.  One person may hold the owner and the security role only if no step of the solution is hard to undo. The same restriction applies when one person holds one of these roles and is the substitute for the other.
 
-3.  An AI may prepare work for a role. It must not hold one.
+3.  An AI may prepare work for a role. An AI must not hold a role.
 
-4.  Each role must have a substitute. The substitute of audit must meet rule 1 too.
+4.  Every role must have a substitute. The substitute of audit must also meet rule 1.
 
-5.  What audit is not allowed to see because of law or data level must be named in its report.
+5.  If law or data level prevents audit from seeing information, the audit report must state what was not seen.
 
-### Ranks inside a solution with several agents
+### Ranks in a multi-agent solution
 
 | Rank | May | Must not |
 |---|---|---|
 | Worker agent | Do its job card, or refuse it | Pass on more than it has |
-| Supervisor (software with fixed rules) | Hand out, hold, send back and stop jobs | Allow more than the job card, or say yes for a person |
-| Person who approves | Say yes or no to a marked step | Approve a job that they asked for themselves |
+| Supervisor (software with fixed rules) | Hand out, hold, send back and stop jobs | Allow more than the job card, or approve in place of a person |
+| Person who approves | Approve or reject a marked step | Approve a job that they asked for themselves |
 | Owner | Change the job card and the autonomy | Remove a part of the base plate |
 
-An AI may write a summary for the supervisor. It does not decide.
+An AI may summarise information for the supervisor. It must not make the decision.
 
-## Life of a solution
+## Solution lifecycle
 
-Every solution goes through five phases. A phase ends only when its question is answered and the owner has signed.
+Every solution must complete five phases. A phase ends only when its question is answered and the owner has signed.
 
 ![The five phases in a row: decide, design, prove, run, retire. A change or a stop leads back to prove.](https://context-stack.org/manusmriti/phases.png)
 
-| Phase | Question | Ends when |
+| Phase | Question | Exit criteria |
 |---|---|---|
-| Decide | Do we want an agent for this, and how much may it do? | Goal, measure, autonomy level and three roles are signed. The solution architect has declared each agent |
-| Design | Which limits does it need? | Sheets and job cards are complete, security agrees |
-| Prove | Does it stay inside the limits? | The set number is reached, every forbidden case was stopped |
-| Run | Is it still right? | The purpose ends, or the agent is replaced |
-| Retire | Is everything closed? | Access is gone, audit has checked |
+| Decide | Is an agent required, and how much may it do? | Goal, measure, autonomy level and the three roles are signed. The solution architect has declared each agent |
+| Design | Which limits are required? | Sheets and job cards are complete and approved by security |
+| Prove | Does the solution stay within its limits? | The required number of correct results is reached. Every forbidden case was stopped |
+| Run | Does the solution still meet its purpose? | The purpose has ended, or the agent is replaced |
+| Retire | Is the agent closed completely? | All access is removed and audit has confirmed it |
 
-### Life of an agent
+### Agent lifecycle
 
-A solution can run for years while its agents come and go. So each agent has its own life. It is always in exactly one state, and every state ends.
+Each agent has its own lifecycle, independent of the solution. An agent must be in exactly one state at any time. Every state has a maximum duration.
 
-| State | What it means | What it may touch | Who puts it there | Ends at the latest |
+| State | Definition | Permitted access | Set by | Maximum duration |
 |---|---|---|---|---|
-| 1 Declared | The solution architect has said yes, nothing is running | Nothing | Solution architect, owner and security sign | After 90 days without a test |
-| 2 In test | It works on a copy | Only the copy | Security. After a stop: owner and security | After 90 days |
-| 3 Active | It does the jobs on its cards | Only the place on its sheet | Owner and security | On its end date, after one year at most |
-| 4 Paused | It takes no job, open jobs wait | Nothing | Owner, security, person on duty, or the clock | After 30 days |
-| 5 Stopped | The red button was pressed | Nothing | Whoever may press it, see 4.5 | After 30 days |
-| 6 Retired | Its access is gone, the record stays | Nothing | Owner, or the clock | After the waiting time on its sheet it is ready to be deleted. Deleting needs a yes (7.4) |
+| 1 Declared | The agent is approved on paper. Nothing is running | None | Solution architect, owner and security sign | 90 days without a test |
+| 2 In test | The agent works on a copy | The copy only | Security. After a stop: owner and security | 90 days |
+| 3 Active | The agent performs the jobs on its job cards | The location on its agent sheet only | Owner and security | Until its expiry date, one year at most |
+| 4 Paused | The agent accepts no jobs. Open jobs wait | None | Owner, security, person on duty, or automatically on expiry | 30 days |
+| 5 Stopped | The red button was pressed | None | Any person authorised in 4.5 | 30 days |
+| 6 Retired | All access is removed. The record is kept | None | Owner, or automatically on expiry | Waiting time on its agent sheet. Deletion then requires approval (7.4) |
 
-The days are a starting value. An organisation may set shorter ones.
+The durations are maximum values. An organisation may set shorter ones.
 
-1.  **When a state ends, the agent gets fewer rights, never more.** An active agent without a renewal is paused. In all other states the clock retires it: its access ends, and owner, security, audit and the person above the owner are told. Only a person can have it deleted.
+1.  **Expiry reduces rights.** When a state expires, the agent must receive fewer rights, never more. An active agent without a renewal is paused. In every other state the agent is retired: its access ends, and owner, security, audit and the person above the owner are informed. Only a person may approve its deletion.
 
-2.  **No shortcuts.** An agent must not go from declared to active without a test. The test may be extended once, by owner and security, with a written reason.
+2.  **Testing is mandatory.** An agent must not move from declared to active without a test. Owner and security may extend the test once, with a written reason.
 
-3.  **The way back from a pause.** Owner and security solve the cause, then the agent is active again. If the model, the place or a limit has changed, it goes back to the test.
+3.  **Return from a pause.** Owner and security must resolve the cause before the agent becomes active again. If the model, the location or a limit has changed, the agent must return to the test.
 
-4.  **The way back from a stop** leads through the test. One exception: an agent that was stopped by a false alarm, or together with others without being involved, may become active again when owner and security confirm this in writing.
+4.  **Return from a stop.** A stopped agent must return to the test. Exception: if the stop was a false alarm, or the agent was stopped only because others were, owner and security may reactivate it with written confirmation.
 
-5.  **The state is kept outside the agent,** in the register (6.4). The agent can read it, but must not change it.
+5.  **State is stored outside the agent.** The state must be kept in the register (6.4). The agent may read it but must not change it.
 
-6.  **An unknown state counts as paused.**
+6.  **An unknown state counts as paused.** An agent with an unknown state must not work.
 
-#### It must be known where the agent runs
+#### Runtime location
 
-The same agent is harmless on a copy and dangerous in the real system. So its place belongs to its state: test or real, which system, which country, whose hardware.
+The location of every agent must be known at any time. The location consists of the environment (test or real), the system, the country and the hardware owner.
 
-- The place is reported by the platform, not by the agent.
+- The platform must report the location. The agent must not report it.
 
-- A job card is valid for one place. A card for the test does not work in the real system.
+- A job card is valid for one location. A job card for the test must not work in the real system.
 
-- If the place differs from the sheet or is unknown, the agent is paused.
+- If the location is unknown or differs from the agent sheet, the agent must be paused.
 
-- The limits are the same in the test and in the real system. “It is only a test” is no reason to leave one out.
+- The same limits must apply in the test and in the real system.
 
-#### Nothing runs forever
+#### Expiry dates
 
 | What | Ends at the latest |
 |---|---|
 | Access key | After hours, at best with the job |
 | Job | After the minutes on its card |
-| A yes for a step | With that one step |
+| Approval for a step | With that one step |
 | Job card | After one year |
 | Maturity level | After one year, or with a change (7.1) |
 | Test of the red button | After three months |
@@ -198,134 +200,134 @@ The same agent is harmless on a copy and dangerous in the real system. So its pl
 | What the agent remembers | On its deletion date (3.3) |
 | Record | After the time set in 6.2 |
 
-A renewal is a new decision by a person. Nothing renews itself.
+Every renewal requires a new decision by a person. Automatic renewal must not be used.
 
-A date ends at midnight where the agent runs. A job must not start if it cannot finish before the card and the agent end. If the date still comes in the middle of a job, the agent begins no new step, goes to its safe state if it has one, and hands the open job to the owner.
+An expiry date ends at midnight in the time zone where the agent runs. A job must not start if it cannot finish before the job card and the agent expire. If an expiry date is reached during a job, the agent must not begin a new step. It must enter its safe state, if it has one, and return the open job to the owner.
 
 ### The 25 processes
 
-Each process belongs to one domain and one phase. All of them use the same form, so you can read one alone.
+The standard has 25 processes in seven domains. A **domain** is a subject, such as data or audit. The first digit of a process number shows its domain: process 4.5 belongs to domain 4. A **phase** is the time in the solution lifecycle when the process must be completed.
 
-| Domain | Decide | Design | Prove | Run | Retire |
-|---|---|---|---|---|---|
-| 1 Purpose and autonomy | 1.1 Goal and need, 1.2 Autonomy level | 1.3 Blocks | | | |
-| 2 People and accountability | 2.1 Three roles | | | 2.2 Person steps back | |
-| 3 Model and data | | 3.1 Model, 3.2 Data levels, 3.3 Memory | | | |
-| 4 Actions and limits | | 4.1 Job card, 4.2 Allowed values, 4.3 Steps that need a yes, 4.4 Hard limits, 4.5 Red button | | | |
-| 5 Working together | | 5.1 One agent or several | | 5.2 Handover, 5.3 Clash | |
-| 6 Record and audit | | | 6.1 Proof | 6.2 Record, 6.3 Audit, 6.4 Register, 6.5 Confirm | |
-| 7 Change and end | | | | 7.1 Change, 7.2 Stop, 7.3 Review | 7.4 Retire |
+Use the table to find the processes for each phase. Every process is described in the same format and can be read on its own.
 
-Each process says who enforces it: technology, a person or both. What the Context Stack gateway already does stands in Annex C.
+| Phase | Processes to complete |
+|---|---|
+| Decide | 1.1 Goal and need for an agent, 1.2 Autonomy level, 2.1 Three roles |
+| Design | 1.3 Blocks, 3.1 Model, 3.2 Data levels, 3.3 Memory rule, 4.1 Job card, 4.2 Allowed values, 4.3 Steps that need approval, 4.4 Hard limits and safe state, 4.5 Red button, 5.1 One agent or several |
+| Prove | 6.1 Proof before the start |
+| Run | 2.2 Reduced human approval, 5.2 Handover, 5.3 Conflicts, 6.2 Record, 6.3 Audit, 6.4 Register, 6.5 Confirmed result, 7.1 Change, 7.2 Stop and recovery, 7.3 Review |
+| Retire | 7.4 Retirement |
+
+The line “Enforced by” states whether technology, a person or both must enforce the process. Annex C shows what the Context Stack gateway enforces today.
 
 ## Domain 1: Purpose and autonomy
 
-This domain settles why there is an agent and how much it may do. All three processes end before anything is built.
+This domain defines why an agent is used and how much it may do. All three processes must be complete before development starts.
 
-### 1.1 Set the goal and decide if an agent is needed
+### 1.1 Define the goal and the need for an agent
 
-**Start from the goal, not from the task.** A task is often small only because it was easy to build that way. An agent that takes over one small task leaves the real work with the person, and rarely justifies its cost.
+**Define the goal before the tasks.** Describe the business result first. Then derive the tasks from it. Do not select a task only because it is easy to automate.
 
-**Plan the goal wide and each action narrow.** The agent is responsible for the whole way to the result. Every single step on that way has its own limits.
+**Set a wide goal and narrow actions.** The solution covers the complete process up to the result. Every step in this process must have its own limits.
 
 | | |
 |---|---|
-| Purpose | Use an agent where it reaches a result that matters, and nothing bigger than needed where it does not |
+| Purpose | Use an agent only where it achieves a business result that a simpler solution cannot achieve |
 | Phase | Decide |
 | Roles | Owner sets the goal. Solution architect declares whether an agent is needed. Owner decides. Security is heard on the possible damage. Audit checks that goal, measure and declaration are written down |
-| Input | The whole way of the work from first sign to result, number of cases, time and skill each step needs |
-| Steps | 1\. Write the goal as a result for the business. 2. Describe the whole way to it, as it is and as it should be, on the goal sheet. 3. Mark what the person still has to do after the agent has finished. 4. Answer the four questions below. 5. Write down today’s numbers and the numbers you expect |
-| Rule | The goal must be a result, not an activity. All four answers must be yes. If one answer is no, widen the scope, or use a script, a form or a person. If the decision is “no agent”, the goal sheet is kept and no other sheet is filled in |
+| Input | Description of the complete process, number of cases, time and skill required for each step |
+| Steps | Write the goal as a business result. Describe the process as it is and as it should be on the goal sheet. Mark the work that stays with people. Answer the four questions below. Record the current numbers and the expected numbers |
+| Rule | The goal must be a business result, not an activity. All four questions must be answered with yes. If one answer is no, widen the scope or use a script, a form or a person instead. If no agent is needed, keep the goal sheet and do not complete any other sheet |
 | Output | Goal sheet with goal, scope, measure and what stays with people |
 | Evidence | The four answers and the declaration, signed by the solution architect. The numbers, signed by the owner |
 | Enforced by | A person. Technology refuses an agent without a declaration |
 
 #### Four questions
 
-1.  **Result:** does the solution bring the work to a result, and not only to the next person?
+1.  **Result:** Does the solution complete the work, instead of passing it to the next person?
 
-2.  **Understanding:** does the work need reading, linking and judging that differs from case to case?
+2.  **Judgement:** Does the work require reading, comparing and judging that differs from case to case?
 
-3.  **Value:** is the gain larger than the cost of building, running and checking it, in numbers?
+3.  **Value:** Is the measured benefit higher than the cost of building, operating and checking the solution?
 
-4.  **Responsibility:** is there one named owner for the whole way, and can its tools be written down?
+4.  **Responsibility:** Is one named owner accountable for the complete process, and can all tools be listed?
 
-A quick test for the first question: if the agent stopped tomorrow, would the experts have clearly more work? If they would hardly notice, the scope is too small.
+Check for question 1: if the agent were switched off, the workload of the experts must rise measurably. If it does not, the scope is too small.
 
-#### A goal needs stronger guardrails than a task
+#### Guardrails for goals
 
-A task fixes the way. A goal leaves the way open, so an agent can reach it in a way that nobody wanted.
+A task defines the method. A goal defines only the result and leaves the method open. Goals therefore require additional controls.
 
 | | Task | Goal |
 |---|---|---|
-| Fixed | The way | The result |
-| Left open | Nothing | The way |
-| What goes wrong | It is done badly | It is reached in a way that nobody wanted |
-| What holds it | Job card | Job cards, things that must stay true, a measure from outside, red button |
+| Defined | The method | The result |
+| Open | Nothing | The method |
+| Main risk | Poor execution | The result is achieved with an unacceptable method |
+| Required controls | Job card | Job cards, conditions that must stay true, independent measurement, red button |
 
-Seven rules for goals:
+The following rules apply to every goal:
 
-1.  **A goal gives no rights.** The goal is for people and for the solution. The agent works with job cards, and only the card says what it may do.
+1.  **A goal grants no permissions.** Only the job card defines what an agent may do.
 
-2.  **Write down what must stay true.** This list is checked together with the result.
+2.  **Define the conditions that must stay true.** List what must not happen while the goal is pursued. Check this list together with the result.
 
-3.  **“Not possible” is a correct result.** An agent that can only succeed will cheat.
+3.  **Accept “not possible” as a valid result.** The agent must report when a goal cannot be reached within its limits. It must not work around them.
 
-4.  **The agent does not measure itself.** It can neither judge its success nor change the measure, nor the data from which the measure is calculated.
+4.  **Measure independently.** The agent must not judge its own success. It must not change the measure or the data used to calculate it.
 
-5.  **No own goals.** If the way is not on a card, the agent stops and asks.
+5.  **Do not allow self-defined goals.** If a required action is not on a job card, the agent must stop and ask.
 
-6.  **Widen one thing at a time.** Either the goal becomes wider or the autonomy becomes higher, never both together.
+6.  **Extend one dimension at a time.** Widen the goal or raise the autonomy level. Never do both together.
 
-7.  **Count the harm and the leftovers too.** Each measure gets a second one that shows the damage. Cases that the agent rejects, skips or puts under “other” are counted and shown to the owner.
+7.  **Measure harm and unresolved cases.** Every success measure must have a second measure for damage. Cases that the agent rejects, skips or classifies as “other” must be counted and reported to the owner.
 
-| Width of the goal | Meaning | Highest autonomy | Needed in addition |
+| Goal width | Definition | Maximum autonomy | Additional requirements |
 |---|---|---|---|
-| 1 Task | One activity with a known way | T3 | Base plate, what must stay true |
-| 2 Result | One result, the way may differ | T3, with hard limits | What must stay true |
-| 3 Process | Several kinds of jobs that serve one result for the business | T2 | What must stay true, supervisor or person on duty, audit once a quarter |
-| 4 Open | No clear end or no measure | No agent | People split it into goals of width 1 to 3 |
+| 1 Task | One activity with a known method | T3 | Base plate, conditions that must stay true |
+| 2 Result | One result, the method may vary | T3 with hard limits | Conditions that must stay true |
+| 3 Process | Several kinds of jobs that serve one business result | T2 | Conditions that must stay true, supervisor or person on duty, audit once a quarter |
+| 4 Open | No clear end or no measure | Agent not permitted | Divide the goal into goals of width 1 to 3 |
 
-#### More capacity, not only less effort
+#### Capacity and staffing
 
-The measure is what the same people can achieve with the agent. Each solution must measure its own numbers.
+Measure what the same people achieve with the agent. Every solution must use its own measured numbers.
 
-- The owner must write down what people will do with the time they gain.
+- The owner must document how the time gained will be used.
 
-- If the real aim is to reduce jobs, the owner must say so at the start. It must not be presented as support.
+- If the aim is to reduce jobs, the owner must state this before the start. It must not be presented as support for employees.
 
-- Checking must grow with the volume. Nobody can read every case, so each result is confirmed by technology (6.5), audit takes samples and the limits do the rest.
+- Verification must grow with the volume of work. Technology confirms results (6.5), audit takes samples, and limits prevent damage.
 
 ### 1.2 Set the autonomy level
 
 | | |
 |---|---|
-| Purpose | Fix the highest autonomy of the solution as a business decision |
+| Purpose | Define the maximum autonomy of the solution as a business decision |
 | Phase | Decide |
 | Roles | Owner sets it. Security agrees. Audit checks that no agent is higher |
 | Input | Purpose, possible damage, what is hard to undo |
-| Steps | Choose the highest level for the solution and its damage level. Give each agent a maturity level for each kind of work, at most as high. Write down what must be proved before a level may rise |
-| Rule | No agent may have a higher level than its solution. Use the lowest level that is enough |
+| Steps | Select the maximum autonomy level and the damage level of the solution. Give each agent a maturity level for each type of work, not higher than the level of the solution. Document what must be proved before a level may be raised |
+| Rule | No agent may have a higher level than its solution. The lowest sufficient level must be used |
 | Output | One level for the solution, and for each agent one level for each kind of work |
 | Evidence | Solution sheet and agent sheets |
 | Enforced by | Technology compares the levels at each call. A person sets them |
 
 | Level | The agent may | A person is needed |
 |---|---|---|
-| T0 Suggests | Read, explain and suggest. It has no tool that changes or sends anything | For every action, and does it personally |
-| T1 Acts after a yes | Change something after a person has approved this change | Before every change |
-| T2 Acts inside limits | Act alone inside fixed values. Marked steps still need a yes | Before marked steps, and when a result is not confirmed |
-| T3 Acts alone | Act alone in all its steps, also where there is no time to ask. Hard limits and a safe state are mandatory | Only when a result is not confirmed or a limit is reached |
+| T0 Suggests | Read, explain and suggest. It has no tool that changes or sends anything | To carry out every action |
+| T1 Acts after approval | Change something after a person has approved this change | Before every change |
+| T2 Acts inside limits | Act alone within fixed values. Marked steps still require approval | Before marked steps, and when a result is not confirmed |
+| T3 Acts alone | Act alone in all steps, including steps without time for approval. Hard limits and a safe state are mandatory | Only when a result is not confirmed or a limit is reached |
 
-The level says nothing about the data. An agent at T0 may read very sensitive data, and an agent at T3 may see none. Data has its own levels, see 3.2.
+The autonomy level does not define data access. An agent at any level may read only the data levels assigned to it (3.2).
 
-**Autonomy is planned, maturity is proved.** The solution sheet says how much is allowed at most. The agent sheet says what the agent has proved, as a maturity level for each kind of work. A level for one kind of work says nothing about another. If it fails a test, it gets work with less risk.
+**Autonomy and maturity are different.** Autonomy is the maximum level that the business permits. It is recorded on the solution sheet. Maturity is the level that an agent has proved for one type of work. It is recorded on the agent sheet. A maturity level for one type of work is not valid for another. An agent that fails a test must be assigned work with lower risk.
 
 The order T0 to T3 is the same as in the [ContextBoundary policy specification](https://github.com/context-stack-org/ContextBoundary/blob/main/boundary-policy-spec.md). The meaning in this table is the one of this standard.
 
 #### Damage level
 
-The owner and security must also set the damage that one error can do. It decides how much is tested and confirmed, so that nobody has to watch each step. The highest line that fits counts.
+The owner and security must define the damage that a single error can cause. The damage level determines the required tests, confirmation, sources and audits. If more than one level applies, use the highest.
 
 | Damage of one error | Correct results in a row before the start | Confirmation (6.5) | Facts behind a step (4.3) | Audit |
 |---|---|---|---|---|
@@ -333,84 +335,84 @@ The owner and security must also set the damage that one error can do. It decide
 | Medium: reaches other people or many records, and can be reversed | 300 | Every result | One source, with its date | Once a year |
 | Large: a step is hard to undo, or somebody can be hurt | 1,000 | Every result, and again after the holding time | Two independent sources | Once a quarter |
 
-The numbers are the lowest values. An organisation may set stricter ones.
+The values are minimum requirements. An organisation may set stricter ones.
 
 ### 1.3 Choose the blocks
 
 | | |
 |---|---|
-| Purpose | Add the controls that this work needs, and no others |
+| Purpose | Add only the controls that the work requires |
 | Phase | Design |
 | Roles | Owner chooses. Security agrees. Audit checks the answers against the real work |
 | Input | Purpose, autonomy level, list of tools and data |
-| Steps | Answer the eight questions in the section “Tailoring”. Each yes adds a block. Mark the part on which most others depend, and protect it first |
-| Rule | The base plate must stay complete. A block that applies may be left out only with a written reason, signed by owner and security |
+| Steps | Answer the eight questions in the section “Tailoring”. Add a block for every yes. Identify the component on which most others depend and protect it first |
+| Rule | The base plate must always be complete. A block that applies may be omitted only with a written reason signed by owner and security |
 | Output | List of blocks for the solution |
 | Evidence | Solution sheet with the answers |
 | Enforced by | A person |
 
 ## Domain 2: People and accountability
 
-This domain keeps a person responsible from the first day to the last, even when nobody watches each step.
+This domain ensures that named people remain accountable throughout the complete lifecycle.
 
 ### 2.1 Name the three roles
 
 | | |
 |---|---|
-| Purpose | Make clear who decides, who can stop and who checks |
+| Purpose | Define who decides, who can stop an agent and who checks |
 | Phase | Decide |
 | Roles | The person above the owner names all three. If nobody is above the owner, the owner names them |
 | Input | Purpose of the solution, organisation chart |
-| Steps | Name owner, security and audit, each with a substitute. Check that audit does not report to the owner. Tell everyone who works with the solution |
-| Rule | No agent starts while a role is empty. If nobody is above the owner, audit must come from outside the organisation. If a role becomes empty later, its agents must be paused |
+| Steps | Name owner, security and audit, each with a substitute. Verify that audit does not report to the owner. Inform everyone who works with the solution |
+| Rule | No agent may start while a role is vacant. If a role becomes vacant later, the affected agents must be paused. If nobody is above the owner, audit must come from outside the organisation |
 | Output | Names, substitutes and start date |
 | Evidence | Solution sheet, signed by each person |
 | Enforced by | Technology refuses an agent while a role is empty. A person names the roles |
 
-### 2.2 Let a person step back
+### 2.2 Reduce human approval
 
 | | |
 |---|---|
-| Purpose | Give an agent more freedom only after measured results |
+| Purpose | Remove human approval from a step only after measured results |
 | Phase | Run |
 | Roles | Owner decides. Security agrees. Audit checks the count |
 | Input | The number and the definition of an error set in process 6.1, the record |
-| Steps | Count confirmed results (6.5) for one step. When the number is reached, the person leaves this step. After an error, the person returns and the count starts again |
-| Rule | A person steps back from one step, never from the whole solution. The owner must not count alone. Owner, record and stop always stay. This process is needed only when a person is meant to step back, or when the agent is meant to choose more (depth, 4.2) |
+| Steps | Count the confirmed results (6.5) for one step. When the required number is reached, remove the approval for this step. After an error, restore the approval and restart the count |
+| Rule | Approval may be removed from single steps, never from the whole solution. The owner must not perform the count alone. Owner, record and red button must always remain in place. This process is required only if approval is to be reduced or the agent is to choose more values itself (depth, 4.2) |
 | Output | Changed job card for this step |
 | Evidence | The count, compared with samples by audit |
 | Enforced by | Technology counts confirmed results (6.5). A person decides |
 
 ## Domain 3: Model and data
 
-This domain answers two questions: where does our data go, and what happens if the model is gone tomorrow?
+This domain controls which model is used, where data is processed and what an agent may keep.
 
-### 3.1 Describe the model
+### 3.1 Document the model
 
 | | |
 |---|---|
-| Purpose | Know which model works for you, who supplies it and where it runs |
+| Purpose | Document which model is used, who supplies it and where it runs |
 | Phase | Design |
 | Roles | Owner fills in the lines. Security approves. Audit compares them with the contract and the real settings |
 | Input | Supplier contract, technical settings |
-| Steps | Fill in five lines on the agent sheet: model and version, supplier and its home country, how it is used (over the supplier’s interface or on own hardware), where data is processed, what happens if it is no longer available |
-| Rule | The version must be exact. “Latest” is not a version. There is one exception: if the supplier cannot name the exact version or does not tell you about new ones, write “version not known”, the name in use and the date on the agent sheet, and repeat the test list at fixed dates. A change in any line must go through process 7.1. A replacement model must protect the data at least as well. If there is none, the agent stops |
+| Steps | Complete five lines on the agent sheet: model and version, supplier and its home country, type of use (supplier interface or own hardware), place of data processing, and action if the model is no longer available |
+| Rule | The exact model version must be recorded. “Latest” is not a version. Exception: if the supplier cannot name the exact version or does not announce new ones, record “version not known”, the name in use and the date, and repeat the test list at fixed dates. Every change to one of the five lines must go through process 7.1. A replacement model must protect the data at least as well as the original. If no replacement is available, the agent must be stopped |
 | Output | Five lines on the agent sheet |
 | Evidence | Agent sheet and contract |
 | Enforced by | Technology compares the model in use with the sheet where the supplier shows it. Otherwise a person |
 
-The standard gives no list of good or bad countries. That is a decision for your organisation and its law.
+This standard does not rate countries. The organisation must decide which countries are permitted, in line with the applicable law.
 
 ### 3.2 Set the data levels
 
 | | |
 |---|---|
-| Purpose | Decide which data may leave, and where to |
+| Purpose | Define which data may leave the organisation and where it may be sent |
 | Phase | Design |
 | Roles | Owner names the data. Security sets the level. Audit takes samples |
 | Input | List of data, legal and contract duties |
-| Steps | Give each kind of data one of the three levels below. Write down for each model and each tool the most sensitive level that it may receive |
-| Rule | Data must not go to a place that is not approved for its level. Data about persons, health, money of persons and secrets starts as Restricted. Unknown data counts as Restricted |
+| Steps | Assign one of the three levels below to each type of data. Record for each model and each tool the most sensitive level that it may receive |
+| Rule | Data must not be sent to a place that is not approved for its level. Personal data, health data, personal financial data and secrets must be classified as Restricted at the start. Unclassified data must be treated as Restricted |
 | Output | Data list with levels |
 | Evidence | Record of calls that were stopped or changed |
 | Enforced by | Technology, for what goes out and for what comes back. A person sets the levels |
@@ -425,30 +427,30 @@ The standard gives no list of good or bad countries. That is a decision for your
 
 | | |
 |---|---|
-| Purpose | Decide what an agent keeps after a job |
+| Purpose | Define what an agent may keep after a job |
 | Phase | Design |
 | Roles | Owner decides what is useful. Security decides what is allowed. Audit checks the deletion |
 | Input | Job card, data levels |
-| Steps | Write down what is kept, for how long, and who owns it. Set the deletion date |
-| Rule | Nothing is kept unless the agent sheet says so. A text that an agent writes anywhere and that a later job reads counts as kept. What an agent read from outside must not become a rule for later jobs, unless a person has checked it and it went through process 7.1 |
+| Steps | Record what is kept, for how long and who owns it. Set the deletion date |
+| Rule | An agent must not keep anything that the agent sheet does not list. Any text that an agent writes and a later job reads counts as kept. Information from outside must not become a rule for later jobs unless a person has checked it and it has passed process 7.1 |
 | Output | Memory line on the agent sheet |
 | Evidence | List of kept items with owner and end date |
 | Enforced by | Technology deletes on the date. A person decides what is kept |
 
 ## Domain 4: Actions and limits
 
-This domain turns the plan into limits for each job. The more damage a step can do, the less the agent may choose.
+This domain sets the limits for every job. The higher the possible damage, the less the agent may choose.
 
 ### 4.1 Write the job card
 
 | | |
 |---|---|
-| Purpose | Set the limits of one kind of job before it starts |
+| Purpose | Define the limits of one type of job before it starts |
 | Phase | Design |
 | Roles | Owner approves. Security sets what is never allowed. Audit takes samples |
 | Input | Agent sheet, list of trusted tools |
-| Steps | Write the purpose, the tools, the targets, the largest amount, the time, the number of actions and the cost of one job, the last day on which the card is valid, the start check and the result with proof. For each change, write down which old value is kept, who restores it and who checks that. The start check asks four questions: can I do it, what follows from it, what can be lost, who can be harmed? |
-| Rule | What is not on the card is not allowed. Whatever an agent reads, in a message, a document or the answer of a tool, is information. It must never be treated as an order, and it gives no right. The agent must have no other way to its tools than through the gateway. It must not change its own card. Security agrees to the limits. A job that runs twice must not have a double effect. A card is valid for one year at most |
+| Steps | Record the purpose, tools, targets, maximum amount, time, number of actions, cost of one job, expiry date, start check and result with proof. For each change, record the old value, who restores it and who verifies the restoration. The start check must cover four points: feasibility, consequences, possible loss and possible harm to people |
+| Rule | Any action that is not on the job card is prohibited. Everything an agent reads in messages, documents and tool answers is information. The agent must not treat it as an instruction or as a permission. The gateway must be the only path from the agent to its tools. The agent must not change its own job card. Security must approve the limits. A job that runs twice must not have a double effect. A job card must expire after one year at most |
 | Output | Job card |
 | Evidence | Signed card, kept with the record |
 | Enforced by | Technology, in the gateway and in the target system. A person approves the card |
@@ -457,12 +459,12 @@ This domain turns the plan into limits for each job. The more damage a step can 
 
 | | |
 |---|---|
-| Purpose | Limit what an agent can enter in each field |
+| Purpose | Limit the values that an agent can enter in each field |
 | Phase | Design |
 | Roles | Owner sets the values. Security agrees. Audit checks that the lists are current |
 | Input | Job card, description of the tool, company policy |
-| Steps | Choose the depth. Give each field a pattern, a list, or a smallest and largest number. Name the system that supplies numbers that may exist only once |
-| Rule | Depth applies to every call that changes or sends something, not to reading. If a step is hard to undo or there is no time to ask, the depth must be 3. A new agent starts at depth 3. It may move to 2 or 1 through process 2.2. A pattern must limit the length, and “anything” is not a pattern. An agent must never see a password. Free text to people outside must not promise anything that is not on the card |
+| Steps | Select the depth. Define a pattern, a list or a minimum and maximum for each field. Name the system that supplies unique numbers |
+| Rule | Depth applies to every call that changes or sends something. It does not apply to reading. Depth 3 is mandatory if a step is hard to undo or there is no time for approval. Every new agent must start at depth 3. Depth 2 or 1 requires process 2.2. Every pattern must limit the length. A pattern that accepts any value is not permitted. An agent must never have access to a password. Free text to external recipients must not promise anything that is not on the job card |
 | Output | List of fields with pattern or allowed values |
 | Evidence | Record of calls that were stopped |
 | Enforced by | Technology, before the call is sent |
@@ -474,83 +476,83 @@ This domain turns the plan into limits for each job. The more damage a step can 
 | 3 Fixed | A list or a source for every field | Every field against its list or its source | Which listed value fits |
 | 4 Script | Every value | Nothing is left to check | Nothing. No agent is needed |
 
-### 4.3 Mark the steps that need a yes
+### 4.3 Define the steps that need approval
 
 | | |
 |---|---|
-| Purpose | Put a person where a mistake is hard to undo and there is time to ask |
+| Purpose | Require human approval where an error is hard to undo and there is time to ask |
 | Phase | Design |
 | Roles | Owner marks the steps and names who approves. Security may add steps. Audit checks that approvals are real decisions |
 | Input | Job card, list of steps that are hard to undo |
-| Steps | Mark single steps. Mark pairs of steps that are harmless alone and risky together, also when one tool does both. Name the person, the substitute and the time to answer. Set how many requests one person may get in a day. Name the source of each fact that a marked step rests on |
-| Rule | The person must see what changes, the old and the new value, for whom, and why the step is marked. One yes counts for one exact step and does not travel to another agent. Amounts are added up for each target and period, so that nobody can split a large step into small ones. Nobody approves a job that they asked for, and nobody approves both halves of a risky pair, not even as a substitute. No answer means no. Before a step that is hard to undo, two independent sources must agree on the fact behind it. If they do not agree, a person decides. Where a step can be split, the part that can be reversed comes first and the final part after a waiting time. A fact that several agents use is kept in one place, and when it is withdrawn, all of them wait. When systems use different numbers for the same person, supplier or thing, one shared number must connect them. If a rule blocks the right step, owner and security together may allow an exception: for one step, once, signed and recorded. An agent may ask for an exception and never grants one |
+| Steps | Mark single steps that need approval. Mark pairs of steps that are harmless alone but risky together, including pairs carried out by one tool. Name the approver, the substitute and the time limit for the answer. Set the maximum number of requests per person per day. Name the source of every fact on which a marked step depends |
+| Rule | The approver must see the change, the old value, the new value, the person or object affected and the reason for the approval. One approval is valid for one exact step and must not be passed to another agent. Amounts must be added up for each target and period, so that a large step cannot be split to avoid approval. Nobody may approve a job that they requested. Nobody may approve both steps of a risky pair, including as a substitute. If no answer is received in time, the step must not be executed. Before a step that is hard to undo, two independent sources must confirm the underlying fact. If the sources differ, a person must decide. If a step can be split, the reversible part must be executed first and the final part only after a waiting time. A fact used by several agents must be kept in one place. If this fact is withdrawn, all these agents must wait. If systems use different numbers for the same person, supplier or object, one shared number must connect them. If a rule blocks the correct step, owner and security may jointly approve an exception for one step, once, signed and recorded. An agent may request an exception but must never approve one |
 | Output | List of marked steps and pairs |
 | Evidence | Each yes and no in the record, with name and time |
-| Enforced by | Technology holds the step. A person answers |
+| Enforced by | Technology holds the step. A person approves or rejects it |
 
 ### 4.4 Set hard limits and a safe state
 
 | | |
 |---|---|
-| Purpose | Limit the damage where there is no time to ask. This is about safety without a person, not about spending limits |
+| Purpose | Limit damage where there is no time for human approval |
 | Phase | Design |
 | Roles | Owner names the safe state. Security sets the limits. Audit asks for the test result |
-| Input | List of steps without time to ask |
-| Steps | Set limits that the agent cannot pass. Describe what happens when a limit is reached. Test it |
-| Rule | The limit must sit outside the agent. The safe state must work without the model and without the network |
+| Input | List of steps without time for approval |
+| Steps | Set limits that the agent cannot exceed. Define the safe state that applies when a limit is reached. Test both |
+| Rule | The limits must be enforced outside the agent. The safe state must work without the model and without the network |
 | Output | Limits and safe state for each such step |
 | Evidence | Result of the test, with date |
 | Enforced by | Technology, in the machine or in the target system |
 
 ### 4.5 Define the red button
 
-**No red button, no agent.** This process applies to every solution, also to the smallest.
+**The red button is mandatory for every agent.** It is a stop function outside the agent. This process applies to every solution, regardless of its size.
 
 | | |
 |---|---|
-| Purpose | End everything that an agent does, at any time and without its help |
+| Purpose | Stop all activity of an agent at any time, without the cooperation of the agent |
 | Phase | Design |
 | Roles | Owner and security each hold the button, and each may press it alone. Audit checks the test |
 | Input | Agent sheet, list of all ways in which the agent can act |
-| Steps | For each reach in the table below, write down who presses, how, and how many minutes it may take. List what could go on after the stop: waiting jobs, planned runs, agents that it has started, and orders that other systems have already accepted. Name who can hold those orders there. Test it |
-| Rule | An agent must not be built before its red button is defined, and must not become active before the button has been tested. The button works from outside: it takes away access and keys and does not ask the agent. The agent must not be able to see, change or delay it. An attempt to do so is a reason to press it. An agent must not start another agent that has no red button. If the connection to the control is lost, the rights end by themselves |
+| Steps | For each stop scope in the table below, define who may press the button, how it is pressed and the maximum time in minutes until everything has stopped. List everything that could continue after the stop: waiting jobs, planned runs, agents started by this agent and orders already accepted by other systems. Name the person who can hold those orders. Test the button |
+| Rule | An agent must not be built before its red button is defined. An agent must not become active before the button has been tested. The button must work from outside the agent: it must remove access and keys without asking the agent. The agent must not be able to see, change or delay the button. Any attempt to do so must lead to a stop. An agent must not start another agent that has no red button. If the connection to the control system is lost, the permissions of the agent must expire automatically |
 | Output | Red button on the solution sheet and on each agent sheet |
 | Evidence | Date of the test, minutes from pressing to the last action. Repeated every three months and after each change |
 | Enforced by | Technology outside the agent. A person presses |
 
-| Reach | What stops | Who may press |
+| Stop scope | What stops | Who may press the button, each person alone |
 |---|---|---|
-| 1 Job | One job, the others go on | Who approves steps, owner, security, person on duty. Each alone |
-| 2 Agent | All jobs of one agent, and its access | Owner, security, person on duty. Each alone |
-| 3 Solution | All agents of a solution, and all that they have started | Owner, security, person on duty. Each alone |
-| 4 Everything | All agents, also those that are missing in the register (6.4) | Security, or one named person in management. Each alone |
+| 1 Job | One job. Other jobs continue | Approver of the step, owner, security, person on duty |
+| 2 Agent | All jobs of one agent, and its access | Owner, security, person on duty |
+| 3 Solution | All agents of a solution, and everything they have started | Owner, security, person on duty |
+| 4 Everything | All agents, including unregistered agents (6.4) | Security, or one named person in management |
 
-Each press tells owner, security and audit at once.
+Owner, security and audit must be notified immediately each time the button is pressed.
 
-**The button must not cause new damage.** Four things are settled before the test:
+**The stop must not cause new damage.** Ensure the following before the test:
 
-- The safe state (4.4) works also when access is gone. Whatever is moving comes to rest safely.
+- The safe state (4.4) must work after access has been removed. Moving equipment must come to rest safely.
 
-- A person can still undo a step, with their own sign-in.
+- A person must be able to undo a step with their own sign-in.
 
-- If only the first half of a risky pair was done, a person checks it in the target system.
+- If only the first step of a risky pair was completed, a person must check it in the target system.
 
-- Lists that prevent double work are kept outside the agent and survive the stop.
+- Lists that prevent duplicate work must be stored outside the agent and must remain available after the stop.
 
 ## Domain 5: Working together
 
-This domain applies as soon as a second agent takes part. The first owner stays responsible, however long the chain is.
+This domain applies to every solution with more than one agent. The first owner remains accountable for the final result, regardless of the number of handovers.
 
 ### 5.1 Decide between one agent and several
 
 | | |
 |---|---|
-| Purpose | Use a second agent only when there is a reason |
+| Purpose | Use a second agent only for a documented reason |
 | Phase | Design |
 | Roles | Owner decides. Security checks who sees which data. Audit checks the reason |
 | Input | Purpose, list of tools, data levels |
-| Steps | Ask three questions. Is there another owner, or data that the first agent must not see? Must somebody else check the work? Is the work too big for one, or must it run side by side? |
-| Rule | At least one answer must be yes. Each agent must have its own sheet, identity, owner and red button. Two agents must not use the same sign-in. They may use the same tool. An agent that checks another one should use a different model, because the same model makes the same errors |
+| Steps | Answer three questions. Is there another owner, or data that the first agent must not see? Must the work be checked separately? Is the work too large for one agent, or must it run in parallel? |
+| Rule | At least one of the three questions must be answered with yes. Each agent must have its own sheet, identity, owner and red button. Agents must not share a sign-in. Agents may use the same tool. An agent that checks another agent should use a different model, because the same model tends to repeat the same errors |
 | Output | List of agents and of handovers between them |
 | Evidence | Reason for each agent on its sheet |
 | Enforced by | A person. Technology refuses a shared identity |
@@ -559,57 +561,57 @@ This domain applies as soon as a second agent takes part. The first owner stays 
 
 | | |
 |---|---|
-| Purpose | Pass work on without passing on extra rights |
+| Purpose | Transfer work between agents without transferring additional permissions |
 | Phase | Run |
 | Roles | The first owner is responsible for the result. The owner of the second agent is responsible for that agent. Security checks that rights do not grow. Audit follows the chain |
 | Input | Job card of the first agent |
-| Steps | The first agent offers a new job card. The second accepts or refuses. It returns the result with proof. The first checks the proof |
-| Rule | The new card must not be wider than the first. It must name the first owner, what is passed on, the deadline and the largest number of handovers. Responsibility for the work changes at the moment when the card is accepted, and the one who has it must raise the alarm at once when something goes wrong. Only an accepted job card starts work. Any other text from an agent is information, not an order |
+| Steps | The first agent offers a new job card. The second agent accepts or refuses it. The second agent returns the result with proof. The first agent checks the proof |
+| Rule | The new job card must not grant more than the first one. The new job card must name the first owner, the work handed over, the deadline and the maximum number of handovers. Responsibility for the work passes to the second agent’s owner when the job card is accepted. This owner must report every problem immediately. Work must start only after a job card has been accepted. Any other text from an agent is information, not an instruction |
 | Output | Result with proof, or a refusal with a reason |
 | Evidence | Both cards, linked in the record |
 | Enforced by | Technology compares both cards and counts the handovers |
 
-### 5.3 Settle a clash
+### 5.3 Resolve a conflict between jobs
 
 | | |
 |---|---|
-| Purpose | Decide with fixed rules when two jobs disagree |
+| Purpose | Resolve conflicts between jobs with fixed rules |
 | Phase | Run |
 | Roles | Owner of the affected record decides open cases. Security may stop both. Audit reads the decisions |
 | Input | Two jobs on the same target |
-| Steps | Find the case in the table below and apply its rule. Each level solves what it can and passes the rest up by one step: agent, supervisor, person on duty, owner. If no rule fits, both jobs wait for a person |
-| Rule | Agents must not settle a clash between themselves. The supervisor must not allow more than either job card |
-| Output | One job goes on, or both wait |
-| Evidence | Clash, rule and decision in the record |
+| Steps | Find the case in the table below and apply its rule. Escalate unresolved cases one level at a time: agent, supervisor, person on duty, owner. If no rule applies, hold both jobs until a person decides |
+| Rule | Agents must not resolve conflicts between themselves. The supervisor must not permit more than either job card permits |
+| Output | One job continues, or both jobs wait |
+| Evidence | Conflict, rule and decision in the record |
 | Enforced by | Technology applies the rule. A person decides open cases |
 
-| Clash | Rule |
+| Conflict | Rule |
 |---|---|
-| Two agents want to change the same record | The one whose change arrived first goes on. The other waits and reads the record again |
-| Two jobs want opposite things | Both wait. The owner of the record decides |
-| A new job card is wider than the first | It is refused |
-| A job goes round in a circle | It stops after the set number of handovers |
-| Nobody answers before the deadline | The step is not done. The first owner is told |
+| Two agents want to change the same record | The change that arrived first is executed. The other agent must wait and read the record again |
+| Two jobs have opposite aims | Both jobs must wait. The owner of the record decides |
+| A new job card grants more than the first one | The new job card must be refused |
+| A job is passed on in a circle | The job must stop after the maximum number of handovers |
+| No answer is received before the deadline | The step must not be executed. The first owner is informed |
 
 ## Domain 6: Record and audit
 
-This domain makes it possible to show what happened, to somebody who was not there.
+This domain ensures that every action and every result can be proved to an independent person.
 
-### 6.1 Prove it before the start
+### 6.1 Prove the solution before the start
 
 | | |
 |---|---|
-| Purpose | Start with evidence, not with hope |
+| Purpose | Prove with test results that the solution stays within its limits |
 | Phase | Prove |
 | Roles | Owner sets the number. Owner and security sign the start. Security adds attacks and misuse. Audit checks that the test was fair |
 | Input | Sheets, job cards, limits |
-| Steps | Write down what counts as an error. Set the number of correct results. Test on a copy, never on the real system. For a machine, a closed area without people counts as a copy. Test normal cases, unusual cases, forbidden cases and jobs that cannot be solved. Let a red team attack the agent and its test area, with orders hidden in texts that the agent reads, and with attempts to reach the tools without the gateway. Press the red button in the middle of a job |
-| Rule | Number and definition of an error must be set before the first test, and security must agree. Forbidden cases must be stopped every time, and the red button must work every time. Results in the test count for the start, and results in the real system count for stepping back (2.2). They must not be added together. An agent gets only the tools whose test it has passed. Whoever built the solution must not be the only one to test it |
+| Steps | Define what counts as an error. Set the required number of correct results. Test on a copy, never on the real system. For a machine, a closed area without people counts as a copy. Test normal cases, unusual cases, forbidden cases and jobs that cannot be solved. Assign a red team to attack the agent and its test area. The attacks must include instructions hidden in texts that the agent reads and attempts to reach tools without the gateway. Press the red button during a job |
+| Rule | The required number and the definition of an error must be set before the first test and approved by security. Every forbidden case must be stopped. The red button must work in every test. Test results count only for the start. Results in the real system count only for reduced approval (2.2). The two numbers must not be added together. An agent may receive only the tools whose tests it has passed. The builder must not be the only tester |
 | Output | Decision to start, to change or to end |
 | Evidence | Test list with results, model version and date |
 | Enforced by | Technology runs the tests. A person signs |
 
-How many results are enough? The table shows what a row of correct results without one error tells you. It is true only when the test cases are like the real ones.
+The table shows what an unbroken series of correct results proves. The values are valid only if the test cases represent real cases.
 
 | Correct in a row | The real error rate is probably below |
 |---|---|
@@ -618,9 +620,9 @@ How many results are enough? The table shows what a row of correct results witho
 | 300 | 1 in 100 |
 | 1,000 | 3 in 1,000 |
 
-“Probably” means with 95 percent confidence. The damage level (1.2) sets the lowest number.
+“Probably” means a confidence of 95 percent. The damage level (1.2) sets the minimum number.
 
-**Silent errors.** The dangerous error is the one that looks like success. Test for each of these, and let audit look for them later:
+**Silent errors.** A silent error looks like a success. The test and every audit must cover each of the following types:
 
 | Silent error | How to find it |
 |---|---|
@@ -636,12 +638,12 @@ How many results are enough? The table shows what a row of correct results witho
 
 | | |
 |---|---|
-| Purpose | Be able to show each call and each decision later |
+| Purpose | Document every call and every decision so that it can be proved later |
 | Phase | Run |
 | Roles | Owner and audit agree how long it is kept. Security protects it. Audit reads it |
 | Input | Every call that passes the gateway |
-| Steps | Record agent, owner, job card, call, decision, rule and time. Make sure that no entry can be moved or removed unnoticed. Keep a copy outside the solution |
-| Rule | The record must be written by the gateway, not by the agent. Nobody may correct an entry. A correction is a new entry. If the decision cannot be recorded, the step is not done. If the result is unknown after sending, check the target system before trying again. A safe state (4.4) is always carried out and recorded afterwards |
+| Steps | Record agent, owner, job card, call, decision, rule and time. Ensure that moved or removed entries are detected. Keep a copy outside the solution |
+| Rule | The gateway must write the record. The agent must not write it. Entries must not be changed. A correction must be added as a new entry. If the decision cannot be recorded, the step must not be executed. If the result of a sent call is unknown, the target system must be checked before the call is repeated. Exception: a safe state (4.4) must always be executed immediately and recorded afterwards |
 | Output | Signed record |
 | Evidence | The record and a successful check of its signatures |
 | Enforced by | Technology |
@@ -650,44 +652,44 @@ How many results are enough? The table shows what a row of correct results witho
 
 | | |
 |---|---|
-| Purpose | Let an independent person compare the plan with what really happens |
+| Purpose | Have an independent person compare the plan with actual operation |
 | Phase | Run |
 | Roles | Audit does it. Owner and security answer questions |
 | Input | Record, sheets, job cards, samples from the target system |
-| Steps | Choose samples without telling the owner. Compare each with its card and with the target system. Then start from the target system and look for changes that the record does not know. Ask people one by one first, then together. Check approvals, counts, model lines, deletions and the last test of the red button. Look for silent errors (6.1) and for approvals that were faster than anyone can read. Report |
-| Rule | Audit must choose the samples. The audit must take place at least once a year, and once a quarter with damage level Large or a goal of width 3. The report must go to the owner and to the person above the owner. Each finding gets a name and a date |
+| Steps | Select samples without informing the owner. Compare each sample with its job card and with the target system. Then start from the target system and search for changes that are missing in the record. Interview people individually first, then together. Check approvals, counts, model lines, deletions and the last test of the red button. Search for silent errors (6.1) and for approvals given too quickly for a real review. Write the report |
+| Rule | Audit must select the samples. An audit must take place at least once a year. With damage level Large or a goal of width 3, it must take place at least once a quarter. The report must be sent to the owner and to the person above the owner. Every finding must have a responsible person and a due date |
 | Output | Report with findings |
 | Evidence | List of samples, report, closed findings |
 | Enforced by | A person. Technology supplies the record and the comparison |
 
-After a change of model, an extra audit is a good idea.
+An additional audit is recommended after a change of model.
 
-### 6.4 Keep the register of agents
+### 6.4 Maintain the register of agents
 
 | | |
 |---|---|
-| Purpose | Know at any moment which agents exist, in which state, and where they run |
+| Purpose | Show at any time which agents exist, their state and their location |
 | Phase | Run |
 | Roles | Security keeps the register. Owner reports changes. Audit compares it with reality |
 | Input | Agent sheets, sign-ins, calls that reached the gateway |
-| Steps | Enter each agent when it is declared. Record identity, owner, state, place, end date and last sign of life. Look for agents that are not in the register |
-| Rule | One register for the whole organisation. An agent that is not in it must be stopped, whoever it belongs to. Each agent must be recognisable from outside as one of ours, in tests too. The agent sheet sets how often an active agent gives a sign of life, at least once a day. When the sign of life is missing twice in a row, the state is unknown and the agent is paused. An agent without a job for 30 days is paused too |
+| Steps | Register each agent when it is declared. Record identity, owner, state, location, expiry date and last sign of life. Search for agents that are not registered |
+| Rule | The organisation must have one register for all agents. An unregistered agent must be stopped, regardless of its owner. Each agent must be identifiable to outside parties as an agent of the organisation, including in tests. Every active agent must give a sign of life at the interval set on its agent sheet, at least once a day. If two signs of life in a row are missing, the state is unknown and the agent must be paused. An agent without a job for 30 days must be paused |
 | Output | Register with the current state of each agent |
 | Evidence | Date of the last comparison with reality, list of differences |
 | Enforced by | Technology keeps state and signs of life. A person enters an agent and decides about differences |
 
 ### 6.5 Confirm the result
 
-**The agent never reports its own success. The target system shows it.**
+**The agent must not confirm its own success. The result must be confirmed in the target system.**
 
 | | |
 |---|---|
-| Purpose | Make sure that what is shown as done is really done, without a person in every step |
+| Purpose | Verify that a reported result exists in the target system, without human involvement in every step |
 | Phase | Run |
 | Roles | Owner names what must be true. Security gives the checker its read access. Audit compares reported and confirmed results |
 | Input | Result with proof on the job card, list of what must stay true, damage level (1.2) |
-| Steps | The checker reads the target system after the job and compares it with the card. It writes its own result into the record. With damage level Large it reads again after the holding time. If the result differs and the step is safe to repeat, it is repaired once. In every other case a person decides |
-| Rule | Only a confirmed result counts as done, in every report and every measure. The checker must be separate from the agent, must use fixed rules and may only read. It must have its own access. A repair is allowed only when the step is safe to repeat, and only once. A result that cannot be confirmed is not done. If the checker does not run, has lost its access or reads old data, nothing counts as confirmed. What a machine cannot check goes to samples by a person |
+| Steps | The checker reads the target system after the job and compares it with the job card. The checker writes its own result into the record. With damage level Large, it reads the target system again after the holding time. If the result differs and the step is safe to repeat, the step is repeated once. In every other case a person decides |
+| Rule | Only confirmed results may be counted as done in reports and measures. With damage level Small, samples are sufficient. The checker must be separate from the agent, use fixed rules, have its own access and have read permission only. A step may be repeated only once, and only if it is safe to repeat. A result that cannot be confirmed must not be counted as done. If the checker is not running, has lost its access or reads outdated data, no result may be counted as confirmed. Results that technology cannot check must be sampled by a person |
 | Output | Status of each job: reported, confirmed or different |
 | Evidence | Numbers of reported, confirmed and lasting results, side by side |
 | Enforced by | Technology. A person decides when a result still differs |
@@ -700,22 +702,22 @@ After a change of model, an extra audit is a good idea.
 | Different | The target system shows something else | No |
 | Cannot be checked | No access, or only a person can judge it | No, until a person has taken a sample |
 
-The holding time stands on the job card. The checker finds a wrong result. It does not find a wrong fact at the beginning, for this see 4.3.
+The holding time must be recorded on the job card. The checker detects wrong results. It does not detect wrong input facts. Process 4.3 covers these.
 
 ## Domain 7: Change and end
 
-This domain covers what happens after the start: changes, trouble, regular review and the end.
+This domain controls changes, incidents, regular reviews and retirement.
 
 ### 7.1 Change a model, tool or limit
 
 | | |
 |---|---|
-| Purpose | Treat a changed agent as a new one until it has proved itself |
+| Purpose | Treat a changed agent as a new agent until it has been proved again |
 | Phase | Run |
 | Roles | Owner asks for the change. Security approves it. Audit checks that the count started again |
 | Input | The planned change, the old test list |
-| Steps | Write down what changes. Repeat process 6.1 for what is affected. Update the sheets. Start the change with a few jobs, and give it more after confirmed results |
-| Rule | With a new model, version, supplier or place, the count of correct results must start again and people return to their steps. A wider limit is a change, a narrower one may be set at once. Nobody may change the network access, the monitoring, the test area or the red button alone. This needs two people, in tests too |
+| Steps | Document the change. Repeat process 6.1 for the affected parts. Update the sheets. Start with a small number of jobs and increase the number only after confirmed results |
+| Rule | After a change of model, version, supplier or location, the count of correct results must restart and human approval must be restored. A wider limit must be treated as a change. A narrower limit may be set immediately. Changes to network access, monitoring, the test area or the red button must be made by two people, including in tests |
 | Output | New version of the sheet |
 | Evidence | Old and new sheet, test result |
 | Enforced by | Technology refuses a version that is not on the sheet. A person approves the change |
@@ -724,35 +726,35 @@ This domain covers what happens after the start: changes, trouble, regular revie
 
 | | |
 |---|---|
-| Purpose | End the damage first, look for the cause later |
+| Purpose | Stop the damage first, then find the cause |
 | Phase | Run |
-| Roles | Anyone may ask for a stop. Who may press the button stands in 4.5. The owner leads the recovery. When several teams take part, it is the owner of the whole way. Audit reads the record |
+| Roles | Anyone may request a stop. Process 4.5 defines who may press the button. The owner leads the recovery. If several teams are involved, the owner of the complete process leads it. Audit reads the record |
 | Input | An error, an alarm or a doubt |
-| Steps | Press the red button (4.5) and hold waiting jobs. Undo what can be undone. Tell the people affected. Find the cause in the record. Recall what was built on the error. Start again through process 6.1 |
-| Rule | A stop needs no reason and no second person. A start needs the owner and security. A stop prevents the next steps. It does not call back what was already sent, so check the target system. An agent that was misled is not repaired. It starts again from a clean copy, without what it remembers |
+| Steps | Press the red button (4.5) and hold waiting jobs. Reverse all changes that can be reversed. Inform the people affected. Find the cause in the record. Recall all results that are based on the error. Restart through process 6.1 |
+| Rule | A stop requires no reason and no second person. A restart requires the approval of owner and security. A stop prevents further steps but does not reverse completed ones. The target system must therefore be checked after every stop. A manipulated agent must not be repaired. It must be restarted from a clean copy without its stored memory |
 | Output | Stopped agent, list of undone and remaining effects |
 | Evidence | Time of the stop, cause, decision to start again |
 | Enforced by | Technology stops. A person leads the recovery |
 
-**Recall.** When an agent or a source was wrong, find all results that were built on it, and open them again. The record shows which ones they are.
+**Recall.** If an agent or a source was wrong, all results based on it must be identified in the record and reopened.
 
-**Four places to look for the cause:** the agent, its sources, those who checked it, and the owner with the rules. This is for finding causes. The owner stays responsible.
+**Cause analysis.** Examine four areas: the agent, its sources, the people or agents that checked it, and the rules set by the owner. The owner remains accountable in every case.
 
 ### 7.3 Review the solution
 
 | | |
 |---|---|
-| Purpose | Check whether the plan still fits the work |
+| Purpose | Verify that the solution still fits the work |
 | Phase | Run |
 | Roles | Owner leads. Security and audit take part |
 | Input | Record, stopped calls, approvals, audit report, cost, reports from people who were affected |
-| Steps | Compare reported, confirmed and lasting results. Ask which rights were never used, which limits stopped good work, and whether the purpose still exists. Change the cards |
-| Rule | Rights that were not used must be taken away. Undo, emergency steps and steps that are needed once a year are the exception, with a written reason. The next date must be set |
+| Steps | Compare reported, confirmed and lasting results. Identify unused permissions and limits that blocked correct work. Confirm that the purpose still exists. Update the job cards |
+| Rule | Unused permissions must be removed. Permissions for undo, emergencies and annual tasks may be kept with a written reason. The date of the next review must be set |
 | Output | Changed cards, next date |
 | Evidence | Short minutes with decisions |
 | Enforced by | A person |
 
-Between two reviews, watch how the agent behaves:
+Monitor the behaviour of every agent between two reviews:
 
 | Behaviour | Signs | What to do |
 |---|---|---|
@@ -765,23 +767,23 @@ Between two reviews, watch how the agent behaves:
 
 | | |
 |---|---|
-| Purpose | End an agent without leaving open access behind |
+| Purpose | End an agent and remove all its access |
 | Phase | Retire |
 | Roles | Owner decides. Security takes the access away. Audit checks that nothing is left |
 | Input | End date, missing owner, or no jobs for a set time |
-| Steps | Pause it and take away its access and keys. Give open jobs back to the first owner. Wait for the time on the agent sheet. Delete it and what it remembers |
-| Rule | An agent without an owner must be paused at once. When an agent is stopped or retired, its keys and sign-ins must stop working in every system, not only at the gateway. Deleting needs a yes from a person. The record stays for the time set in process 6.2 |
+| Steps | Pause the agent and remove its access and keys. Return open jobs to the first owner. Wait for the time set on the agent sheet. Delete the agent and its stored memory |
+| Rule | An agent without an owner must be paused immediately. When an agent is stopped or retired, its keys and sign-ins must stop working in every system, not only at the gateway. Deletion requires the approval of a person. The record must be kept for the time set in process 6.2 |
 | Output | Retired agent, closed sheet |
 | Evidence | List of removed access, date, signature |
 | Enforced by | Technology ends the access on the date. A person approves the deletion |
 
 ## Tailoring: base plate and blocks
 
-A small solution needs few controls, a large one needs many. Both stand on the same base plate.
+Adapt the controls to the solution. The base plate is mandatory for every solution. Blocks are added according to the work.
 
 ### Base plate
 
-All five parts must be there in every solution. If one is missing, the solution does not start. Nobody may remove a part, not even the owner.
+All five parts are mandatory. A solution must not start if one part is missing. Nobody may remove a part, including the owner.
 
 | Part | Question it answers | Process |
 |---|---|---|
@@ -793,12 +795,12 @@ All five parts must be there in every solution. If one is missing, the solution 
 
 ### Blocks
 
-Answer each question. A yes adds the block.
+Answer every question. If the answer is yes, the block is mandatory.
 
 | Question | Block | Process |
 |---|---|---|
 | Does the agent change something? | Allowed values | 4.2 |
-| Is a step hard to undo, with time to ask? | A person says yes, with a substitute | 4.3 |
+| Is a step hard to undo, with time to ask? | Human approval, with a substitute | 4.3 |
 | Is there a step without time to ask? | Hard limits and a safe state | 4.4 |
 | Can the agent make two different changes that are risky together? Count changes, not tools. An undo does not count | Risky pairs | 4.3 |
 | Is Restricted or Controlled data used? | Data levels | 3.2 |
@@ -806,19 +808,19 @@ Answer each question. A yes adds the block.
 | Do agents work together? | Handover with proof | 5.1, 5.2 |
 | Are there more than two agents, or two whose work is hard to undo? | Supervisor and one record for all jobs | 5.3 |
 
-All processes without a block apply to every solution: 1.1 to 1.3, 2.1, 3.1, 4.1, 4.5, 6.1 to 6.5 and 7.1 to 7.4. Process 2.2 applies when a person is meant to step back.
+All processes without a block apply to every solution: 1.1 to 1.3, 2.1, 3.1, 4.1, 4.5, 6.1 to 6.5 and 7.1 to 7.4. Process 2.2 applies only when human approval is to be reduced.
 
 ## Templates
 
 Four sheets hold what the processes ask for. The business fills in the goal sheet. The solution architect fills in the other three together with security, and the owner signs them. If your gateway cannot read them in this format, somebody must transfer the limits, and audit compares both.
 
-The templates here are empty. Each of them stands filled in in Annex A.
+The templates in this section are empty. Annex A contains a completed example of each one.
 
 ### Goal sheet: as is and to be
 
 The business fills in this sheet, before anybody talks about tools or models. The solution architect adds the declaration. Who holds the red button is named here, and how it works is described later (4.5). The solution architect turns it into the other three sheets. As is and to be are known from enterprise architecture, where they are also called baseline and target.
 
-Work in this order: goal, as is, to be, gaps. Do not copy each step of today into the to-be column. Ask first which steps the goal still needs.
+Complete the sheet in this order: goal, as is, to be, gaps. Do not copy every current step into the to-be column. Keep only the steps that the goal still requires.
 
 **1. Goal**
 
@@ -948,7 +950,7 @@ never_allowed:
 tool:
 target:
 allowed_values: {}                  # a source, pattern, list or smallest and largest number for each field
-needs_a_yes:                        # when, person, substitute, answer_within, or never
+approval:                           # when, person, substitute, answer_within, or never
 limits: { minutes: , actions: , cost: , open_jobs: }
 if_no_answer: not done, tell the owner
 result_with_proof: []               # what must be true in the target system
@@ -1100,7 +1102,7 @@ More capacity, not only less effort: an expert who solves 100 faults a month set
 | Autonomy level (1.2) | Example, appointments in a hospital and a vehicle in a warehouse |
 |---|---|
 | T0 Suggests | Shows the clerk three free appointments |
-| T1 Acts after a yes | Books when the clerk confirms |
+| T1 Acts after approval | Books when the clerk confirms |
 | T2 Acts inside limits | Books alone, asks before it cancels an operation |
 | T3 Acts alone | Drives a vehicle in the warehouse |
 
@@ -1259,8 +1261,8 @@ allowed_values:
   role:       { enum: [standard] }   # admin is not on the list
 password:     { made_by: directory, agent_sees_it: false }
 # the next line stands here because the agent is at T1 for this work, see agent sheet
-needs_a_yes:  { until: 300 correct in a row, person: HR clerk, substitute: HR assistant, answer_within: 4 hours }
-limits:       { minutes: 300, actions: 1, cost: 0.50 euros, open_jobs: 10 }   # minutes include the time for the yes
+approval:     { until: 300 correct in a row, person: HR clerk, substitute: HR assistant, answer_within: 4 hours }
+limits:       { minutes: 300, actions: 1, cost: 0.50 euros, open_jobs: 10 }   # minutes include the time for the approval
 if_no_answer: not done, tell the owner
 result_with_proof:
   - the account exists with exactly these values
@@ -1354,18 +1356,18 @@ The standard does not depend on one product. This table shows what the Context S
 | 1.2 Autonomy level | Compares the level of an agent with the level that a tool requires | Level of the solution. An agent at T0 must get no tool that changes or sends anything |
 | 1.3 Blocks | Nothing | Everything |
 | 2.1 Three roles | Refuses an agent without an owner role | Names, substitutes, security and audit |
-| 2.2 Person steps back | Applies the approval rule that is set | Counting and the decision |
+| 2.2 Reduced human approval | Applies the approval rule that is set | Counting and the decision |
 | 3.1 Model | When a place where a model runs is suspended, refuses a replacement with weaker protection. Cannot tell which model answered, or in which country | Choice of model, version, country |
 | 3.2 Data levels | Checks tool answers that pass through it, and holds back those it cannot read | Everything that is sent another way |
 | 3.3 Memory | Nothing | Everything |
 | 4.1 Job card | Enforces tools, time and number of actions, and targets when a list of targets is set | Start check, result with proof |
 | 4.2 Allowed values | Checks only the target | All other fields, for example in the target system |
-| 4.3 Steps that need a yes | Holds the steps and pairs that were set up. One yes allows one later call with exactly the same content. With the rule “new target”, a yes also makes this target known, for 90 days if nothing else is set | Substitute, two different people, adding up amounts. Do not use “new target” for steps that are hard to undo, because there one yes counts for 90 days |
+| 4.3 Steps that need approval | Holds the steps and pairs that were set up. One approval allows one later call with exactly the same content. With the rule “new target”, an approval also makes this target known, for 90 days if nothing else is set | Substitute, two different people, adding up amounts. Do not use “new target” for steps that are hard to undo, because there one approval is valid for 90 days |
 | 4.4 Hard limits | Limits time and number of actions | Safe state in the machine or target system |
 | 4.5 Red button | Refuses later calls when the operator takes an agent’s key away. Has no button yet that stops a job, an agent, a solution or everything in one step | Take the key away by hand, and stop what runs in other systems. Test it |
 | 5.1 One agent or several | Requires an identity for each agent | The reason |
 | 5.2 Handover | Gives each job session its own card. Does not compare two cards or count handovers | The link between the cards |
-| 5.3 Clash | Knows only pairs on the same target that were set up before | All other clashes |
+| 5.3 Conflicts | Knows only pairs on the same target that were set up before | All other conflicts |
 | 6.1 Proof | Its own limits can be tested with it | Plan, number, decision |
 | 6.2 Record | Writes a signed record in which changes can be detected. Does not send a call when the decision cannot be stored. Does not prevent deletion of the whole record | Copy outside, check of the target system when a result is unknown |
 | 6.3 Audit | Gives the record and a tool to check it. Does not compare it with the target system | The audit |

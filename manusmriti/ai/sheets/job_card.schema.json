@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "Job card",
- "description": "Manusmriti Standard, draft 0.9, source 2d02ac43a931. Finds missing lines. It cannot judge whether an answer is right.",
+ "description": "Manusmriti Standard, draft 0.9, source 424c50c69f30. Finds missing lines. It cannot judge whether an answer is right.",
  "type": "object",
  "required": [
   "job",
@@ -15,7 +15,7 @@
   "tool",
   "target",
   "allowed_values",
-  "needs_a_yes",
+  "approval",
   "limits",
   "if_no_answer",
   "result_with_proof",
@@ -112,7 +112,7 @@
     ]
    }
   },
-  "needs_a_yes": {
+  "approval": {
    "not": {
     "enum": [
      null,

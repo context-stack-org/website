@@ -52,18 +52,18 @@ data = {"name": "Manusmriti Standard", "draft": "0.9", "source_hash": version,
   "note": "Generated. Rule numbers can still change until version 1.0.",
   "follows_when": "four things are true, see 'how_to_read'",
   "how_to_read": clean(re.search(r"\*\*How to read it\.\*\*.*", main)[0]),
-  "for_ai_assistants": numbered(section("When an AI assistant implements this standard", 3)),
+  "for_ai_assistants": numbered(section("Rules for AI assistants", 3)),
   "principles": [{"id": f"P{i}", "text": s} for i, s in enumerate(numbered(section("Principles", 2)), 1)],
   "role_rules": [{"id": f"ROLE-R{i}", "text": s} for i, s in enumerate(numbered(section("Rules for the roles", 3)), 1)],
-  "agent_states": [dict(zip(("state","meaning","may_touch","who","ends"), r)) for r in table(section("Life of an agent", 3).split("#### ")[0].split("\n"))[1:]],
-  "agent_life_rules": [{"id": f"LIFE-R{i}", "text": s} for i, s in enumerate(numbered(section("Life of an agent", 3).split("#### ")[0]), 1)],
+  "agent_states": [dict(zip(("state","meaning","may_touch","who","ends"), r)) for r in table(section("Agent lifecycle", 3).split("#### ")[0].split("\n"))[1:]],
+  "agent_life_rules": [{"id": f"LIFE-R{i}", "text": s} for i, s in enumerate(numbered(section("Agent lifecycle", 3).split("#### ")[0]), 1)],
   "damage_levels": [dict(zip(("damage","correct_in_a_row","confirmation","facts","audit"), r)) for r in table(section("Damage level", 4).split("\n"))[1:]],
   "base_plate": [dict(zip(("part","question","process"), r)) for r in table(section("Base plate", 3).split("\n"))[1:]],
   "blocks": blocks,
-  "goal_rules": [{"id": f"GOAL-R{i}", "text": s} for i, s in enumerate(numbered(section("A goal needs stronger guardrails than a task", 4)), 1)],
-  "where_an_agent_runs": section("It must be known where the agent runs", 4).strip(),
-  "nothing_runs_forever": section("Nothing runs forever", 4).strip(),
-  "declaration": section("The explicit yes of the solution architect", 3).strip(),
+  "goal_rules": [{"id": f"GOAL-R{i}", "text": s} for i, s in enumerate(numbered(section("Guardrails for goals", 4)), 1)],
+  "where_an_agent_runs": section("Runtime location", 4).strip(),
+  "nothing_runs_forever": section("Expiry dates", 4).strip(),
+  "architect_rules": [{"id": f"ARCH-R{i}", "text": s} for i, s in enumerate(numbered(section("Solution architect approval (mandatory)", 3)), 1)],
   "processes": processes}
 if len(processes) != int(re.search(r"The (\d+) processes", main)[1]): sys.exit("STOP: number of processes differs from the heading")
 os.makedirs(out, exist_ok=True)
@@ -98,5 +98,5 @@ rules = sum(len(p["rules"]) for p in processes)
 start = open(os.path.join(os.path.dirname(os.path.abspath(src)), "START_FOR_AI.src.md"), encoding="utf-8").read()
 for n in set(re.findall(r"\((\d\.\d)", start)):
     if n not in {p["id"] for p in processes}: sys.exit(f"STOP: start page names {n}, which does not exist")
-open(os.path.join(out, "START_FOR_AI.md"), "w", encoding="utf-8", newline="\n").write(start + f"\nVersion: draft 0.9, source {version}. {len(processes)} processes. {rules + len(data["role_rules"]) + len(data["agent_life_rules"]) + len(data["goal_rules"])} numbered rules, {rules} of them in the processes.\n")
+open(os.path.join(out, "START_FOR_AI.md"), "w", encoding="utf-8", newline="\n").write(start + f"\nVersion: draft 0.9, source {version}. {len(processes)} processes. {rules + len(data["role_rules"]) + len(data["architect_rules"]) + len(data["agent_life_rules"]) + len(data["goal_rules"])} numbered rules, {rules} of them in the processes.\n")
 print("OK", version, len(processes), "processes", rules, "rules", len(data["principles"]), "principles", len(blocks), "blocks", len(data["agent_states"]), "states", len(data["damage_levels"]), "damage levels")
